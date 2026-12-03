@@ -1,7 +1,7 @@
 [
         #[
                 version: 0.2.0
-                date: to :date "2026-11-03T13:34:03+00:00"
+                date: to :date "2026-11-03T15:01:44+00:00"
                 link: "https://github.com/drkameleon/peregrino/releases/tag/v0.2.0"
                 details: #[
                         size: 3426820
