@@ -162,6 +162,7 @@ createSpecFile: function [package, versionToProcess, targetFolder][
         executable: versionToProcess\info\executable
         depends: versionToProcess\info\depends
         requires: versionToProcess\info\requires
+        needs: (key? versionToProcess\info 'needs)? -> versionToProcess\info\needs -> []
     ]
 
     write replace strip express.pretty.unwrapped ret {/\[\n\n\s+\]/} "[]" ~"|targetFolder|/spec" 
