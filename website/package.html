@@ -206,7 +206,10 @@
                                     <|| (empty? currentVersion\info\requires)? [ ||>
                                         Any version
                                     <|| ][ ||>
-                                        Arturo <||= to :string currentVersion\info\requires\0 ||>&nbsp;<||= to :string currentVersion\info\requires\1 ||>
+                                        Arturo <||= join.with:"&nbsp;" map currentVersion\info\requires 'r -> to :string r ||>
+                                    <|| ] ||>
+                                    <|| if and? key? currentVersion\info 'needs [not? empty? currentVersion\info\needs] [ ||>
+                                        <br>with: <||= join.with:", " map currentVersion\info\needs 'n -> to :string n ||>
                                     <|| ] ||>
                                 </div>
                                 <span class="icon subgroup-icon">
