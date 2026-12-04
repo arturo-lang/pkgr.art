@@ -206,6 +206,9 @@ getReleaseInfo: function [folder][
     unless key? ret 'requires ->
         ret\requires: [> 0.0.0]
 
+    unless key? ret 'needs ->
+        ret\needs: []
+
     unless exists? ~{|folder|/|ret\entry|} ->
         ret: null
 
