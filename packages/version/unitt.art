@@ -266,6 +266,9 @@
                                 development
                                  tool
                         ]
+                        needs: [
+
+                        ]
                 ]
         ]
          #[
@@ -534,6 +537,9 @@
                                 development
                                  tool
                         ]
+                        needs: [
+
+                        ]
                 ]
         ]
          #[
@@ -756,6 +762,9 @@
                         categories: [
                                 development
                                  tool
+                        ]
+                        needs: [
+
                         ]
                 ]
         ]
@@ -987,6 +996,9 @@
                                 development
                                  tool
                         ]
+                        needs: [
+
+                        ]
                 ]
         ]
          #[
@@ -1216,6 +1228,9 @@
                         categories: [
                                 development
                                  tool
+                        ]
+                        needs: [
+
                         ]
                 ]
         ]
@@ -1452,6 +1467,9 @@
                         categories: [
                                 development
                                  tool
+                        ]
+                        needs: [
+
                         ]
                 ]
         ]
@@ -1717,6 +1735,9 @@
                                 development
                                  tool
                         ]
+                        needs: [
+
+                        ]
                 ]
         ]
          #[
@@ -1963,6 +1984,9 @@
                                  0.9.84
                         ]
                         executable: false
+                        needs: [
+
+                        ]
                 ]
         ]
          #[
@@ -2213,6 +2237,9 @@
                                  0.9.83
                         ]
                         executable: false
+                        needs: [
+
+                        ]
                 ]
         ]
          #[
@@ -2463,6 +2490,9 @@
                                  0.9.83
                         ]
                         executable: false
+                        needs: [
+
+                        ]
                 ]
         ]
          #[
@@ -2686,6 +2716,9 @@
                                  0.9.83
                         ]
                         executable: false
+                        needs: [
+
+                        ]
                 ]
         ]
          #[
@@ -2897,6 +2930,9 @@
                                  0.9.83
                         ]
                         executable: false
+                        needs: [
+
+                        ]
                 ]
         ]
          #[
@@ -3072,6 +3108,9 @@
                                  0.9.83
                         ]
                         executable: false
+                        needs: [
+
+                        ]
                 ]
         ]
          #[
@@ -3235,6 +3274,9 @@
                                  0.9.83
                         ]
                         executable: false
+                        needs: [
+
+                        ]
                 ]
         ]
 ]
