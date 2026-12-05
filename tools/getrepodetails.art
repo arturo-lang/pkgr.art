@@ -47,10 +47,20 @@ getGH: function [reqtype, req][
     if reqtype = :codebergLink [
         accepting: "application/json"
 
-        got: request.get.headers: #[
-            "Accept": accepting
-        ] ~{https://codeberg.org/api/v1/|req|} ø
-        return readJson got\body
+        ; in CI, curl - like gh above: Arturo 0.10.0's `request` there
+        ; returns null for any URL, which made every Codeberg package
+        ; look unreachable
+        (IsCI?)?[
+            got: execute ~{!sh
+                curl --silent --show-error --fail --location --retry 3 --max-time 60 -H "Accept: |accepting|" https://codeberg.org/api/v1/|req|
+            }
+            return readJson got
+        ][
+            got: request.get.headers: #[
+                "Accept": accepting
+            ] ~{https://codeberg.org/api/v1/|req|} ø
+            return readJson got\body
+        ]
     ]
 ]
 
