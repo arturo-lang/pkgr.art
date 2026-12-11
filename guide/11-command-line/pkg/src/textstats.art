@@ -28,7 +28,7 @@ textStats: function [text :string][
     if howMany [
         ranking: sort.by: 'times.descending map tally words [word times] ->
             #[word: word times: times]
-        result\top: first.n: min @[howMany size ranking] ranking
+        result\top: first.n: howMany ranking
     ]
     result
 ]

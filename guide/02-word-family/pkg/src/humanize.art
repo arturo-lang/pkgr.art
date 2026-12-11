@@ -94,5 +94,5 @@ duration: method.public [seconds :integer][
         ]
     ]
     if empty? found -> return "now"
-    join.with: ", " first.n: min @[limit size found] found
+    join.with: ", " first.n: limit found
 ]
