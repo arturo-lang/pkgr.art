@@ -1,0 +1,60 @@
+;===============================================
+; report
+;
+; Rows of data, in whatever format - including
+; the ones we haven't thought of
+;===============================================
+
+reportUnknownFormat: to :errorKind "Unknown Report Format"
+
+export module [
+    ;---------------------------
+    ; Private
+    ;---------------------------
+
+    ; The formats we know of, by name. Each one
+    ; is a function: rows in, text out
+    formats: #[]
+
+    ;---------------------------
+    ; Public
+    ;---------------------------
+
+    report: method.public [rows :block][
+        ;; description: « get report for given rows (= dictionaries with the same keys)
+        ;; options: [
+        ;;      as: :literal « use given format (default: 'text)
+        ;; ]
+        ;; returns: :string
+        ;; example: {
+        ;;      print report.as: 'markdown @[#[name: "John" age: 38]]
+        ;; }
+        format: (attr 'as) ?? 'text
+
+        unless key? \formats format ->
+            throw.as: reportUnknownFormat ~"|format| (known ones: |keys \formats|)"
+
+        formatter: \formats\[format]
+        call 'formatter @[keys first rows map rows 'row -> map values row 'v -> to :string v]
+    ]
+
+    reportFormat: method.public [name :literal action :function][
+        ;; description: « add a new report format (or replace an existing one)
+        ;; example: {
+        ;;      reportFormat 'csv $[headers rows][
+        ;;          join.lines map prepend rows @[headers] 'row -> join.with: "," row
+        ;;      ]
+        ;; }
+        \formats\[name]: var 'action
+    ]
+]
+
+;---------------------------
+; The formats we come with
+;---------------------------
+
+; each one is a file - and adds itself with `reportFormat`,
+; as anybody else's would
+import ./"formats/text.art"
+import ./"formats/markdown.art"
+import ./"formats/html.art"

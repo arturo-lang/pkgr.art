@@ -1,0 +1,31 @@
+import ./"../pkg"!
+
+title: "Shopping list"
+items: ["Milk" "Bread & butter" "<b>Eggs</b>"]
+total: 0
+
+; inside the block, it's just Arturo: our own variables,
+; loops, conditions - along with a few more words
+page: markup [
+    div.class: "list" [
+        h1 title
+        ul [
+            loop items 'item [
+                total: total + 1
+                li item
+            ]
+        ]
+        if total > 2 [
+            p ["That's " b total " things!"]
+        ]
+        hr
+        img.alt: "A cart" "cart.png"
+    ]
+]
+
+print page
+print ["total:" total]
+
+; outside of it, they don't exist - or they're what they've always been
+print ["h1 set?" set? 'h1]
+print div 7 2

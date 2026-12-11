@@ -1,0 +1,23 @@
+; A stand-in for the real thing, so that the examples here
+; work without an API key - or even a connection
+; (they start it on their own, as a separate process)
+
+serve.silent.port: to :integer first arg [
+    POST "/v1/messages" $[model messages system][
+        if Request\headers\["x-api-key"] <> "sk-test" ->
+            return emit.json.status: 401 {{"error": {"message": "invalid x-api-key"}}}
+
+        emit.json write.json #[
+            model: model
+            stop_reason: "end_turn"
+            content: @[#[
+                type: "text"
+                text: ~"You said: '|(last messages)\content|' (message #|size messages|, |system ?? {no system prompt}|)"
+            ]]
+        ] ø
+    ]
+
+    GET "/v1/models" -> emit.json write.json #[
+        data: @[#[id: "claude-opus-5-5"] #[id: "claude-haiku-5-5"]]
+    ] ø
+]

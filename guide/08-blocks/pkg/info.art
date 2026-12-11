@@ -1,0 +1,2 @@
+entry: {src/patience}
+requires: [> 0.10.0]

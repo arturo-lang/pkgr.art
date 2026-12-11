@@ -1,0 +1,2 @@
+entry: {src/calc}
+requires: [> 0.10.0]

@@ -1,0 +1,19 @@
+;===============================================
+; report/csv
+;
+; An optional part of the package: a format
+; that not everybody needs - added in the very
+; same way our users would do it
+;===============================================
+
+import ./"../report.art"!
+
+reportFormat 'csv $[headers rows][
+    quoted: function [cell][
+        (match? cell {/[",\n]/})? -> "\"" ++ (replace cell "\"" "\"\"") ++ "\""
+                                 -> cell
+    ]
+
+    join.lines map (@[headers] ++ rows) 'row ->
+        join.with: "," map row 'cell -> quoted cell
+]

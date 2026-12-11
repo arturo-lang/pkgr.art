@@ -1,0 +1,6 @@
+; approach #2: one word, with its variants as attributes
+import ./"../pkg-one-word"!
+
+print humanize 1234567
+print humanize.bytes 1536
+print humanize.of: "apple" 3

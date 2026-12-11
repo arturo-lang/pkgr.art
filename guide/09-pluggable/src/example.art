@@ -1,0 +1,28 @@
+import ./"../pkg"!
+
+people: @[
+    #[name: "John" job: "Gardener" age: 38]
+    #[name: "Jane" job: "R&D" age: 41]
+]
+
+print report people
+print ""
+print report.as: 'markdown people
+print ""
+print report.as: 'html people
+
+; one that comes with the package - but only if we ask for it
+; (once it's published: `import "report/csv"`)
+import ./"../pkg/csv"
+print ""
+print report.as: 'csv people
+
+; a format of our own: from now on, it's just another one
+reportFormat 'list $[headers rows][
+    join.lines map rows 'row -> "- " ++ join.with: ", " row
+]
+print ""
+print report.as: 'list people
+
+err: try -> report.as: 'pdf people
+print ["\n" err\kind "->" err\message]

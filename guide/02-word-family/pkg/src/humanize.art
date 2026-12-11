@@ -1,0 +1,98 @@
+;===============================================
+; humanize
+;
+; Numbers & units, the way people write them
+;===============================================
+
+export module ::
+
+;---------------------------
+; Private
+;---------------------------
+
+units: ["bytes" "KB" "MB" "GB" "TB" "PB"]
+
+suffixes: ["th" "st" "nd" "rd" "th" "th" "th" "th" "th" "th"]
+
+steps: [
+    86400 "day"
+    3600 "hour"
+    60 "minute"
+    1 "second"
+]
+
+; 2.0 -> "2", 1.46 -> "1.5"
+trimmed: method [n][
+    rounded: round.to: 1 to :floating n
+    (rounded = floor rounded)? -> to :string to :integer rounded
+                               -> to :string rounded
+]
+
+; used by two of the public words below
+counted: method [n noun][
+    (n = 1)? -> ~"|n| |noun|"
+             -> ~"|n| |noun|s"
+]
+
+;---------------------------
+; Public
+;---------------------------
+
+fileSize: method.public [bytes :integer][
+    ;; description: « get human-readable version of given number of bytes
+    ;; returns: :string
+    ;; example: {
+    ;;      fileSize 1536           ; => "1.5 KB"
+    ;; }
+    n: to :floating bytes
+    unit: 0
+    while [and? [n >= 1024][unit < dec size \units]][
+        n: n / 1024
+        unit: unit + 1
+    ]
+    ~"|\trimmed n| |\units\[unit]|"
+]
+
+ordinal: method.public [n :integer][
+    ;; description: « get ordinal form of given number
+    ;; returns: :string
+    ;; example: {
+    ;;      ordinal 22              ; => "22nd"
+    ;; }
+    suffix: (contains? 11..13 n % 100)? -> "th"
+                                        -> \suffixes\[n % 10]
+
+    ~"|n||suffix|"
+]
+
+plural: method.public [n :integer noun :string][
+    ;; description: « get given noun along with its count
+    ;; returns: :string
+    ;; example: {
+    ;;      plural 3 "apple"        ; => "3 apples"
+    ;; }
+    \counted n noun
+]
+
+duration: method.public [seconds :integer][
+    ;; description: « get human-readable version of given number of seconds
+    ;; options: [
+    ;;      parts: :integer « how many units to show, at most (default: 2)
+    ;; ]
+    ;; returns: :string
+    ;; example: {
+    ;;      duration 3725           ; => "1 hour, 2 minutes"
+    ;;      duration.parts: 3 3725  ; => "1 hour, 2 minutes, 5 seconds"
+    ;; }
+    limit: (attr 'parts) ?? 2
+    left: seconds
+    found: []
+    loop \steps [amount noun][
+        if amount =< left [
+            'found ++ \counted left / amount noun
+            left: left % amount
+        ]
+    ]
+    if empty? found -> return "now"
+    join.with: ", " first.n: min @[limit size found] found
+]

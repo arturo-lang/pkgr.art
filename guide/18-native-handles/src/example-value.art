@@ -1,0 +1,21 @@
+; approach #3: no handles in sight - just values
+import ./"../pkg-value"!
+
+room:    region 0 0 10 8
+hall:    region 10 2 6 2
+column:  region 4 4 1 1
+
+place: (room + hall) - column!
+
+print place
+print [place\has? 12 3  place\has? 4 4]
+both: place\common hall
+print ["in the hall:" both\area]
+print ["as before:" room]
+print place = (hall + room) - column
+
+; nobody has to close anything: not even what
+; we never gave a name to
+loop 1..20000 'i ->
+    place: (place + hall) - column
+print place

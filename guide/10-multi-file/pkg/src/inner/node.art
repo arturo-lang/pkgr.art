@@ -1,0 +1,34 @@
+; A node of the expression's tree:
+; a number, a name - or an operation
+
+define :node [
+    init: constructor [kind :literal content :block]
+
+    value: method [variables :dictionary][
+        if \kind = 'number ->
+            return first \content
+
+        if \kind = 'name [
+            name: first \content
+            unless key? variables name ->
+                throw.as: calcUnknown ~"what's `|name|`?"
+            return variables\[name]
+        ]
+
+        [operator left right]: \content!
+        a: left\value variables
+        b: right\value variables
+
+        when [
+            operator = "+" -> a + b
+            operator = "-" -> a - b
+            operator = "*" -> a * b
+            operator = "/" -> a // b
+        ]
+    ]
+
+    string: method [][
+        (\kind = 'operation)? -> ~"(|\content\1| |\content\0| |\content\2|)"
+                              -> to :string first \content
+    ]
+]

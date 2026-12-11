@@ -1,0 +1,10 @@
+; as a command
+; (once installed, that's simply: `textstats poem.txt --top:2`)
+textstats: ~{"|sys\binary|" "|./"../pkg/cli.art"|"}
+poem: ~{"|./"poem.txt"|"}
+
+print execute ~"|textstats| |poem| --top:2"
+print execute ~"|textstats| |poem| --json"
+
+failed: execute.code ~"|textstats| nowhere.txt"
+print [failed\output "\nexit code:" failed\code]

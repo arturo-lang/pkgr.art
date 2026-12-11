@@ -1,0 +1,79 @@
+;===============================================
+; settings
+;
+; An app's settings: with defaults - and saved
+; on disk, all by themselves
+;===============================================
+
+settingsUnknown: to :errorKind "Unknown Setting"
+
+export module [
+    ;---------------------------
+    ; Types
+    ;---------------------------
+
+    define :settings [
+        init: method [saved :store defaults :dictionary][
+            \saved: saved
+            \defaults: defaults
+        ]
+
+        ; config\theme
+        get: method [name][
+            name: \checked name
+            (key? \saved name)? -> \saved\[name]
+                                -> \defaults\[name]
+        ]
+
+        ; config\theme: "dark"
+        set: method [name value][
+            name: \checked name
+            \saved\[name]: value
+        ]
+
+        ; (a typo shouldn't go unnoticed)
+        checked: method [name][
+            name: to :string name
+            unless key? \defaults name ->
+                throw.as: settingsUnknown ~"|name| (known ones: |keys \defaults|)"
+            name
+        ]
+
+        reset: method [][
+            ;; description: « get back to the defaults
+            loop \defaults [name value] -> \saved\[name]: value
+            this
+        ]
+
+        dictionary: method [][
+            result: #[]
+            loop keys \defaults 'name ->
+                result\[name]: (key? \saved name)? -> \saved\[name] -> \defaults\[name]
+            result
+        ]
+
+        string: method [][ to :string \dictionary ]
+    ]
+
+    ;---------------------------
+    ; Public
+    ;---------------------------
+
+    settings: method.public [app :string defaults :dictionary][
+        ;; description: « get settings for given app - with default values for all of them
+        ;; options: [
+        ;;      in: :string « keep them in given folder (default: ~/.arturo/stores)
+        ;; ]
+        ;; returns: :settings
+        ;; example: {
+        ;;      config: settings "my-app" #[theme: "light"]!
+        ;;      config\theme: "dark"        ; (saved)
+        ;; }
+        folder: attr 'in
+
+        saved: (null? folder)? -> store.global.json app
+                               -> store.json join.path @[folder app]
+
+        to :settings @[saved defaults]
+    ]
+]

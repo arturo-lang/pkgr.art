@@ -1,0 +1,35 @@
+;===============================================
+; humanize (as a namespace)
+;
+; The module itself is what the package sets,
+; instead of its methods: so, there's just one
+; symbol to clash with, however many words it has
+;===============================================
+
+humanize: module [
+    units: ["bytes" "KB" "MB" "GB" "TB" "PB"]
+
+    trimmed: method [n][
+        rounded: round.to: 1 to :floating n
+        (rounded = floor rounded)? -> to :string to :integer rounded
+                                   -> to :string rounded
+    ]
+
+    bytes: method.public [n :integer][
+        ;; description: « get human-readable version of given number of bytes
+        ;; returns: :string
+        unit: 0
+        while [and? [n >= 1024][unit < dec size \units]][
+            n: n / 1024.0
+            unit: unit + 1
+        ]
+        ~"|\trimmed n| |\units\[unit]|"
+    ]
+
+    plural: method.public [n :integer noun :string][
+        ;; description: « get given noun along with its count
+        ;; returns: :string
+        (n = 1)? -> ~"|n| |noun|"
+                 -> ~"|n| |noun|s"
+    ]
+]

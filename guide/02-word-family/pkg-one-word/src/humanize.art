@@ -1,0 +1,49 @@
+;===============================================
+; humanize (as one word)
+;
+; One word, its variants as attributes: the way
+; to go when they are all about the same thing
+; (here: "make this number readable")
+;===============================================
+
+export module [
+    units: ["bytes" "KB" "MB" "GB" "TB" "PB"]
+
+    trimmed: method [n][
+        rounded: round.to: 1 to :floating n
+        (rounded = floor rounded)? -> to :string to :integer rounded
+                                   -> to :string rounded
+    ]
+
+    asBytes: method [n][
+        unit: 0
+        while [and? [n >= 1024][unit < dec size \units]][
+            n: n / 1024.0
+            unit: unit + 1
+        ]
+        ~"|\trimmed n| |\units\[unit]|"
+    ]
+
+    asCount: method [n noun][
+        (n = 1)? -> ~"|n| |noun|"
+                 -> ~"|n| |noun|s"
+    ]
+
+    humanize: method.public [n :integer][
+        ;; description: « get human-readable version of given number
+        ;; options: [
+        ;;      bytes: « as a file size
+        ;;      of: :string « as the count of given noun
+        ;; ]
+        ;; returns: :string
+        ;; example: {
+        ;;      humanize 1234567              ; => "1,234,567"
+        ;;      humanize.bytes 1536           ; => "1.5 KB"
+        ;;      humanize.of: "apple" 3        ; => "3 apples"
+        ;; }
+        if attr 'bytes -> return \asBytes n
+        if noun: <= attr 'of -> return \asCount n noun
+
+        reverse join.with: "," split.every: 3 reverse to :string n
+    ]
+]

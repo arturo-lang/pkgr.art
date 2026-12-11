@@ -1,0 +1,53 @@
+;===============================================
+; countries
+;
+; The world's countries, at hand
+; (a sample of them, that is)
+;===============================================
+
+export module [
+    ;---------------------------
+    ; Private
+    ;---------------------------
+
+    ; the data, by country code: not loaded yet
+    loaded: null
+
+    ; `./` is relative to *this* file,
+    ; wherever the package gets called from
+    table: method [][
+        if null? \loaded [
+            rows: #[]
+            loop read.csv.withHeaders ./"../data/countries.csv" 'row ->
+                rows\[row\code]: row
+            \loaded: rows
+        ]
+        \loaded
+    ]
+
+    ;---------------------------
+    ; Public
+    ;---------------------------
+
+    country: method.public [code :string :literal][
+        ;; description: « get info about country with given (two-letter) code
+        ;; returns: :dictionary :null
+        ;; example: {
+        ;;      country "GR"
+        ;;      ; => [code:GR name:Greece capital:Athens currency:EUR calling:30 continent:Europe]
+        ;; }
+        key: upper to :string code
+        rows: \table
+        if key? rows key -> return rows\[key]
+        null
+    ]
+
+    countries: method.public [][
+        ;; description: « get all countries
+        ;; returns: :block
+        ;; example: {
+        ;;      select countries 'c -> c\continent = "Oceania"
+        ;; }
+        values \table
+    ]
+]

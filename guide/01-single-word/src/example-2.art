@@ -1,0 +1,16 @@
+; what if there's already something called `slug` in our code?
+slug: "a small, slimy creature"
+
+; `import` never overwrites anything: it's an error instead
+print ["does it clash?" throws? [ import ./"../pkg" ]]
+
+; so, we give it the name we want...
+import.as: #[slugify: 'slug] ./"../pkg"!
+print slugify "Hello, World!"
+
+; ...or get it as a dictionary & set nothing at all
+text: import.lean ./"../pkg"!
+print text\slug.with: "_" "Hello, World!"
+
+; and ours is still there
+print slug

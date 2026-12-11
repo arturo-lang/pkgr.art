@@ -1,0 +1,20 @@
+; What's already there, on every computer: no library to
+; install or to look for - `foreign` knows about the system's
+
+define :area [rows :u16 columns :u16 width :u16 height :u16]
+
+; The very same function doesn't always have the same name,
+; or the same constants, everywhere: so, these are decided once,
+; in here - and nobody else has to think about platforms
+macos?: sys\os = 'macos
+
+askForArea: (macos?)? -> 1074295912 -> 21523        ; (= TIOCGWINSZ)
+
+load:     foreign 'getloadavg ['averages [3 :f64] count :cint] :cint
+terminal: foreign 'ioctl [file :cint request :culong ... 'area :area] :cint
+pipe:     foreign 'mkfifo [path :string mode :cuint] :cint
+
+; what C calls `errno`, is actually a function
+errorAt:  (macos?)? -> foreign '__error [] :pointer
+                    -> foreign '__errno_location [] :pointer
+errorText: foreign 'strerror [code :cint] :string

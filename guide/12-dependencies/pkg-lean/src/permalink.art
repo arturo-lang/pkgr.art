@@ -1,0 +1,24 @@
+;===============================================
+; permalink
+;
+; Web addresses for articles: built on top of
+; two other packages (see: 01 & 02)
+;===============================================
+
+export module [
+    ; What we depend on, stays with us - and each package has a name:
+    ; `import.lean` gives back a dictionary, instead of setting anything
+    ;
+    ; (normally: `import.lean 'slug`)
+    slugs: import.lean ./"../../../01-single-word/pkg"
+    humanized: import.lean ./"../../../02-word-family/pkg"
+
+    permalink: method.public [title :string number :integer][
+        ;; description: « get permanent address for article with given title & number
+        ;; returns: :string
+        ;; example: {
+        ;;      permalink "Hello World!" 3      ; => /3rd/hello-world
+        ;; }
+        ~"/|\humanized\ordinal number|/|\slugs\slug title|"
+    ]
+]

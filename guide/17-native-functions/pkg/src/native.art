@@ -1,0 +1,13 @@
+; The C library, as it is: nothing more than its
+; signatures, one by one, straight from its header
+; (https://facebook.github.io/zstd/zstd_manual.html)
+
+import.library "zstd"
+
+bound:       foreign 'ZSTD_compressBound [size :csize] :csize
+compress:    foreign 'ZSTD_compress [dst :pointer capacity :csize src :binary size :csize level :cint] :csize
+decompress:  foreign 'ZSTD_decompress [dst :pointer capacity :csize src :binary size :csize] :csize
+contentSize: foreign 'ZSTD_getFrameContentSize [src :binary size :csize] :u64
+isError:     foreign 'ZSTD_isError [code :csize] :cuint
+errorName:   foreign 'ZSTD_getErrorName [code :csize] :string
+maxLevel:    foreign 'ZSTD_maxCLevel [] :cint

@@ -1,0 +1,32 @@
+; approach #2: a block, with the repository open
+; only while it runs
+import ./"../pkg-block"
+import ./"sample.art"!
+
+folder: sampleRepository
+kept: null
+latest: ø
+
+inRepository folder 'repo [
+    print ["on branch:" repo\branch]
+    latest: first repo\commits 1
+    kept: repo
+]
+print latest\summary
+print kept
+
+; closed, even when something goes wrong
+err: try [
+    inRepository folder 'repo [
+        kept: repo
+        throw "ouch"
+    ]
+]
+print [err\message "->" kept]
+
+; one inside the other? no problem
+inRepository folder 'outer [
+    inRepository folder 'inner [ kept: inner ]
+    print [kept "-" outer\branch]
+]
+delete.directory folder

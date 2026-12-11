@@ -1,0 +1,5 @@
+; All errors `calc` may throw, so that
+; whoever uses it can tell them apart
+
+calcSyntax:  to :errorKind "Calc Syntax Error"
+calcUnknown: to :errorKind "Calc Unknown Variable"

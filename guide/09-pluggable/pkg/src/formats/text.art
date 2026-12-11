@@ -1,0 +1,10 @@
+; plain text, in columns
+reportFormat 'text $[headers rows][
+    widths: map.with: 'i headers 'header ->
+        max map rows ++ @[headers] 'row -> size row\[i]
+
+    lines: map (@[headers] ++ rows) 'row ->
+        strip.end join.with: "  " map.with: 'i row 'cell -> pad.right cell widths\[i]
+
+    join.lines lines
+]

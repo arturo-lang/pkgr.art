@@ -1,0 +1,15 @@
+import ./"../pkg"!              ; once it's published: import 'slug!
+
+print slug "Hello, World!"
+print slug "  Arturo 0.11: what's new?  "
+print slug "Καλημέρα, Κόσμε!"
+
+; variants are attributes: just like with any built-in function
+print slug.with: "_" "Hello, World!"
+print slug.max: 18 "The quick brown fox jumps over the lazy dog"
+
+; it's a word like any other: so, it goes wherever a function goes
+print map ["First Post" "Second Post"] => slug
+["First Post" "Second Post"] | map => slug
+                             | join.with: ", "
+                             | print

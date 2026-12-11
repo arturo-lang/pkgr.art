@@ -1,0 +1,39 @@
+;===============================================
+; Run every single example in here
+;
+;   arturo check.art                  all of them
+;   arturo check.art 17 18            just these
+;   arturo check.art --show           + what they print
+;   arturo check.art --with:<path>    with another Arturo
+;===============================================
+
+binary: (key? args "with")? -> args\with -> sys\binary
+wanted: select arg 'value -> not? prefix? value "--"      ; (as they are: 08, not 8)
+
+failed: 0
+found: 0
+examples: sort select list.recursive path\current 'file ->
+    match? file {/\d\d-[^\/]+\/src\/example[^\/]*\.art$/}
+
+loop examples 'file [
+    name: replace file path\current ++ "/" ""
+    if and? -> not? empty? wanted
+            -> not? some? wanted 'w -> prefix? name w -> continue
+
+    found: found + 1
+    result: execute.code ~{"|binary|" "|file|" 2>&1}
+
+    ; (a warning is as bad as an error)
+    ok: and? -> zero? result\code
+             -> not? match? result\output {/Error ╞|▲/}
+
+    print [(ok)? -> color #green "✔" -> color #red "✘" name]
+    if or? not? ok key? args "show" -> print result\output
+    unless ok -> failed: failed + 1
+]
+
+if zero? found -> panic.unstyled "nothing to run"
+
+print ""
+unless zero? failed -> panic.unstyled ~"|failed| failed"
+print "Everything's fine!"

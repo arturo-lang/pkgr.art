@@ -1,0 +1,18 @@
+;===============================================
+; slug (as a plain function)
+;
+; The shortest package there is: a file with a
+; function in it. Good enough, as long as there's
+; nothing to hide
+;===============================================
+
+slug: function [title :string][
+    ;; description: « get URL-friendly version of given title
+    ;; returns: :string
+    ;; example: {
+    ;;      slug "Hello, World!"                  ; => "hello-world"
+    ;; }
+    parts: split.by: " " replace lower title {/(*UTF8)[^\p{L}\d]+/} " "
+
+    join.with: "-" select parts 'part -> not? empty? part
+]

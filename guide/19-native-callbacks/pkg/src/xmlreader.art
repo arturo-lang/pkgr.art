@@ -1,0 +1,144 @@
+;===============================================
+; xmlreader
+;
+; Read XML bit by bit, no matter how big it is
+; (needs: libexpat)
+;===============================================
+
+xmlInvalid: to :errorKind "Invalid XML"
+
+export module ::
+
+;---------------------------
+; Types
+;---------------------------
+
+define :reader [
+    init: method [native][
+        \native: native
+        \parser: native\create null
+
+        \listeners: #[]
+
+        ; What C is going to call. It will keep doing so for as long
+        ; as we feed it: so, they have to live as long as we do - that
+        ; is: in here. (If we just gave it our functions, they would be
+        ; gone by the time it needs them)
+        ;
+        ; All they do, is turn what C says into something sensible &
+        ; pass it on to whoever's interested
+        \callbacks: @[
+            callback [data :pointer name :string attributes :pointer] :nothing [
+                \started name attributes
+            ]
+            callback [data :pointer name :string] :nothing [
+                \notify 'close @[name]
+            ]
+            callback [data :pointer text :pointer length :cint] :nothing [
+                ; (it doesn't end with a zero, like strings do in C:
+                ; so, we have to say how much of it is ours)
+                \notify 'text @[to.size: length :string text]
+            ]
+        ]
+        native\onElement \parser \callbacks\0 \callbacks\1
+        native\onText \parser \callbacks\2
+    ]
+
+    ;-- what users call
+
+    onOpen: method [action :function][
+        ;; description: « when a tag opens, call function with its name & attributes
+        \listeners\open: var 'action
+        this
+    ]
+
+    onClose: method [action :function][
+        ;; description: « when a tag closes, call function with its name
+        \listeners\close: var 'action
+        this
+    ]
+
+    onText: method [action :function][
+        ;; description: « when there's text, call function with it
+        \listeners\text: var 'action
+        this
+    ]
+
+    feed: method [data :string][
+        ;; description: « read some more
+        \parsed data 0
+        this
+    ]
+
+    finish: method [][
+        ;; description: « that's all there is
+        unless null? \parser [
+            \parsed "" 1
+            \release
+        ]
+    ]
+
+    ;-- everything else
+
+    parsed: method [data final][
+        if null? \parser -> throw.as: xmlInvalid "already finished"
+
+        if zero? \native\feed \parser data size data final [
+            reason: \native\errorText \native\errorCode \parser
+            line: \native\line \parser
+
+            ; (there's no way to go on, after that)
+            \release
+            throw.as: xmlInvalid ~"|reason| (line |line|)"
+        ]
+    ]
+
+    release: method [][
+        unless null? \parser -> \native\free \parser
+        \parser: null
+    ]
+
+    started: method [name attributes][
+        ; names & values, one after the other: [name value name value...]
+        result: #[]
+        count: \native\attributeCount \parser
+        if count > 0 ->
+            loop to.size: count [:string] attributes [key value] ->
+                result\[key]: value
+
+        \notify 'open @[name result]
+    ]
+
+    ; (a function in a field gets called, as soon as we mention
+    ; it: that's why they're in a dictionary)
+    notify: method [what arguments][
+        if key? \listeners what [
+            listener: \listeners\[what]
+            call 'listener arguments
+        ]
+    ]
+
+    string: method [][ "<xml reader>" ]
+]
+
+;---------------------------
+; Private
+;---------------------------
+
+native: import.lean ./"native.art"
+
+;---------------------------
+; Public
+;---------------------------
+
+xmlReader: method.public [][
+    ;; description: « get new XML reader
+    ;; returns: :reader
+    ;; example: {
+    ;;      reader: xmlReader!
+    ;;      reader\onOpen $[name attributes][ print name ]
+    ;;      reader\feed "<a><b/></a>"
+    ;;      reader\finish
+    ;; }
+    to :reader @[\native]
+]

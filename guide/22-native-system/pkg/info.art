@@ -1,0 +1,3 @@
+entry: {src/machine}
+requires: [> 0.10.0]
+needs: [ffi]

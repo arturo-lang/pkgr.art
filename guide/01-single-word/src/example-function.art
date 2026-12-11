@@ -1,0 +1,5 @@
+; the other approach: a plain function, no module
+import ./"../pkg-function"!
+
+print slug "Hello, World!"
+print map ["First Post" "Second Post"] => slug

@@ -1,0 +1,15 @@
+; expat, as it is
+; (https://libexpat.github.io/doc/api/latest/)
+
+import.library "expat"
+
+create:     foreign 'XML_ParserCreate [encoding :string] :pointer
+free:       foreign 'XML_ParserFree [parser :pointer] :nothing
+onElement:  foreign 'XML_SetElementHandler [parser :pointer start :pointer finish :pointer] :nothing
+onText:     foreign 'XML_SetCharacterDataHandler [parser :pointer action :pointer] :nothing
+feed:       foreign 'XML_Parse [parser :pointer data :string size :cint final :cint] :cint
+
+attributeCount: foreign 'XML_GetSpecifiedAttributeCount [parser :pointer] :cint
+line:       foreign 'XML_GetCurrentLineNumber [parser :pointer] :culong
+errorCode:  foreign 'XML_GetErrorCode [parser :pointer] :cint
+errorText:  foreign 'XML_ErrorString [code :cint] :string

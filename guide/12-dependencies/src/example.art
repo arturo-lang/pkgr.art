@@ -1,0 +1,10 @@
+; a `slug` of our own: not a problem
+slug: "a small, slow animal"
+
+import ./"../pkg"!
+
+print permalink "Hello World!" 3
+
+; what it depends on is nobody else's business
+print slug
+print set? 'ordinal

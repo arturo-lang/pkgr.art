@@ -1,0 +1,15 @@
+; approach #3: just one symbol - the module
+import ./"../pkg-namespace"!
+
+print humanize\bytes 1536
+print humanize\plural 3 "apple"
+
+; its words can still be called by their name alone:
+; for as long as a block runs...
+using.flat humanize [
+    print plural 1 "pear"
+]
+
+; ...or from now on
+export humanize!
+print plural 5 "pear"

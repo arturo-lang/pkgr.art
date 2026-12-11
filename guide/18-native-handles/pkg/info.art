@@ -1,0 +1,3 @@
+entry: {src/repository}
+requires: [> 0.10.0]
+needs: [ffi]

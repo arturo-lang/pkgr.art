@@ -1,0 +1,31 @@
+;===============================================
+; repository (for as long as we need it)
+;
+; Same as the other one, only here... there's
+; nothing to close - and nothing to forget
+;===============================================
+
+; (normally, all of it would be in a single package:
+; the one does not exclude the other)
+import ./"../../pkg"
+
+export module [
+    ; (what's open is a parameter, and not a field: there may be
+    ; another repository being used inside the block)
+    within: method.inline [_repository _name _action][
+        \failure: try [ loop @[_repository] _name _action ]
+
+        _repository\close
+        if error? \failure -> throw \failure
+    ]
+
+    inRepository: method.public.inline [_path :string _name :literal _action :block][
+        ;; description: « open repository at given path, run block with it & close it
+        ;; example: {
+        ;;      inRepository "." 'repo [
+        ;;          print repo\branch
+        ;;      ]
+        ;; }
+        \within (repository _path) _name _action
+    ]
+]

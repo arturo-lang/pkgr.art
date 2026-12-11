@@ -1,0 +1,25 @@
+; approach #2: something that keeps running in the
+; background, and calls us back when there's news
+import ./"../pkg-service"!
+
+folder: path\temp ++ "watched"
+write.directory null folder
+
+watch.every: 50 folder 'change [
+    print [change\what extract.filename change\file]
+]
+
+; (meanwhile, we're free to do whatever we like)
+pause 300
+write "hello" folder ++ "/notes.txt"
+pause 300
+write "hello again" folder ++ "/notes.txt"
+pause 300
+delete folder ++ "/notes.txt"
+pause 300
+
+unwatch folder
+write "nobody's watching" folder ++ "/other.txt"
+pause 200
+print "done"
+delete.directory folder

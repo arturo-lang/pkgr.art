@@ -1,0 +1,97 @@
+;===============================================
+; region
+;
+; Areas made out of rectangles: add them,
+; subtract them, see what's in there
+; (needs: libcairo)
+;===============================================
+
+regionFailed: to :errorKind "Region Error"
+
+;---------------------------
+; Types
+;---------------------------
+
+; A value - it just happens to live in C. In `(a + b) - c`,
+; nobody has a name for `a + b`: so, nobody could ever close it.
+; That's why it has to close itself (see: `native.art`)
+;
+; (out here, so that people can have a `function [area :region]`)
+define :region [
+    init: method [native handle][
+        \native: native
+        \handle: handle
+    ]
+
+    ; operations give back a new one, as with numbers:
+    ; C would change ours - so, we work on a copy
+    add: method [other :region][ \combined 'union other ]
+    sub: method [other :region][ \combined 'subtract other ]
+
+    common: method [other :region][
+        ;; description: « get what's in both this region & given one
+        ;; returns: :region
+        \combined 'overlap other
+    ]
+
+    has?: method [x :integer y :integer][
+        ;; description: « check if given point is in there
+        ;; returns: :logical
+        not? zero? \native\has \handle x y
+    ]
+
+    boxes: method [][
+        ;; description: « get rectangles it consists of, as [x y width height]
+        ;; returns: :block
+        map 0..dec \native\count \handle 'i [
+            box: ø
+            \native\box \handle i 'box
+            @[box\x box\y box\width box\height]
+        ]
+    ]
+
+    area: method [][
+        ;; description: « get total area
+        ;; returns: :integer
+        sum map \boxes 'box -> box\2 * box\3
+    ]
+
+    equal?: method [other][
+        and? -> is? :region other
+             -> not? zero? \native\same \handle other\handle
+    ]
+
+    string: method [][ ~"<region: |\area|>" ]
+
+    ;-- everything else
+
+    checked: method [status][
+        unless zero? status -> throw.as: regionFailed "out of memory"
+    ]
+
+    combined: method [how other][
+        result: \native\copy \handle
+        operation: get \native how
+        \checked call 'operation @[result other\handle]
+        to :region @[\native result]
+    ]
+]
+
+;---------------------------
+; Public
+;---------------------------
+
+export module [
+    native: import.lean ./"native.art"
+
+    region: method.public [x :integer y :integer width :integer height :integer][
+        ;; description: « get rectangular region
+        ;; returns: :region
+        ;; example: {
+        ;;      corner: region 0 0 10 10!
+        ;;      print corner\area                   ; => 100
+        ;; }
+        box: to :box @[x y width height]
+        to :region @[\native \native\create 'box]
+    ]
+]

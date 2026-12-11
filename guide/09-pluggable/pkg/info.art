@@ -1,0 +1,5 @@
+entry: {src/report}
+provides: #[
+    csv: {src/extras/csv}
+]
+requires: [> 0.10.0]

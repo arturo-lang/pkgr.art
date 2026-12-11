@@ -1,0 +1,14 @@
+; The fast way: with zlib (which is almost everywhere)
+;
+; If the library - or support for native code altogether - is
+; missing, this fails as soon as it's loaded: and that's the idea
+
+import.library ["z" "zlib1"]
+
+export module [
+    native: foreign 'adler32 [start :culong data :binary size :cuint] :culong
+
+    adler: method.public [data :binary][
+        \native 1 data size data
+    ]
+]

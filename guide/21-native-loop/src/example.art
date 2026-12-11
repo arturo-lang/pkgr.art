@@ -1,0 +1,30 @@
+import ./"../pkg"!
+
+; (hidden, so that it runs anywhere: without that, there would
+; be a real window - and a real keyboard, to play with)
+win: window.hidden "Catch me" 320 200!
+
+x: 0
+frames: 0
+win\simulate "Right" true
+
+while [win\open?][
+    if win\pressed? "Right"  -> x: x + 10
+    if win\pressed? "Left"   -> x: x - 10
+    if win\pressed? "Escape" -> break
+
+    win\clear #black
+    win\rectangle #orange x 90 20 20
+    win\show
+
+    frames: frames + 1
+    if frames = 5 [
+        win\simulate "Right" false
+        print ["at x =" x "there's:" win\at x+10 100 "- and at 0:" win\at 0 0]
+    ]
+    if frames = 10 -> win\simulate "Escape" true
+]
+win\close
+
+print ["frames:" frames "x:" x]
+print win

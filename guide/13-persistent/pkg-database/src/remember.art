@@ -1,0 +1,74 @@
+;===============================================
+; remember
+;
+; Don't do the same (slow) thing twice: results
+; are kept in a database, and may expire
+;===============================================
+
+export module [
+    ;---------------------------
+    ; Private
+    ;---------------------------
+
+    db: null
+    found: null
+
+    ; the database is only opened, when it's really needed
+    ; (it gets closed on its own, when the program ends)
+    open: method [][
+        unless null? \db -> return ø
+
+        \db: connect path\temp ++ "arturo-remember.db"
+        query \db {!sql
+            CREATE TABLE IF NOT EXISTS remembered (
+                name  TEXT PRIMARY KEY,
+                value TEXT,
+                at    INTEGER
+            )
+        }
+    ]
+
+    lookup: method [name oldest][
+        \open
+        query.value \db .with: @[name oldest]
+            {!sql SELECT value FROM remembered WHERE name = ? AND at >= ?}
+    ]
+
+    save: method [name value][
+        ; (JSON, and not code: so, there's nothing in
+        ; there that could ever be executed)
+        row: @[name (write.json value ø) to :integer now]
+        query \db .with: row
+            {!sql INSERT OR REPLACE INTO remembered VALUES (?, ?, ?)}
+        value
+    ]
+
+    ;---------------------------
+    ; Public
+    ;---------------------------
+
+    remember: method.public.inline [_name :string _action :block][
+        ;; description: « get result of given block - or the one from last time, if there is one
+        ;; options: [
+        ;;      for: :integer « how long it stays valid, in seconds (default: forever)
+        ;; ]
+        ;; returns: :any
+        ;; example: {
+        ;;      page: remember.for: 3600 "homepage" [ read "https://arturo-lang.io" ]
+        ;; }
+        \maxAge: attr 'for
+        \oldest: (null? \maxAge)? -> 0
+                                  -> (to :integer now) - \maxAge
+
+        \found: \lookup _name \oldest
+        (null? \found)? -> \save _name do _action
+                        -> read.json \found
+    ]
+
+    forget: method.public [name :string][
+        ;; description: « forget about result with given name
+        \open
+        query \db .with: @[name]
+            {!sql DELETE FROM remembered WHERE name = ?}
+    ]
+]

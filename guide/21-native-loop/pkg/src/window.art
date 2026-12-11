@@ -1,0 +1,157 @@
+;===============================================
+; window
+;
+; A window, to draw on & play with
+; (needs: SDL2)
+;===============================================
+
+windowFailed: to :errorKind "Window Error"
+
+export module ::
+
+;---------------------------
+; Types
+;---------------------------
+
+; The loop belongs to our users: we just tell them if there's
+; still a reason to go on, and what's been going on meanwhile
+define :window [
+    init: method [native title width height hidden][
+        \native: native
+
+        if hidden -> native\environment "SDL_VIDEODRIVER" "dummy" 1
+        if 0 > native\init 32 -> throw.as: windowFailed native\problem
+
+        ; (0x2FFF0000: anywhere on the screen)
+        \handle: native\window title 805240832 805240832 width height 0
+        if null? \handle -> throw.as: windowFailed native\problem
+
+        \renderer: native\renderer native\surface \handle
+        \held: []
+        \clicks: []
+
+        ; big enough for any kind of event: the same
+        ; memory is used over and over again
+        \event: allocate 56
+    ]
+
+    ;-- what users call
+
+    open?: method [][
+        ;; description: « is it still there? (also, get whatever's happened since last time)
+        ;; returns: :logical
+        \clicks: []
+        while [and? -> not? null? \handle
+                    -> one? \native\poll \event] ->
+            \handled to :u32 \event
+
+        not? null? \handle
+    ]
+
+    pressed?: method [key :string][
+        ;; description: « is given key being pressed right now? (e.g. "Left", "Space", "A")
+        ;; returns: :logical
+        contains? \held key
+    ]
+
+    clear: method [color :color][
+        ;; description: « fill window with given color
+        \ink color
+        \native\clear \renderer
+    ]
+
+    rectangle: method [color :color x y width height][
+        ;; description: « draw a rectangle
+        \ink color
+        area: to :rectangle @[to :integer x to :integer y width height]
+        \native\fill \renderer 'area
+    ]
+
+    show: method [][
+        ;; description: « show what's been drawn & wait until it's time for the next frame
+        \native\show \handle
+        \native\wait 16
+    ]
+
+    at: method [x :integer y :integer][
+        ;; description: « get color at given position
+        ;; returns: :color
+        area: to :rectangle @[x y 1 1]
+        pixel: allocate 4
+        \native\pixels \renderer 'area 376840196 pixel 4      ; (= RGBA, byte by byte)
+        to :color to :block to.size: 4 :binary pixel
+    ]
+
+    close: method [][
+        ;; description: « close window
+        if null? \handle -> return ø
+        \native\freeRenderer \renderer
+        \native\freeWindow \handle
+        \native\quit
+        \handle: null
+    ]
+
+    simulate: method [key :string down :logical][
+        ;; description: « pretend that given key has been pressed or released (for tests)
+        code: \native\keyCode key
+        pressed: to :keyEvent @[(down)? -> 768 -> 769 0 0 (down)? -> 1 -> 0 0 0 0 0 code 0 0]
+        \native\copyKeyEvent \event 'pressed 32
+        \native\push \event
+    ]
+
+    ;-- everything else
+
+    ; the first number says what it really is:
+    ; so, we read the very same memory again, as that
+    handled: method [kind][
+        when [
+            kind = 256 -> \close
+
+            contains? [768 769] kind [
+                key: \native\keyName get to :keyEvent \event 'key
+                \held: remove \held key
+                if kind = 768 -> \held: \held ++ key
+            ]
+
+            kind = 1025 [
+                mouse: to :mouseEvent \event
+                \clicks: \clicks ++ @[#[x: mouse\x y: mouse\y]]
+            ]
+            any -> ø
+        ]
+    ]
+
+    ink: method [color][
+        c: extract color
+        \native\color \renderer c\red c\green c\blue c\alpha
+    ]
+
+    string: method [][ (null? \handle)? -> "<window: closed>" -> "<window>" ]
+]
+
+;---------------------------
+; Private
+;---------------------------
+
+native: import.lean ./"native.art"
+
+;---------------------------
+; Public
+;---------------------------
+
+window: method.public [title :string width :integer height :integer][
+    ;; description: « open window with given title & size
+    ;; options: [
+    ;;      hidden: :logical « don't show it (e.g. for tests, or when there's no screen)
+    ;; ]
+    ;; returns: :window
+    ;; example: {
+    ;;      win: window "Hello" 320 200!
+    ;;      while [win\open?][
+    ;;          win\clear #black
+    ;;          win\show
+    ;;      ]
+    ;; }
+    hidden: attr 'hidden
+    to :window @[\native title width height hidden = true]
+]

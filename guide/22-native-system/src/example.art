@@ -1,0 +1,16 @@
+import ./"../pkg"!
+
+print ["load:" size loadAverage "numbers -" every? loadAverage 'n -> n >= 0]
+
+; (there's one only when somebody's looking)
+terminal: terminalSize
+print (null? terminal)? -> "no terminal"
+                        -> "there's a terminal"
+
+pipe: namedPipe path\temp ++ "arturo-pipe"
+print ["created:" contains? list path\temp pipe]
+
+; twice? the system won't have it - and here's why
+err: try -> namedPipe pipe
+print [err\kind "->" last split.by: ": " err\message]
+delete pipe

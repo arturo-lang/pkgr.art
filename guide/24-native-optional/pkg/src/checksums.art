@@ -1,0 +1,55 @@
+;===============================================
+; checksums
+;
+; Fast when it can be - correct, either way
+;===============================================
+
+export module [
+    ;---------------------------
+    ; Private
+    ;---------------------------
+
+    ; Two modules with the very same methods in them: we choose
+    ; one, only once - and nobody has to think about it again
+    pure: import.lean ./"pure.art"
+    fast: null
+    tried: false
+
+    available?: method [][
+        unless \tried [
+            \tried: true
+            try [ \fast: import.lean ./"fast.art" ]
+        ]
+        not? null? \fast
+    ]
+
+    ;---------------------------
+    ; Public
+    ;---------------------------
+
+    adler32: method.public [data :string :binary][
+        ;; description: « get Adler-32 checksum of given data
+        ;; options: [
+        ;;      pure: :logical « don't use any native code
+        ;; ]
+        ;; returns: :integer
+        ;; example: {
+        ;;      adler32 "Wikipedia"         ; => 300286872
+        ;; }
+        slowly: attr 'pure
+        data: to :binary data
+
+        ; (`!`: what comes next, needs it to be there)
+        quickly: \available?!
+
+        if slowly = true -> return \pure\adler data
+        unless quickly   -> return \pure\adler data
+        \fast\adler data
+    ]
+
+    nativeChecksums?: method.public [][
+        ;; description: « is native code used?
+        ;; returns: :logical
+        \available?
+    ]
+]

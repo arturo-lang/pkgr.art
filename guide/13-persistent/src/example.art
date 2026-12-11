@@ -1,0 +1,26 @@
+import ./"../pkg"!
+
+; (normally, there's no need for `.in`)
+folder: path\temp
+file: folder ++ "my-app.json"
+if exists? file -> delete file
+
+defaults: #[theme: "light" size: 12]
+
+config: settings.in: folder "my-app" defaults
+print config\theme
+
+config\theme: "dark"
+config\size: config\size + 2
+print read file
+
+; next time we run, it's all still there
+again: settings.in: folder "my-app" defaults!
+print [again\theme again\size]
+
+err: try -> config\tehme
+print err\message
+
+again\reset
+print again
+delete file

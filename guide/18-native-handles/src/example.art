@@ -1,0 +1,23 @@
+import ./"../pkg"
+import ./"sample.art"!
+
+folder: sampleRepository
+
+repo: repository folder!
+print ["on branch:" repo\branch]
+
+; plain values: they're still fine after we've closed it
+latest: repo\commits 2
+repo\close
+repo\close                      ; (no harm done)
+
+loop latest 'commit ->
+    print [size commit\id commit\author "-" commit\summary]
+
+print repo
+err: try -> repo\branch
+print [err\kind "->" err\message]
+
+err: try -> repository "/nowhere/to/be/found"
+print [err\kind "->" err\message]
+delete.directory folder

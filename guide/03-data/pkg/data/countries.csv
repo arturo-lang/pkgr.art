@@ -1,0 +1,57 @@
+code,name,capital,currency,calling,continent
+AR,Argentina,Buenos Aires,ARS,54,South America
+AU,Australia,Canberra,AUD,61,Oceania
+AT,Austria,Vienna,EUR,43,Europe
+BE,Belgium,Brussels,EUR,32,Europe
+BR,Brazil,Brasília,BRL,55,South America
+BG,Bulgaria,Sofia,EUR,359,Europe
+CA,Canada,Ottawa,CAD,1,North America
+CL,Chile,Santiago,CLP,56,South America
+CN,China,Beijing,CNY,86,Asia
+CO,Colombia,Bogotá,COP,57,South America
+HR,Croatia,Zagreb,EUR,385,Europe
+CY,Cyprus,Nicosia,EUR,357,Europe
+CZ,Czechia,Prague,CZK,420,Europe
+DK,Denmark,Copenhagen,DKK,45,Europe
+EG,Egypt,Cairo,EGP,20,Africa
+EE,Estonia,Tallinn,EUR,372,Europe
+FI,Finland,Helsinki,EUR,358,Europe
+FR,France,Paris,EUR,33,Europe
+DE,Germany,Berlin,EUR,49,Europe
+GR,Greece,Athens,EUR,30,Europe
+HU,Hungary,Budapest,HUF,36,Europe
+IS,Iceland,Reykjavík,ISK,354,Europe
+IN,India,New Delhi,INR,91,Asia
+ID,Indonesia,Jakarta,IDR,62,Asia
+IE,Ireland,Dublin,EUR,353,Europe
+IT,Italy,Rome,EUR,39,Europe
+JP,Japan,Tokyo,JPY,81,Asia
+KE,Kenya,Nairobi,KES,254,Africa
+KR,South Korea,Seoul,KRW,82,Asia
+LV,Latvia,Riga,EUR,371,Europe
+LT,Lithuania,Vilnius,EUR,370,Europe
+LU,Luxembourg,Luxembourg,EUR,352,Europe
+MT,Malta,Valletta,EUR,356,Europe
+MX,Mexico,Mexico City,MXN,52,North America
+MA,Morocco,Rabat,MAD,212,Africa
+NL,Netherlands,Amsterdam,EUR,31,Europe
+NZ,New Zealand,Wellington,NZD,64,Oceania
+NG,Nigeria,Abuja,NGN,234,Africa
+NO,Norway,Oslo,NOK,47,Europe
+PE,Peru,Lima,PEN,51,South America
+PL,Poland,Warsaw,PLN,48,Europe
+PT,Portugal,Lisbon,EUR,351,Europe
+RO,Romania,Bucharest,RON,40,Europe
+RS,Serbia,Belgrade,RSD,381,Europe
+SK,Slovakia,Bratislava,EUR,421,Europe
+SI,Slovenia,Ljubljana,EUR,386,Europe
+ES,Spain,Madrid,EUR,34,Europe
+SE,Sweden,Stockholm,SEK,46,Europe
+CH,Switzerland,Bern,CHF,41,Europe
+TH,Thailand,Bangkok,THB,66,Asia
+TR,Türkiye,Ankara,TRY,90,Asia
+UA,Ukraine,Kyiv,UAH,380,Europe
+GB,United Kingdom,London,GBP,44,Europe
+US,United States,"Washington, D.C.",USD,1,North America
+UY,Uruguay,Montevideo,UYU,598,South America
+VN,Vietnam,Hanoi,VND,84,Asia

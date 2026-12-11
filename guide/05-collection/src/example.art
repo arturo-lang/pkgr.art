@@ -1,0 +1,23 @@
+import ./"../pkg"!
+
+recent: ring.of: ["a.txt" "b.txt"] 3!
+
+recent\push "c.txt"
+recent\push "d.txt"
+print recent
+
+; it's a collection like any other
+loop recent 'file -> print ["-" file]
+print map recent => upper
+print select recent 'file -> not? prefix? file "c"
+print [size recent contains? recent "a.txt" recent\0]
+print recent ++ "e.txt"
+print recent -- "c.txt"
+
+; a moving average
+samples: ring 4
+loop [10 20 30 40 50 60] 'n [
+    samples\push n
+    prints [average to :block samples ""]
+]
+print ""

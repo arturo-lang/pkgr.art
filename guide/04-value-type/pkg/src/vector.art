@@ -1,0 +1,77 @@
+;===============================================
+; vector
+;
+; Mathematical vectors, that work just like
+; any other number
+;===============================================
+
+;---------------------------
+; Errors
+;---------------------------
+
+vectorMismatch: to :errorKind "Vector Mismatch"
+
+;---------------------------
+; Types
+;---------------------------
+
+; Out here, and not in the module: people will want to
+; mention it in their own code - e.g. `function [v :vector]`
+define :vector [
+    init: constructor [items :block]
+
+    ;-- operators
+
+    add: method [that :vector][ to :vector @[map \pairs that 'p -> p\0 + p\1] ]
+    sub: method [that :vector][ to :vector @[map \pairs that 'p -> p\0 - p\1] ]
+    neg: method [][ to :vector @[map \items 'x -> neg x] ]
+
+    ; vector * vector is their dot product,
+    ; vector * number scales it
+    mul: method [that :vector :integer :floating :rational][
+        if is? :vector that ->
+            return sum map \pairs that 'p -> p\0 * p\1
+
+        to :vector @[map \items 'x -> x * that]
+    ]
+
+    ;-- comparison
+
+    equal?: method [that][
+        and? -> is? :vector that
+             -> \items = that\items
+    ]
+
+    ;-- conversion
+
+    string: method [][ "⟨" ++ (join.with: ", " map \items 'x -> to :string x) ++ "⟩" ]
+    block:  method [][ \items ]
+    size:   method [][ size \items ]
+
+    ;-- and what's only for vectors
+
+    norm: method [][ sqrt sum map \items 'x -> x * x ]
+
+    ; our items, next to the ones of another vector
+    pairs: method [that][
+        if (size \items) <> size that\items ->
+            throw.as: vectorMismatch ~"|size \items| vs |size that\items| dimensions"
+
+        couple \items that\items
+    ]
+]
+
+;---------------------------
+; Public
+;---------------------------
+
+export module [
+    vec: method.public [items :block][
+        ;; description: « get vector with given items
+        ;; returns: :vector
+        ;; example: {
+        ;;      (vec [1 2 3]) + vec [10 20 30]        ; => ⟨11, 22, 33⟩
+        ;; }
+        to :vector @[items]
+    ]
+]
