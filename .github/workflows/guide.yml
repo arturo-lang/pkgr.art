@@ -26,7 +26,7 @@ defaults:
 jobs:
   Examples:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       # (the packages need things that only 0.11.0 has: once it's
       # out, `do` & `src` can go - and we'll get the latest release)
@@ -51,7 +51,8 @@ jobs:
         run: |
           export PATH="${{ env.arturoDistPath }}:$PATH"
           cd registry/guide
-          arturo check.art
+          # (line by line: so that we know how far it got)
+          stdbuf -oL arturo check.art
         env:
           # (there's no screen in here)
           SDL_VIDEODRIVER: dummy
