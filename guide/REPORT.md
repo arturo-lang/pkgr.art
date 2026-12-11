@@ -32,7 +32,7 @@ f: function [x y][ noisy x + y ]
 print (f 1 2) - 10          ; 3, not -7
 ```
 
-`discard noisy` is the answer (and it's in the conventions), but one has to know. It's the same thing as #2317, really.
+`discard noisy` is the answer (and it's in the conventions), but one has to know. It's the same thing as #1749, really.
 
 ## What I expected to be missing - and isn't
 
