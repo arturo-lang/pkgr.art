@@ -42,8 +42,8 @@ export module [
         ; (`!`: what comes next, needs it to be there)
         quickly: \available?!
 
-        if slowly = true -> return \pure\adler data
-        unless quickly   -> return \pure\adler data
+        if slowly      -> return \pure\adler data
+        unless quickly -> return \pure\adler data
         \fast\adler data
     ]
 

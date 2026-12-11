@@ -152,6 +152,5 @@ window: method.public [title :string width :integer height :integer][
     ;;          win\show
     ;;      ]
     ;; }
-    hidden: attr 'hidden
-    to :window @[\native title width height hidden = true]
+    to :window @[\native title width height attr 'hidden]
 ]
