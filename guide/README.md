@@ -167,7 +167,7 @@ Where it's *not* needed:
 - **Passing an error on**: `err: try [ ... ]`, clean up, `if error? err -> throw err`. It's the very same error, pointing to the line that really failed (08).
 - **Read your options first.** They belong to whoever asks first: in `to :ring @[size (attr 'of) ?? []]`, it's `@` that gets `.of`. So: one line for each option, at the top.
 - **`\field` is yours, `field` is not.** Inside a method, `\count: 1` stays; `count: 1` is gone when it ends.
-- **Functions in fields get called** as soon as they're mentioned. To keep one for later: a dictionary, `\listeners\[name]: var 'action` & then `call 'action @[...]`.
+- **Functions in fields get called** as soon as they're mentioned. To keep one for later: a dictionary, `\listeners\[name]: var 'action` & then `call \listeners\[name] @[...]`.
 - **Words that take a block are `.inline`**, their parameters start with `_` & they have no variables of their own: what they need to remember while the block runs is a parameter too, so that they work one inside the other (08).
 - **Files next to yours** are `./"data/words.txt"`, no matter where you're called from.
 - **What you don't use, `discard`.** A value nobody picks up is still there when your word is done - and it may end up as an argument to whatever comes next: `discard repo\save`.
