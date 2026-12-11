@@ -94,7 +94,8 @@ define :window [
     simulate: method [key :string down :logical][
         ;; description: « pretend that given key has been pressed or released (for tests)
         code: \sdl\keyCode key
-        pressed: to :keyEvent @[(down)? -> 768 -> 769 0 0 (down)? -> 1 -> 0 0 0 0 0 code 0 0]
+        kind: (down)? -> 768 -> 769
+        pressed: to :keyEvent @[kind 0 0 to :integer down 0 0 0 0 code 0 0]
         \sdl\copyKeyEvent \event 'pressed 32
         \sdl\push \event
     ]
