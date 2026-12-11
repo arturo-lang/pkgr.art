@@ -14,13 +14,13 @@ export module [
 
     ; The C functions: nobody outside gets to see them.
     ; Pointers, sizes & return codes stay in here
-    native: import.lean ./"native.art"
+    import ./"native.art"
 
     ; Every C library has its own way to say that something
     ; went wrong: so, let's have a single place that knows it
     checked: method [code][
-        unless zero? \native\isError code ->
-            throw.as: zstdFailed \native\errorName code
+        unless zero? \isError code ->
+            throw.as: zstdFailed \errorName code
         code
     ]
 
@@ -42,9 +42,9 @@ export module [
 
         ; the usual dance: ask how much room it needs, get it, have it
         ; filled - and keep only what's been used (it's freed on its own)
-        capacity: \native\bound size data
+        capacity: \bound size data
         buffer: allocate capacity
-        written: \checked \native\compress buffer capacity data size data level
+        written: \checked \compress buffer capacity data size data level
 
         to.size: written :binary buffer
     ]
@@ -61,12 +61,12 @@ export module [
         asString: attr 'string
 
         ; (-1: unknown, -2: not even Zstandard)
-        capacity: \native\contentSize data size data
+        capacity: \contentSize data size data
         if capacity >= 18446744073709551614 ->
             throw.as: zstdFailed "this is not something we've compressed"
 
         buffer: allocate max @[1 capacity]
-        written: \checked \native\decompress buffer capacity data size data
+        written: \checked \decompress buffer capacity data size data
 
         (asString)? -> to.size: written :string buffer
                     -> to.size: written :binary buffer
