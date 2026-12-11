@@ -35,18 +35,17 @@ polygon: method.public [points :block][
 
 label: method.public [x y content][
     ; options: .size, .fill & .centered
-    options: attrs
-    size: (key? options 'size)? -> options\size -> 14
+    options: extend #[size: 14 fill: #black] attrs
 
     \native\font \context "sans-serif" 0 0
-    \native\fontSize \context size
+    \native\fontSize \context options\size
 
     if key? options 'centered [
         extents: ø
         \native\textSize \context content 'extents
         x: x - extents\width / 2.0
     ]
-    \ink (key? options 'fill)? -> options\fill -> #black
+    \ink options\fill
     \native\moveTo \context x y
     \native\text \context content
 ]
