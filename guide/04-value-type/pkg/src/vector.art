@@ -44,7 +44,7 @@ define :vector [
 
     ;-- conversion
 
-    string: method [][ "⟨" ++ (join.with: ", " map \items 'x -> to :string x) ++ "⟩" ]
+    string: method [][ "⟨" ++ (join.with: ", " \items) ++ "⟩" ]
     block:  method [][ \items ]
     size:   method [][ size \items ]
 
