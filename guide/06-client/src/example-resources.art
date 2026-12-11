@@ -1,6 +1,6 @@
 ; approach #3: a bigger API, split into resources
-import ./"fake-server.art"!
 import ./"../pkg-resources"!
+import ./"fake-server.art"!
 
 server: fakeServer 18903
 pause 500

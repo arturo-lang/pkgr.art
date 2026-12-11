@@ -1,7 +1,7 @@
 ; approach #2: set it up once, use it everywhere
-import ./"fake-server.art"!
 ; (fine for scripts - not if you need two of them)
 import ./"../pkg-singleton"!
+import ./"fake-server.art"!
 
 server: fakeServer 18902
 pause 500
