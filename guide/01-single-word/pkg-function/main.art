@@ -12,7 +12,8 @@ slug: function [title :string][
     ;; example: {
     ;;      slug "Hello, World!"                  ; => "hello-world"
     ;; }
-    parts: split.words replace lower title {/(*UTF8)[^\p{L}\d]+/} " "
-
-    join.with: "-" parts
+    title | lower
+          | replace {/(*UTF8)[^\p{L}\d]+/} " "
+          | split.words
+          | join.with: "-"
 ]
