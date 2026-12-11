@@ -11,7 +11,6 @@ export module [
     ;---------------------------
 
     db: null
-    found: null
 
     ; the database is only opened, when it's really needed
     ; (it gets closed on its own, when the program ends)
@@ -32,6 +31,19 @@ export module [
         \open
         query.value \db .with: @[name oldest]
             {!sql SELECT value FROM remembered WHERE name = ? AND at >= ?}
+    ]
+
+    ; the oldest a result can be, to still be valid
+    oldest: method [maxAge][
+        (null? maxAge)? -> 0
+                        -> (to :integer now) - maxAge
+    ]
+
+    ; (what we found is a parameter, and not a field: there
+    ; may be another `remember` inside the block)
+    recalled: method.inline [_name _found _action][
+        (null? _found)? -> \save _name do _action
+                        -> read.json _found
     ]
 
     save: method [name value][
@@ -56,13 +68,7 @@ export module [
         ;; example: {
         ;;      page: remember.for: 3600 "homepage" [ read "https://arturo-lang.io" ]
         ;; }
-        \maxAge: attr 'for
-        \oldest: (null? \maxAge)? -> 0
-                                  -> (to :integer now) - \maxAge
-
-        \found: \lookup _name \oldest
-        (null? \found)? -> \save _name do _action
-                        -> read.json \found
+        \recalled _name (\lookup _name \oldest attr 'for) _action
     ]
 
     forget: method.public [name :string][
