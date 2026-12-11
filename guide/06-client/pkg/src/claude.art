@@ -129,9 +129,5 @@ claude: method.public [key :string][
     ;;      bot: claude env\ANTHROPIC_API_KEY!
     ;;      print bot\ask "What's the capital of Sweden?"
     ;; }
-    options: new \defaults
-    loop keys \defaults 'option ->
-        if given: <= attr option -> options\[option]: given
-
-    to :client @[key options]
+    to :client @[key extend \defaults attrs]
 ]
