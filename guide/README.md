@@ -161,7 +161,7 @@ Where it's *not* needed:
 
 - **Is the module the last thing in the file?** Then `export module ::` will do, with everything below it: no closing bracket, and one level less of indentation - nice for the long ones (02, 14, 18). If anything has to run after it (09), it's `export module [...]`.
 - **`import` is for code you use, `do` for code you run.** Inside a module, whatever you `import` - words & types - is just for the module. With `do`, it's as if the code was executed right there: what it sets is for everybody. So, your own files are imported as well: `import ./"inner/node.art"`.
-- **Want a name for all of it?** `native: import.lean ./"native.art"` gives back a dictionary, with whatever the file defines: `\native\open`.
+- **Want a name for all of it?** `cairo: import.lean ./"cairo.art"` gives back a dictionary, with whatever the file defines: `\cairo\paint`.
 - **A private type has to be written as it is**: `to :node [...]`. From a string (`to :type "node"`), it won't be found.
 - **Is there already a type with that name?** Then importing it is an error, as with words - and the solution's the same: `import.as: #[vector3: :vector] 'vector`.
 - **Passing an error on**: `err: try [ ... ]`, clean up, `if error? err -> throw err`. It's the very same error, pointing to the line that really failed (08).
@@ -176,7 +176,9 @@ Where it's *not* needed:
 
 ## C libraries
 
-1. **Two files.** `native.art`: the C functions, exactly as they are in the header - and the structs they need. `native: import.lean ./"native.art"`, inside the module - and nobody else will see any of it. The other one: what people actually use. Nobody outside should be able to tell there's C in there.
+1. **Two files.** One with the C functions, exactly as they are in the header - and the structs they need. The other one: what people actually use. Nobody outside should be able to tell there's C in there. The first one gets imported inside the module - and nobody else will see any of it:
+    - `import ./"native.art"`, if only the module's own methods call them & none of their names is one of ours: `\compress ...` (17, 22)
+    - otherwise, a file & a name after the library: `cairo: import.lean ./"cairo.art"`, and then `\cairo\paint ...` - just like `cairo_paint` in its docs (18-21)
 2. **No pointer leaves the package.** Nor sizes, nor return codes.
 3. **Every return code is checked**, in one place, and becomes an error. If it's of no interest: `:nothing`.
 4. **What's opened, gets closed.** What you `allocate` is freed on its own. What *the library* gives you is too, if you say how: `foreign.free: 'cairo_surface_destroy 'cairo_image_surface_create [...] :pointer`. For things people want closed at a given moment (files, connections), also: a `close` (that can be called twice), a block version of it, and an error for whoever uses it afterwards.
