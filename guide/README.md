@@ -1,4 +1,4 @@
-# Writing packages for Arturo
+# The subtle art of writing packages for Arturo
 
 24 kinds of package one could want to write, each with working code: what it looks like inside, and what it feels like to use it.
 
