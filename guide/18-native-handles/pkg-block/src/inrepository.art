@@ -10,6 +10,9 @@
 import 'repository
 
 export module [
+    ; (only set *after* the block has run)
+    failure: null
+
     ; (what's open is a parameter, and not a field: there may be
     ; another repository being used inside the block)
     within: method.inline [_repository _name _action][

@@ -22,6 +22,9 @@ export module [
     surface: null
     context: null
 
+    ; (only set *after* the block has run)
+    failure: null
+
     ; cairo doesn't complain when something goes wrong: it just stops
     ; doing anything - and waits for us to ask. So, we do: at the end
     checked: method [status][
