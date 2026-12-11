@@ -50,10 +50,8 @@ export module [
     namedPipe: method.public [path :string][
         ;; description: « create a named pipe at given path
         ;; returns: :string
-        if 0 > \pipe path 438 [
-            problem: \reason
-            throw.as: systemFailed ~"|path|: |problem|"
-        ]
+        if 0 > \pipe path 438 ->
+            throw.as: systemFailed ~"|path|: |\reason|"
         path
     ]
 ]
