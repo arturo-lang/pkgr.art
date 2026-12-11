@@ -89,7 +89,7 @@ print slug "Hello World!"
 
 ## Conventions
 
-**Words, not namespaces.** `slug title`, not `strings\slugify title`. If there are too many of them, or their names are too common: have one word that gives back an object, or a dictionary (02, 06).
+**Words first - namespaces, when they make sense.** If it's something people would use on its own, just make it a word: `slug title`, rather than `strings\slugify title`. But if there are many of them, if their names are too common, or if they only make sense together, then a namespace is the better choice: one word that gives back an object, or a dictionary - `humanize\bytes 2048` (02, 06).
 
 **Few words, with options.** `zstd.level: 19 data`, not `zstdWithLevel data 19`. A word without any arguments takes no options: what would be an option is another word.
 
