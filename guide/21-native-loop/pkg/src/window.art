@@ -118,7 +118,6 @@ define :window [
                 mouse: to :mouseEvent \event
                 \clicks: \clicks ++ @[#[x: mouse\x y: mouse\y]]
             ]
-            any -> ø
         ]
     ]
 
