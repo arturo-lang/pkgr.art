@@ -17,8 +17,8 @@ export module ::
 ; only makes sense to the library that gave it to us - and has
 ; to be closed, at some point. So, better keep it where nobody can misuse it
 define :repository [
-    init: method [native handle][
-        \native: native
+    init: method [git handle][
+        \git: git
         \handle: handle
     ]
 
@@ -28,29 +28,29 @@ define :repository [
         ;; description: « get name of current branch
         ;; returns: :string
         ref: null
-        \checked \native\head 'ref \opened
-        \native\branchName ref
+        \checked \git\head 'ref \opened
+        \git\branchName ref
     ]
 
     folder: method [][
         ;; description: « get working folder
         ;; returns: :string
-        \native\folder \opened
+        \git\folder \opened
     ]
 
     commits: method [howMany :integer][
         ;; description: « get most recent commits, as dictionaries
         ;; returns: :block
         ; (`walk` gets closed when we're done with it,
-        ; whatever happens in the meantime: see `native.art`)
+        ; whatever happens in the meantime: see `git.art`)
         walk: null
-        \checked \native\walk 'walk \opened
-        \checked \native\walkHead walk
+        \checked \git\walk 'walk \opened
+        \checked \git\walkHead walk
 
         result: []
         id: to :id @[array.of: 20 0]
         while [and? -> howMany > size result
-                    -> zero? \native\walkNext 'id walk] ->
+                    -> zero? \git\walkNext 'id walk] ->
             'result ++ @[\details id]
         result
     ]
@@ -81,11 +81,11 @@ define :repository [
     ; away: so, there's just *one* thing for our users to close
     details: method [id][
         commit: null
-        \checked \native\commit 'commit \opened 'id
-        author: to :signature \native\author commit
+        \checked \git\commit 'commit \opened 'id
+        author: to :signature \git\author commit
         #[
-            id: \native\idText 'id
-            summary: \native\summary commit
+            id: \git\idText 'id
+            summary: \git\summary commit
             author: author\name
             at: to :date author\at\seconds
         ]
@@ -93,7 +93,7 @@ define :repository [
 
     checked: method [code][
         if code < 0 [
-            problem: to :problem \native\lastError
+            problem: to :problem \git\lastError
             throw.as: gitFailed problem\message
         ]
     ]
@@ -104,7 +104,7 @@ define :repository [
 ;---------------------------
 
 ready: false
-native: import.lean ./"native.art"
+git: import.lean ./"git.art"
 
 ;---------------------------
 ; Public
@@ -119,14 +119,14 @@ repository: method.public [path :string][
     ;;      repo\close
     ;; }
     unless \ready [
-        \native\init
+        \git\init
         \ready: true
     ]
 
     handle: null
-    if 0 > \native\open 'handle path [
-        problem: to :problem \native\lastError
+    if 0 > \git\open 'handle path [
+        problem: to :problem \git\lastError
         throw.as: gitFailed problem\message
     ]
-    to :repository @[\native handle]
+    to :repository @[\git handle]
 ]
