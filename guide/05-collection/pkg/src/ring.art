@@ -12,7 +12,7 @@ define :ring [
         ensure.that: "a ring needs room for at least one item" -> capacity > 0
 
         \capacity: capacity
-        \items: \fitting items
+        \items: last.n: capacity items
     ]
 
     ;-- what makes it a collection
@@ -39,14 +39,8 @@ define :ring [
     full?: method [][ \capacity = size \items ]
 
     push: method [item][
-        \items: \fitting append \items @[item]
+        \items: last.n: \capacity append \items @[item]
         this
-    ]
-
-    ; the last ones, if they're more than we can have
-    fitting: method [items][
-        (\capacity < size items)? -> last.n: \capacity items
-                                  -> items
     ]
 ]
 
