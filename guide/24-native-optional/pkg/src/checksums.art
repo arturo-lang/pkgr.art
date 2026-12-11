@@ -36,15 +36,14 @@ export module [
         ;; example: {
         ;;      adler32 "Wikipedia"         ; => 300286872
         ;; }
-        slowly: attr 'pure
+        slowly: true = attr 'pure
         data: to :binary data
 
         ; (`!`: what comes next, needs it to be there)
         quickly: \available?!
 
-        if slowly      -> return \pure\adler data
-        unless quickly -> return \pure\adler data
-        \fast\adler data
+        (and? quickly not? slowly)? -> \fast\adler data
+                                    -> \pure\adler data
     ]
 
     nativeChecksums?: method.public [][
