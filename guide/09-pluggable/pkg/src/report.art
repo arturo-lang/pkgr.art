@@ -41,7 +41,7 @@ export module [
         ;; description: « add a new report format (or replace an existing one)
         ;; example: {
         ;;      reportFormat 'csv $[headers rows][
-        ;;          join.lines map prepend rows @[headers] 'row -> join.with: "," row
+        ;;          join.lines map (@[headers] ++ rows) 'row -> join.with: "," row
         ;;      ]
         ;; }
         \formats\[name]: var 'action
