@@ -7,8 +7,9 @@ print ["no such country:" country "XX"]
 
 ; what we get is plain values: so, there's no need for the package
 ; to have its own way to filter, sort or group them - Arturo has one
-print map select countries 'c -> c\continent = "Oceania"
-          'c -> c\name
+countries | select 'c -> c\continent = "Oceania"
+          | map 'c -> c\name
+          | print
 
 print ~"|enumerate countries 'c -> c\currency = {EUR}| of them use the euro"
 
