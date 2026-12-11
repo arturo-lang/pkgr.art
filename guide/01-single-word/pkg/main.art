@@ -24,8 +24,7 @@ export module [
         sep: (attr 'with) ?? \separator
         limit: attr 'max
 
-        parts: select split.by: " " replace lower title {/(*UTF8)[^\p{L}\d]+/} " "
-                      'part -> not? empty? part
+        parts: split.words replace lower title {/(*UTF8)[^\p{L}\d]+/} " "
 
         if limit ->
             while [and? [1 < size parts][limit < size join.with: sep parts]] ->
