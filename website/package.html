@@ -216,6 +216,18 @@
                                     <i class="fas fa-exclamation-circle"></i>
                                 </span>
                             </div>
+                            <|| if and? key? currentVersion\info 'provides [dictionary? currentVersion\info\provides] [ ||>
+                                <div class="block package-provides package-subgroup">
+                                    <div class="subgroup-detail">
+                                        <b>Provides</b>
+                                        <br>
+                                        <||= join.with:"<br>" map keys currentVersion\info\provides 'part -> ~"|entry\name|/|part|" ||>
+                                    </div>
+                                    <span class="icon subgroup-icon">
+                                        <i class="fas fa-puzzle-piece"></i>
+                                    </span>
+                                </div>
+                            <|| ] ||>
                         </div>
                     </div>
                 </div>

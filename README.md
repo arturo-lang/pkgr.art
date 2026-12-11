@@ -50,6 +50,9 @@ Let's take a look at an example `info.art` configuration:
 
 ```red
 entry: "myownmain"
+provides: #[
+  extras: "src/extras"
+]
 depends: [
   [someOtherPackage >= 0.0.2]
 ]
@@ -61,6 +64,7 @@ needs: [ui]
 > All this file *may* contain - **worry not:** all fields are optional - is basically a few more details:
 > 
 > - **entry**: an alternative entry file, if you don't want to use `main.art`
+> - **provides**: optional parts of your package, that can be imported on their own: e.g. with the one above, `import "myPackage/extras"` loads `src/extras.art`. Whatever is not in there cannot be imported from outside (for now, this needs an Arturo version newer than 0.11.0)
 > - **executable**: an "executable" file, if you set this pointing to a file within the package, then - when installing it - an (Bash-based, for now) executable will be installed in `$HOME/.arturo/packages/bin` (just make sure this path is in your $PATH variable and you'll be able to execute the given package from anywhere ;-))
 > - **depends**: a list of dependencies (= other packages your own package needs)
 > - **requires**: the Arturo versions your package is meant to work with: a comparison, as in `ArturoVersion >= 0.10.0` - e.g. `[>= 0.10.0]` (`=`, `<>`, `<`, `=<`, `>` & `>=` all work) - or just a version, meaning at least that one: `0.10.0`
