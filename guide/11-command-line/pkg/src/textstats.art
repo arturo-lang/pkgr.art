@@ -7,30 +7,28 @@
 ; exits, nor knows about any command line
 ;===============================================
 
-export module [
-    textStats: method.public [text :string][
-        ;; description: « count lines, words & characters in given text
-        ;; options: [
-        ;;      top: :integer « also include given number of most common words
-        ;; ]
-        ;; returns: :dictionary
-        ;; example: {
-        ;;      textStats "one two"         ; => [lines:1 words:2 characters:7]
-        ;; }
-        howMany: attr 'top
+textStats: function [text :string][
+    ;; description: « count lines, words & characters in given text
+    ;; options: [
+    ;;      top: :integer « also include given number of most common words
+    ;; ]
+    ;; returns: :dictionary
+    ;; example: {
+    ;;      textStats "one two"         ; => [lines:1 words:2 characters:7]
+    ;; }
+    howMany: attr 'top
 
-        words: match lower text {/[\p{L}\p{N}']+/}
-        result: #[
-            lines: size split.lines strip.end text
-            words: size words
-            characters: size text
-        ]
-
-        if howMany [
-            ranking: sort.by: 'times.descending map tally words [word times] ->
-                #[word: word times: times]
-            result\top: first.n: min @[howMany size ranking] ranking
-        ]
-        result
+    words: match lower text {/[\p{L}\p{N}']+/}
+    result: #[
+        lines: size split.lines strip.end text
+        words: size words
+        characters: size text
     ]
+
+    if howMany [
+        ranking: sort.by: 'times.descending map tally words [word times] ->
+            #[word: word times: times]
+        result\top: first.n: min @[howMany size ranking] ranking
+    ]
+    result
 ]

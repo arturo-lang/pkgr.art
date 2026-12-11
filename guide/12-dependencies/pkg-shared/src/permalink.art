@@ -13,13 +13,11 @@
 import ./"../../../01-single-word/pkg"
 import ./"../../../02-word-family/pkg"
 
-export module [
-    permalink: method.public [title :string number :integer][
-        ;; description: « get permanent address for article with given title & number
-        ;; returns: :string
-        ;; example: {
-        ;;      permalink "Hello World!" 3      ; => /3rd/hello-world
-        ;; }
-        ~"/|ordinal number|/|slug title|"
-    ]
+permalink: function [title :string number :integer][
+    ;; description: « get permanent address for article with given title & number
+    ;; returns: :string
+    ;; example: {
+    ;;      permalink "Hello World!" 3      ; => /3rd/hello-world
+    ;; }
+    ~"/|ordinal number|/|slug title|"
 ]

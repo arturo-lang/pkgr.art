@@ -65,13 +65,11 @@ define :vector [
 ; Public
 ;---------------------------
 
-export module [
-    vec: method.public [items :block][
-        ;; description: « get vector with given items
-        ;; returns: :vector
-        ;; example: {
-        ;;      (vec [1 2 3]) + vec [10 20 30]        ; => ⟨11, 22, 33⟩
-        ;; }
-        to :vector @[items]
-    ]
+vec: function [items :block][
+    ;; description: « get vector with given items
+    ;; returns: :vector
+    ;; example: {
+    ;;      (vec [1 2 3]) + vec [10 20 30]        ; => ⟨11, 22, 33⟩
+    ;; }
+    to :vector @[items]
 ]

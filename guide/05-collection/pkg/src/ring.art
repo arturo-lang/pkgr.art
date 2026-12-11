@@ -50,19 +50,17 @@ define :ring [
     ]
 ]
 
-export module [
-    ring: method.public [capacity :integer][
-        ;; description: « get empty ring with given capacity
-        ;; options: [
-        ;;      of: :block « put given items in it
-        ;; ]
-        ;; returns: :ring
-        ;; example: {
-        ;;      recent: ring.of: [1 2 3 4] 3
-        ;;      to :block recent              ; => [2 3 4]
-        ;; }
-        items: (attr 'of) ?? []
+ring: function [capacity :integer][
+    ;; description: « get empty ring with given capacity
+    ;; options: [
+    ;;      of: :block « put given items in it
+    ;; ]
+    ;; returns: :ring
+    ;; example: {
+    ;;      recent: ring.of: [1 2 3 4] 3
+    ;;      to :block recent              ; => [2 3 4]
+    ;; }
+    items: (attr 'of) ?? []
 
-        to :ring @[capacity items]
-    ]
+    to :ring @[capacity items]
 ]
