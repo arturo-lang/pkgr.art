@@ -19,11 +19,11 @@ define :node [
         a: left\value variables
         b: right\value variables
 
-        when [
-            operator = "+" -> a + b
-            operator = "-" -> a - b
-            operator = "*" -> a * b
-            operator = "/" -> a // b
+        case operator [
+            "+" -> a + b
+            "-" -> a - b
+            "*" -> a * b
+            "/" -> a // b
         ]
     ]
 
