@@ -154,8 +154,7 @@ picture: method.public [width :integer height :integer][
     ;;      flag\paint 15 10 #red
     ;;      savePng flag "flag.png"
     ;; }
-    color: attr 'fill
-    color: color ?? to :color [0 0 0 0]
+    color: (attr 'fill) ?? to :color [0 0 0 0]
     pixel: to :binary values extract color
 
     to :picture @[width height repeat pixel width * height]
