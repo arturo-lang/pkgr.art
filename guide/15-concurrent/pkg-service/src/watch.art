@@ -16,7 +16,7 @@ export module [
     snapshot: method [folder][
         files: #[]
         loop list.recursive folder 'file ->
-            files\[file]: express @[volume file get timestamp file 'modified]
+            files\[file]: @[volume file get timestamp file 'modified]
         files
     ]
 
