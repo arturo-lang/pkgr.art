@@ -14,9 +14,9 @@ export module ::
 ;---------------------------
 
 define :reader [
-    init: method [native][
-        \native: native
-        \parser: native\create null
+    init: method [expat][
+        \expat: expat
+        \parser: expat\create null
 
         \listeners: #[]
 
@@ -40,8 +40,8 @@ define :reader [
                 \notify 'text @[to.size: length :string text]
             ]
         ]
-        native\onElement \parser \callbacks\0 \callbacks\1
-        native\onText \parser \callbacks\2
+        expat\onElement \parser \callbacks\0 \callbacks\1
+        expat\onText \parser \callbacks\2
     ]
 
     ;-- what users call
@@ -83,9 +83,9 @@ define :reader [
     parsed: method [data final][
         if null? \parser -> throw.as: xmlInvalid "already finished"
 
-        if zero? \native\feed \parser data size data final [
-            reason: \native\errorText \native\errorCode \parser
-            line: \native\line \parser
+        if zero? \expat\feed \parser data size data final [
+            reason: \expat\errorText \expat\errorCode \parser
+            line: \expat\line \parser
 
             ; (there's no way to go on, after that)
             \release
@@ -94,14 +94,14 @@ define :reader [
     ]
 
     release: method [][
-        unless null? \parser -> \native\free \parser
+        unless null? \parser -> \expat\free \parser
         \parser: null
     ]
 
     started: method [name attributes][
         ; names & values, one after the other: [name value name value...]
         result: #[]
-        count: \native\attributeCount \parser
+        count: \expat\attributeCount \parser
         if count > 0 ->
             loop to.size: count [:string] attributes [key value] ->
                 result\[key]: value
@@ -123,7 +123,7 @@ define :reader [
 ; Private
 ;---------------------------
 
-native: import.lean ./"native.art"
+expat: import.lean ./"expat.art"
 
 ;---------------------------
 ; Public
@@ -138,5 +138,5 @@ xmlReader: method.public [][
     ;;      reader\feed "<a><b/></a>"
     ;;      reader\finish
     ;; }
-    to :reader @[\native]
+    to :reader @[\expat]
 ]
