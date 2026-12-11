@@ -1,5 +1,5 @@
 ; approach #2: one word, with its variants as attributes
-import ./"../pkg-one-word"!
+import 'humanize!
 
 print humanize 1234567
 print humanize.bytes 1536

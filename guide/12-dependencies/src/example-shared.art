@@ -1,5 +1,5 @@
 ; approach #2: what the package depends on comes along with it
-import ./"../pkg-shared"!
+import 'permalink!
 
 print permalink "Hello World!" 3
 

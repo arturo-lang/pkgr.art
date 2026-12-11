@@ -11,7 +11,7 @@
     src/example-something.art
 ```
 
-To run them all: `arturo check.art` (or just some of them: `arturo check.art 17 18 --show`)
+The examples import our packages by name, as everybody would: `import 'report!`, `import "report/csv"`. To run them, there's `arturo check.art` (or, for just some of them: `arturo check.art 09 18 --show`): it installs all the packages in a temporary folder first - as if they came from here.
 
 ## Which one is yours?
 

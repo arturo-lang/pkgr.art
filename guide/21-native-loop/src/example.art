@@ -1,4 +1,4 @@
-import ./"../pkg"!
+import 'window!
 
 ; (hidden, so that it runs anywhere: without that, there would
 ; be a real window - and a real keyboard, to play with)

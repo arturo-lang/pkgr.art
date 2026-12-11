@@ -8,10 +8,8 @@
 ; What we depend on: imported out here, whoever imports us gets
 ; these words as well - and that's fine, if they're meant to be
 ; used along with ours
-;
-; (normally: `import 'slug`)
-import ./"../../../01-single-word/pkg"
-import ./"../../../02-word-family/pkg"
+import 'slug
+import 'humanize
 
 permalink: function [title :string number :integer][
     ;; description: « get permanent address for article with given title & number

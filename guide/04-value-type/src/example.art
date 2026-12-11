@@ -1,4 +1,4 @@
-import ./"../pkg"!
+import 'vector!
 
 a: vec [1 2 3]!
 b: vec [10 20 30]

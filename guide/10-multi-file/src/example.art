@@ -1,4 +1,4 @@
-import ./"../pkg"!
+import 'calc!
 
 print calc "2 + 3 * 4"
 print calc "(2 + 3) * 4 - 1"

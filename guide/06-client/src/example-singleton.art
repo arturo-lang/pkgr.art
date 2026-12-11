@@ -1,6 +1,6 @@
 ; approach #2: set it up once, use it everywhere
 ; (fine for scripts - not if you need two of them)
-import ./"../pkg-singleton"!
+import 'claude!
 import ./"fake-server.art"!
 
 server: fakeServer 18902

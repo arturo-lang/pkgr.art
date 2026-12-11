@@ -1,4 +1,4 @@
-import ./"../pkg"!
+import 'machine!
 
 print ["load:" size loadAverage "numbers -" every? loadAverage 'n -> n >= 0]
 

@@ -2,14 +2,14 @@
 slug: "a small, slimy creature"
 
 ; `import` never overwrites anything: it's an error instead
-print ["does it clash?" throws? [ import ./"../pkg" ]]
+print ["does it clash?" throws? [ import 'slug ]]
 
 ; so, we give it the name we want...
-import.as: #[slugify: 'slug] ./"../pkg"!
+import.as: #[slugify: 'slug] 'slug!
 print slugify "Hello, World!"
 
 ; ...or get it as a dictionary & set nothing at all
-text: import.lean ./"../pkg"!
+text: import.lean 'slug!
 print text\slug.with: "_" "Hello, World!"
 
 ; and ours is still there

@@ -1,4 +1,4 @@
-import ./"../pkg"!              ; once it's published: import 'slug!
+import 'slug!
 
 print slug "Hello, World!"
 print slug "  Arturo 0.11: what's new?  "

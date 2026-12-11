@@ -1,4 +1,4 @@
-import ./"../pkg"!
+import 'report!
 
 people: @[
     #[name: "John" job: "Gardener" age: 38]
@@ -12,8 +12,7 @@ print ""
 print report.as: 'html people
 
 ; one that comes with the package - but only if we ask for it
-; (once it's published: `import "report/csv"`)
-import ./"../pkg/csv"
+import "report/csv"
 print ""
 print report.as: 'csv people
 

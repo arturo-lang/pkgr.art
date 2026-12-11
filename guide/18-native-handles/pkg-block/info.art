@@ -1,3 +1,3 @@
-entry: {src/repository}
+entry: {src/inrepository}
 requires: [> 0.10.0]
 needs: [ffi]

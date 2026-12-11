@@ -1,7 +1,7 @@
 ; a `slug` of our own: not a problem
 slug: "a small, slow animal"
 
-import ./"../pkg"!
+import 'permalink!
 
 print permalink "Hello World!" 3
 

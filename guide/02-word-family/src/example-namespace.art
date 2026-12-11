@@ -1,5 +1,5 @@
 ; approach #3: just one symbol - the module
-import ./"../pkg-namespace"!
+import 'humanize!
 
 print humanize\bytes 1536
 print humanize\plural 3 "apple"

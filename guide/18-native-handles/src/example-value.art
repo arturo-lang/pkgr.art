@@ -1,5 +1,5 @@
 ; approach #3: no handles in sight - just values
-import ./"../pkg-value"!
+import 'region!
 
 room:    region 0 0 10 8
 hall:    region 10 2 6 2

@@ -1,5 +1,5 @@
 ; approach #2: the block as data, with a grammar of our own
-import ./"../pkg-dialect"!
+import 'markup!
 
 ; any tag will do - there are no words to define
 ; (and none to clash with: `title`, `size`, `map`...)

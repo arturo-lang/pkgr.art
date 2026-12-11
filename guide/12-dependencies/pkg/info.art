@@ -1,10 +1,8 @@
 entry: {src/permalink}
 requires: [> 0.10.0]
 
-; In a real package, what we need goes in here - and gets
-; installed along with ours:
-;
-;   depends: [
-;       [slug >= 1.0.0]
-;       humanize
-;   ]
+; what we need: it gets installed along with ours
+depends: [
+    [slug >= 1.0.0]
+    humanize
+]

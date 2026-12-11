@@ -1,4 +1,4 @@
-import ./"../pkg"!
+import 'checksums!
 
 print adler32 "Wikipedia"
 print adler32.pure "Wikipedia"

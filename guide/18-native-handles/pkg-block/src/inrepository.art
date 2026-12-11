@@ -1,5 +1,5 @@
 ;===============================================
-; repository (for as long as we need it)
+; inrepository
 ;
 ; Same as the other one, only here... there's
 ; nothing to close - and nothing to forget
@@ -7,7 +7,7 @@
 
 ; (normally, all of it would be in a single package:
 ; the one does not exclude the other)
-import ./"../../pkg"
+import 'repository
 
 export module [
     ; (what's open is a parameter, and not a field: there may be

@@ -1,5 +1,5 @@
 ; approach #3: a bigger API, split into resources
-import ./"../pkg-resources"!
+import 'claude!
 import ./"fake-server.art"!
 
 server: fakeServer 18903

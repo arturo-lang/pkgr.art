@@ -9,10 +9,8 @@ export module [
     ; What we depend on, stays with us: imported in here, their
     ; words are ours alone - private, just like any other method
     ; we haven't made public. Our users will never know
-    ;
-    ; (normally: `import 'slug`)
-    import ./"../../../01-single-word/pkg"
-    import.only: [ordinal] ./"../../../02-word-family/pkg"
+    import 'slug
+    import.only: [ordinal] 'humanize
 
     permalink: method.public [title :string number :integer][
         ;; description: « get permanent address for article with given title & number

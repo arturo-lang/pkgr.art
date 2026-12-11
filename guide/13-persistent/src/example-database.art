@@ -1,5 +1,5 @@
 ; approach #2: for more data than a file can handle
-import ./"../pkg-database"!
+import 'remember!
 
 forget "answer"
 

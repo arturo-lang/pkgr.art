@@ -1,6 +1,6 @@
 ; approach #2: a block, with the repository open
 ; only while it runs
-import ./"../pkg-block"
+import 'inrepository
 import ./"sample.art"!
 
 folder: sampleRepository

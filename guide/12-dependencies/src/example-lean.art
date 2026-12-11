@@ -1,5 +1,5 @@
 ; approach #3: for us, it's the same as #1 - the difference is inside
-import ./"../pkg-lean"!
+import 'permalink!
 
 print permalink "Hello World!" 3
 print map ['slug 'ordinal] => set?

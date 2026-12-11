@@ -1,4 +1,4 @@
-import ./"../pkg"!
+import 'humanize!
 
 print fileSize 1536
 print fileSize 5368709120
@@ -13,5 +13,5 @@ print map 1..4 => ordinal
 print ["helpers visible?" or? [set? 'counted][set? 'trimmed]]
 
 ; need just one of them?
-words: import.lean ./"../pkg"!
+words: import.lean 'humanize!
 print words\duration 59

@@ -1,6 +1,6 @@
 ; approach #2: something that keeps running in the
 ; background, and calls us back when there's news
-import ./"../pkg-service"!
+import 'watch!
 
 folder: path\temp ++ "watched"
 write.directory null folder

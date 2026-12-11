@@ -1,4 +1,4 @@
-import ./"../pkg"!
+import 'likeness!
 
 ; the word is always there
 print like? "Arturo" "arturro"
@@ -7,8 +7,7 @@ print like?.within: 0.5 "kitten" "sitting"
 
 ; the operator, only if we ask for it: operators are global - so
 ; it's up to the program to decide what they mean, not to a package
-; (once it's published: `import "likeness/operators"!`)
-import ./"../pkg/operators"!
+import "likeness/operators"!
 print "Arturo" =~ "arturro"
 
 names: ["Jon" "John" "Joan" "Mary"]

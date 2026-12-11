@@ -1,4 +1,4 @@
-import ./"../pkg"!              ; (nothing is read yet)
+import 'countries!              ; (nothing is read yet)
 
 greece: country "GR"            ; (now it is - and only once)
 print [greece\name "->" greece\capital]
