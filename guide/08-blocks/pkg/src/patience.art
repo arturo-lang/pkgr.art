@@ -28,7 +28,7 @@ export module [
 
     attempted: method.inline [_attempt _times _wait _action][
         \failure: try [ \results: @[do _action] ]
-        if null? \failure -> return \resulting
+        if null? \failure -> return last \results
 
         if _attempt >= _times ->
             throw.as: patienceLost ~"|_attempt| attempts, and then: |strip \failure\message|"
@@ -48,13 +48,7 @@ export module [
         delete.directory _folder
         if error? \failure -> throw \failure
 
-        \resulting
-    ]
-
-    ; a block may give something back - or not
-    resulting: method [][
-        (empty? \results)? -> null
-                           -> last \results
+        last \results
     ]
 
     ;---------------------------
