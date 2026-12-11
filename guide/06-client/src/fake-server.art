@@ -8,12 +8,13 @@ fakeServer: function [port :integer][
             if Request\headers\["x-api-key"] <> "sk-test" ->
                 return emit.json.status: 401 {{"error": {"message": "invalid x-api-key"}}}
 
+            question: (last messages)\content
             emit.json write.json #[
                 model: model
                 stop_reason: "end_turn"
                 content: @[#[
                     type: "text"
-                    text: ~"You said: '|(last messages)\content|' (message #|size messages|, |system ?? {no system prompt}|)"
+                    text: ~"You said: '|question|' (message #|size messages|, |system ?? {no system prompt}|)"
                 ]]
             ] ø
         ]
