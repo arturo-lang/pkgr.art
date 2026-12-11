@@ -1,7 +1,8 @@
 import ./"../pkg"!
+import ./"fake-server.art"!
 
 ; (our own fake API, just for the sake of the example)
-server: execute.async ~{"|sys\binary|" "|./"fake-server.art"|" 18901}
+server: fakeServer 18901
 pause 500
 
 ; normally, it would be just:

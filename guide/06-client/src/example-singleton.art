@@ -1,8 +1,9 @@
 ; approach #2: set it up once, use it everywhere
+import ./"fake-server.art"!
 ; (fine for scripts - not if you need two of them)
 import ./"../pkg-singleton"!
 
-server: execute.async ~{"|sys\binary|" "|./"fake-server.art"|" 18902}
+server: fakeServer 18902
 pause 500
 
 err: try -> ask "Hello?"

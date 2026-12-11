@@ -1,7 +1,8 @@
 ; approach #3: a bigger API, split into resources
+import ./"fake-server.art"!
 import ./"../pkg-resources"!
 
-server: execute.async ~{"|sys\binary|" "|./"fake-server.art"|" 18903}
+server: fakeServer 18903
 pause 500
 
 api: claude.url: "http://localhost:18903" "sk-test"!
