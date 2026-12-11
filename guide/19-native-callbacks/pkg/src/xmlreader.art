@@ -112,10 +112,8 @@ define :reader [
     ; (a function in a field gets called, as soon as we mention
     ; it: that's why they're in a dictionary)
     notify: method [what arguments][
-        if key? \listeners what [
-            listener: \listeners\[what]
-            call 'listener arguments
-        ]
+        if key? \listeners what ->
+            call \listeners\[what] arguments
     ]
 
     string: method [][ "<xml reader>" ]

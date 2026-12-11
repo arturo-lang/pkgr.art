@@ -34,8 +34,7 @@ export module [
         unless key? \formats format ->
             throw.as: reportUnknownFormat ~"|format| (known ones: |keys \formats|)"
 
-        formatter: \formats\[format]
-        call 'formatter @[keys first rows map rows 'row -> map values row 'v -> to :string v]
+        call \formats\[format] @[keys first rows map rows 'row -> map values row 'v -> to :string v]
     ]
 
     reportFormat: method.public [name :literal action :function][

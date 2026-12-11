@@ -71,8 +71,7 @@ define :region [
 
     combined: method [how other][
         result: \native\copy \handle
-        operation: get \native how
-        \checked call 'operation @[result other\handle]
+        \checked call get \native how @[result other\handle]
         to :region @[\native result]
     ]
 ]
