@@ -14,12 +14,12 @@ regionFailed: to :errorKind "Region Error"
 
 ; A value - it just happens to live in C. In `(a + b) - c`,
 ; nobody has a name for `a + b`: so, nobody could ever close it.
-; That's why it has to close itself (see: `native.art`)
+; That's why it has to close itself (see: `cairo.art`)
 ;
 ; (out here, so that people can have a `function [area :region]`)
 define :region [
-    init: method [native handle][
-        \native: native
+    init: method [cairo handle][
+        \cairo: cairo
         \handle: handle
     ]
 
@@ -37,15 +37,15 @@ define :region [
     has?: method [x :integer y :integer][
         ;; description: « check if given point is in there
         ;; returns: :logical
-        not? zero? \native\has \handle x y
+        not? zero? \cairo\has \handle x y
     ]
 
     boxes: method [][
         ;; description: « get rectangles it consists of, as [x y width height]
         ;; returns: :block
-        map 0..dec \native\count \handle 'i [
+        map 0..dec \cairo\count \handle 'i [
             box: ø
-            \native\box \handle i 'box
+            \cairo\box \handle i 'box
             @[box\x box\y box\width box\height]
         ]
     ]
@@ -58,7 +58,7 @@ define :region [
 
     equal?: method [other][
         and? -> is? :region other
-             -> not? zero? \native\same \handle other\handle
+             -> not? zero? \cairo\same \handle other\handle
     ]
 
     string: method [][ ~"<region: |\area|>" ]
@@ -70,9 +70,9 @@ define :region [
     ]
 
     combined: method [how other][
-        result: \native\copy \handle
-        \checked call get \native how @[result other\handle]
-        to :region @[\native result]
+        result: \cairo\copy \handle
+        \checked call get \cairo how @[result other\handle]
+        to :region @[\cairo result]
     ]
 ]
 
@@ -81,7 +81,7 @@ define :region [
 ;---------------------------
 
 export module [
-    native: import.lean ./"native.art"
+    cairo: import.lean ./"cairo.art"
 
     region: method.public [x :integer y :integer width :integer height :integer][
         ;; description: « get rectangular region
@@ -91,6 +91,6 @@ export module [
         ;;      print corner\area                   ; => 100
         ;; }
         box: to :box @[x y width height]
-        to :region @[\native \native\create 'box]
+        to :region @[\cairo \cairo\create 'box]
     ]
 ]

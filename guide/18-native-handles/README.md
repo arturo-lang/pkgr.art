@@ -14,5 +14,5 @@ Files, connections, documents, repositories, images. (here: libgit2 & cairo)
 - To close it right now: `release handle`.
 - Closing twice is fine. Using it after it's closed is an error - *ours*: C would just crash.
 - Copy what's needed into plain values & close the rest right away: the fewer things there are to close, the better.
-- `'out` for what C writes to; structs with `define`. They come along with `native.art`: so, if it's imported inside the module, they're private as well - and `:time` or `:id` are fine as names.
+- `'out` for what C writes to; structs with `define`. They come along with the file of the C functions (`git.art`, `cairo.art`): so, if it's imported inside the module, they're private as well - and `:time` or `:id` are fine as names.
 - A type that's *outside* of the module (as in `pkg-value`) doesn't see them. It rarely has to: for an `'out`, `ø` will do.
