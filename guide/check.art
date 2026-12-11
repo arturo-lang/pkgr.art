@@ -5,33 +5,98 @@
 ;   arturo check.art 17 18            just these
 ;   arturo check.art --show           + what they print
 ;   arturo check.art --with:<path>    with another Arturo
+;
+; The examples import our packages by name, as if they
+; had been published. So, before running them, we install
+; them all - in a temporary folder: neither your own
+; packages, nor pkgr.art, have anything to do with it
 ;===============================================
 
 binary: (key? args "with")? -> args\with -> sys\binary
 wanted: select arg 'value -> not? prefix? value "--"      ; (as they are: 08, not 8)
 
-failed: 0
-found: 0
-examples: sort select list.recursive path\current 'file ->
-    match? file {/\d\d-[^\/]+\/src\/example[^\/]*\.art$/}
+;---------------------------
+; Installing
+;---------------------------
 
-loop examples 'file [
-    name: replace file path\current ++ "/" ""
-    if and? -> not? empty? wanted
-            -> not? some? wanted 'w -> prefix? name w -> continue
+home: path\temp ++ "arturo-guide"
+packages: home ++ "/.arturo/packages"
+if exists? home -> delete.directory home
+write.directory null packages ++ "/bin"
 
-    found: found + 1
-    result: execute.code ~{"|binary|" "|file|" 2>&1}
+; what we've installed so far, by name: the same package may be
+; written in more than one way, but there's only room for one
+installed: #[]
 
-    ; (a warning is as bad as an error)
-    ok: and? -> zero? result\code
-             -> not? match? result\output {/Error ╞|▲/}
+install: function [folder][
+    spec: (exists? folder ++ "/info.art")? -> read folder ++ "/info.art" -> ""
+    info: dictionary to :block spec
+    entry: (key? info 'entry)? -> info\entry ++ ".art" -> "main.art"
 
-    print [(ok)? -> color #green "✔" -> color #red "✘" name]
-    if or? not? ok key? args "show" -> print result\output
-    unless ok -> failed: failed + 1
+    ; (they all say their name, at the very top)
+    name: get split.words get split.lines read ~"|folder|/|entry|" 1 1
+    if and? -> key? installed name -> folder = installed\[name] -> return ø
+
+    target: ~"|packages|/cache/|name|/1.0.0"
+    if exists? target -> delete.directory target
+    write.directory null ~"|packages|/cache/|name|"
+    copy.directory folder target
+
+    write.directory null ~"|packages|/specs/|name|"
+    write ~"|spec|\nversion: 1.0.0\nentry: \"|entry|\"\n" ~"|packages|/specs/|name|/1.0.0.art"
+
+    if key? info 'executable [
+        command: ~"|packages|/bin/|name|"
+        write ~"#!/bin/sh\n'|binary|' '|target|/|info\executable|.art' \"$@\"\n" command
+        execute ~"chmod +x '|command|'"
+    ]
+    installed\[name]: folder
 ]
 
+;---------------------------
+; Running
+;---------------------------
+
+; (output goes to a file: if something is still running in the
+; background when an example fails, we don't have to wait for it)
+output: home ++ "/output.txt"
+run: function [file][
+    code: execute.directly.code ~{HOME="|home|" PATH="|packages|/bin:$PATH" "|binary|" "|file|" > "|output|" 2>&1 < /dev/null}
+    @[code read output]
+]
+
+folders: select list path\current 'folder -> match? folder {/\/\d\d-[^\/]+$/}
+failed: 0
+found: 0
+
+loop sort folders 'folder [
+    examples: select list folder ++ "/src" 'file -> match? file {/\/example[^\/]*\.art$/}
+
+    loop sort examples 'file [
+        name: replace file path\current ++ "/" ""
+        if and? -> not? empty? wanted
+                -> not? some? wanted 'w -> prefix? name w -> continue
+
+        ; everybody gets the recommended ones. And if it's an example
+        ; of another way to write it (example-block), that one (pkg-block)
+        loop folders 'other -> install other ++ "/pkg"
+        variant: folder ++ "/pkg" ++ replace extract.filename file {/^example|\.art$/} ""
+        if exists? variant -> install variant
+
+        found: found + 1
+        [code printed]: run file
+
+        ; (a warning is as bad as an error)
+        ok: and? -> zero? code
+                 -> not? match? printed {/Error ╞|▲/}
+
+        print [(ok)? -> color #green "✔" -> color #red "✘" name]
+        if or? not? ok key? args "show" -> print printed
+        unless ok -> failed: failed + 1
+    ]
+]
+
+delete.directory home
 if zero? found -> panic.unstyled "nothing to run"
 
 print ""
