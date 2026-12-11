@@ -111,7 +111,7 @@ unfiltered: method [data width height channels][
             guess: \prediction filter left above\[i] corner
             row\[i]: (guess + row\[i]) % 256
         ]
-        result: result ++ row
+        'result ++ row
         above: row
         position: position + stride + 1
     ]

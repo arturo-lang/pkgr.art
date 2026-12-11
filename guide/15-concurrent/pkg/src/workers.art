@@ -49,7 +49,7 @@ export module [
 
             loop.with: 'i wait.all tasks 'outcome [
                 [succeeded result]: outcome
-                results: results ++ @[(succeeded)? -> result -> fallback]
+                'results ++ @[(succeeded)? -> result -> fallback]
                 emit.with: #[item: batch\[i] ok: succeeded] jobDone
             ]
         ]

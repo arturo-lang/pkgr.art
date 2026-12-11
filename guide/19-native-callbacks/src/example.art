@@ -16,7 +16,7 @@ reader\onClose $[name].export:['depth 'inTitle][
     inTitle: false
 ]
 reader\onText $[text].export:['titles][
-    if inTitle -> titles: titles ++ text
+    if inTitle -> 'titles ++ text
 ]
 
 ; it comes in pieces - as it would from a (huge) file, or the network:
