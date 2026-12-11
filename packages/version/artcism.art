@@ -2,7 +2,7 @@
         #[
                 version: 0.2.1
                 date: to :date "2025-09-19T20:51:24+00:00"
-                link: "https://github.com/RickBarretto/Artcism/releases/tag/v0.2.1"
+                link: "https://github.com/RickBarretto/artcism/releases/tag/v0.2.1"
                 details: #[
                         size: 17676
                         files: 11
@@ -207,7 +207,7 @@
                                 url: "https://choosealicense.com/licenses/mit/"
                         ]
                 ]
-                url: "https://api.github.com/repos/RickBarretto/Artcism/zipball/v0.2.1"
+                url: "https://api.github.com/repos/RickBarretto/artcism/zipball/v0.2.1"
                 info: #[
                         entry: "src/artcism.art"
                         executable: "src/script.art"
@@ -244,7 +244,7 @@
          #[
                 version: 0.2.0
                 date: to :date "2025-07-31T01:24:39+00:00"
-                link: "https://github.com/RickBarretto/Artcism/releases/tag/v0.2.0"
+                link: "https://github.com/RickBarretto/artcism/releases/tag/v0.2.0"
                 details: #[
                         size: 17675
                         files: 11
@@ -254,7 +254,7 @@
                                 url: "https://choosealicense.com/licenses/mit/"
                         ]
                 ]
-                url: "https://api.github.com/repos/RickBarretto/Artcism/zipball/v0.2.0"
+                url: "https://api.github.com/repos/RickBarretto/artcism/zipball/v0.2.0"
                 info: #[
                         entry: "src/artcism.art"
                         executable: "src/script.art"
@@ -291,7 +291,7 @@
          #[
                 version: 0.1.0
                 date: to :date "2025-07-30T18:33:23+00:00"
-                link: "https://github.com/RickBarretto/Artcism/releases/tag/v0.1.0"
+                link: "https://github.com/RickBarretto/artcism/releases/tag/v0.1.0"
                 details: #[
                         size: 17034
                         files: 10
@@ -301,7 +301,7 @@
                                 url: "https://choosealicense.com/licenses/mit/"
                         ]
                 ]
-                url: "https://api.github.com/repos/RickBarretto/Artcism/zipball/v0.1.0"
+                url: "https://api.github.com/repos/RickBarretto/artcism/zipball/v0.1.0"
                 info: #[
                         entry: "src/artcism.art"
                         executable: "src/script.art"

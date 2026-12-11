@@ -1,7 +1,7 @@
 
-name: "Artcism"
-fullName: "RickBarretto/Artcism"
-url: "https://github.com/RickBarretto/Artcism"
+name: "artcism"
+fullName: "RickBarretto/artcism"
+url: "https://github.com/RickBarretto/artcism"
 description: "{Art}cism is an Exercism runner for the Arturo Programming Language"
 tags: [
                 "arturo"
