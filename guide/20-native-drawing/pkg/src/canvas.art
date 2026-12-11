@@ -4,7 +4,7 @@
 ; Draw things
 ; (needs: libcairo)
 ;
-;   native.art      cairo, as it is
+;   cairo.art       cairo, as it is
 ;   words.art       cairo, as it should be
 ;===============================================
 
@@ -16,7 +16,7 @@ export module [
     ;---------------------------
 
     import ./"words.art"
-    native: import.lean ./"native.art"
+    cairo: import.lean ./"cairo.art"
 
     ; what we're drawing on, right now
     surface: null
@@ -29,7 +29,7 @@ export module [
     ; doing anything - and waits for us to ask. So, we do: at the end
     checked: method [status][
         unless zero? status ->
-            throw.as: canvasFailed \native\statusText status
+            throw.as: canvasFailed \cairo\statusText status
     ]
 
     ;---------------------------
@@ -47,20 +47,20 @@ export module [
         unless null? \context ->
             throw.as: canvasFailed "one drawing at a time, please"
 
-        \surface: \native\surface 0 _width _height
-        \context: \native\context \surface
-        \words\attach \native \context
+        \surface: \cairo\surface 0 _width _height
+        \context: \cairo\context \surface
+        \words\attach \cairo \context
 
         \failure: try [
             using.flat \words _action
 
-            \checked \native\status \context
-            \checked \native\savePng \surface _path
+            \checked \cairo\status \context
+            \checked \cairo\savePng \surface _path
         ]
 
         ; no matter what
-        \native\freeContext \context
-        \native\freeSurface \surface
+        \cairo\freeContext \context
+        \cairo\freeSurface \surface
         \context: null
 
         if error? \failure -> throw \failure

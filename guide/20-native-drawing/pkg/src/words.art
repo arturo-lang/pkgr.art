@@ -3,8 +3,8 @@
 
 words: module ::
 
-attach: method.public [native context][
-    \native: native
+attach: method.public [cairo context][
+    \cairo: cairo
     \context: context
 ]
 
@@ -13,23 +13,23 @@ attach: method.public [native context][
 
 circle: method.public [x y radius][
     style: \styleFrom attrs
-    \native\path \context
-    \native\arc \context x y radius 0 2*pi
+    \cairo\path \context
+    \cairo\arc \context x y radius 0 2*pi
     \painted style
 ]
 
 box: method.public [x y width height][
     style: \styleFrom attrs
-    \native\path \context
-    \native\rectangle \context x y width height
+    \cairo\path \context
+    \cairo\rectangle \context x y width height
     \painted style
 ]
 
 polygon: method.public [points :block][
     style: \styleFrom attrs
-    \native\path \context
+    \cairo\path \context
     loop points 'point ->
-        \native\lineTo \context point\0 point\1
+        \cairo\lineTo \context point\0 point\1
     \painted style
 ]
 
@@ -37,38 +37,38 @@ label: method.public [x y content][
     ; options: .size, .fill & .centered
     options: extend #[size: 14 fill: #black] attrs
 
-    \native\font \context "sans-serif" 0 0
-    \native\fontSize \context options\size
+    \cairo\font \context "sans-serif" 0 0
+    \cairo\fontSize \context options\size
 
     if key? options 'centered [
         extents: ø
-        \native\textSize \context content 'extents
+        \cairo\textSize \context content 'extents
         x: x - extents\width / 2.0
     ]
     \ink options\fill
-    \native\moveTo \context x y
-    \native\text \context content
+    \cairo\moveTo \context x y
+    \cairo\text \context content
 ]
 
 background: method.public [color :color][
     \ink color
-    \native\paint \context
+    \cairo\paint \context
 ]
 
 ;-- transformations: they only last as long as their block
 
 moved: method.public.inline [_x _y _action :block][
-    \native\save \context
-    \native\translate \context _x _y
+    \cairo\save \context
+    \cairo\translate \context _x _y
     do _action
-    \native\restore \context
+    \cairo\restore \context
 ]
 
 turned: method.public.inline [_degrees _action :block][
-    \native\save \context
-    \native\rotate \context _degrees * pi / 180
+    \cairo\save \context
+    \cairo\rotate \context _degrees * pi / 180
     do _action
-    \native\restore \context
+    \cairo\restore \context
 ]
 
 ;-- private
@@ -77,7 +77,7 @@ turned: method.public.inline [_degrees _action :block][
 ; C wants four numbers, from 0.0 to 1.0
 ink: method [color][
     c: extract color
-    \native\color \context c\red//255 c\green//255 c\blue//255 c\alpha//255
+    \cairo\color \context c\red//255 c\green//255 c\blue//255 c\alpha//255
 ]
 
 styleFrom: method [options][
@@ -89,12 +89,12 @@ styleFrom: method [options][
 painted: method [style][
     if style\fill [
         \ink style\fill
-        (null? style\stroke)? -> \native\fill \context
-                              -> \native\fillPreserve \context
+        (null? style\stroke)? -> \cairo\fill \context
+                              -> \cairo\fillPreserve \context
     ]
     if style\stroke [
         \ink style\stroke
-        \native\thickness \context style\thickness
-        \native\stroke \context
+        \cairo\thickness \context style\thickness
+        \cairo\stroke \context
     ]
 ]
