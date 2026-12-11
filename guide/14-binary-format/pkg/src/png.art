@@ -119,12 +119,12 @@ unfiltered: method [data width height channels][
 ]
 
 prediction: method [filter left up corner][
-    when [
-        filter = 0 -> 0
-        filter = 1 -> left
-        filter = 2 -> up
-        filter = 3 -> (left + up) / 2
-        any        -> \nearest (left + up) - corner left up corner
+    case filter [
+        0   -> 0
+        1   -> left
+        2   -> up
+        3   -> (left + up) / 2
+        any -> \nearest (left + up) - corner left up corner
     ]
 ]
 
