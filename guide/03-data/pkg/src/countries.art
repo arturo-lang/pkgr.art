@@ -38,8 +38,8 @@ export module [
         ;; }
         key: upper to :string code
         rows: \table
-        if key? rows key -> return rows\[key]
-        null
+        (key? rows key)? -> rows\[key]
+                         -> null
     ]
 
     countries: method.public [][
