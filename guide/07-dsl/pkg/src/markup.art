@@ -15,7 +15,7 @@ export module [
     ; All tags do the very same thing: so, instead
     ; of writing down a method for each one of them...
     ; we generate them
-    vocabulary: module call $[][
+    vocabulary: module do.scoped [
         words: #[
             ; just text, made safe
             text: method.public [value][ escape.xml to :string value ]
@@ -56,7 +56,7 @@ export module [
             words\[tag]: method.public.inline [_content] to :block ~{\element "|tag|" _content attrs}
 
         words
-    ] []
+    ]
 
     ;---------------------------
     ; Public
