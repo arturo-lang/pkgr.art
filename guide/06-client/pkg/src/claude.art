@@ -93,8 +93,9 @@ define :client [
 
     ; (there may be other blocks in there too, e.g. thinking)
     textOf: method [reply][
-        join map select reply\content 'part -> part\type = "text"
-                 'part -> part\text
+        reply\content | select 'part -> part\type = "text"
+                      | map 'part -> part\text
+                      | join
     ]
 
     ; never print the key!

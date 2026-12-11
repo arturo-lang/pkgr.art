@@ -50,7 +50,8 @@ export module [
             throw.as: claudeFailed "the request failed"
 
         reply: read.json response\body
-        join map select reply\content 'part -> part\type = "text"
-                 'part -> part\text
+        reply\content | select 'part -> part\type = "text"
+                      | map 'part -> part\text
+                      | join
     ]
 ]
