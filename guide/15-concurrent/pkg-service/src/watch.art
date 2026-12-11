@@ -23,12 +23,12 @@ export module [
     compared: method [before after][
         changes: []
         loop after [file state] [
-            if not? key? before file -> 'changes ++ #[file: file what: 'created]
+            unless key? before file -> 'changes ++ #[file: file what: 'created]
             if and? -> key? before file
                     -> state <> before\[file] -> 'changes ++ #[file: file what: 'modified]
         ]
         loop keys before 'file ->
-            if not? key? after file -> 'changes ++ #[file: file what: 'deleted]
+            unless key? after file -> 'changes ++ #[file: file what: 'deleted]
         changes
     ]
 
