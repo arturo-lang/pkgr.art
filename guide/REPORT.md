@@ -2,7 +2,7 @@
 
 **In short: no.** All 24 kinds of package can be written, in pure Arturo, without workarounds that would put people off.
 
-Everything here runs on `master` (0.10.1-dev+249), macOS, Intel: 38 examples, no errors & no warnings. It won't on 0.10.0, though: 12 needs `import` inside a module, 23 needs `import.library` with C files, 09 & 16 need `provides:` - and 18 & 21, types that are private to a module.
+Everything here runs on 0.11.0-rc2, macOS, Intel: 38 examples, no errors & no warnings. It won't on 0.10.0, though: 12 needs `import` inside a module, 23 needs `import.library` with C files, 09 & 16 need `provides:` - and 18 & 21, types that are private to a module.
 
 ## What was missing - and isn't any more
 
