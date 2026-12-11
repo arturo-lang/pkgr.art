@@ -40,6 +40,8 @@ export module [
         ;;      calc "2 + 3 * 4"                        ; => 14
         ;;      calc.with: #[r: 2] "3.14 * r * r"       ; => 12.56
         ;; }
+        ; (in two steps: in `(attr 'with) ?? #[]`, the `#[]`
+        ; comes first - and takes our `.with:` for itself)
         variables: attr 'with
         variables: variables ?? #[]
 
