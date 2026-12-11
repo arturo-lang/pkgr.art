@@ -16,16 +16,16 @@ export module [
     ; the database is only opened, when it's really needed
     ; (it gets closed on its own, when the program ends)
     open: method [][
-        unless null? \db -> return ø
-
-        \db: connect path\temp ++ "arturo-remember.db"
-        query \db {!sql
-            CREATE TABLE IF NOT EXISTS remembered (
-                name  TEXT PRIMARY KEY,
-                value TEXT,
-                at    INTEGER
-            )
-        }
+        if null? \db [
+            \db: connect path\temp ++ "arturo-remember.db"
+            query \db {!sql
+                CREATE TABLE IF NOT EXISTS remembered (
+                    name  TEXT PRIMARY KEY,
+                    value TEXT,
+                    at    INTEGER
+                )
+            }
+        ]
     ]
 
     lookup: method [name oldest][
