@@ -14,7 +14,10 @@
     helpers/                anything the usage files need: sample data...
 ```
 
-The examples import our packages by name, as everybody would: `import 'report!`, `import "report/csv"`. To run them, there's `arturo check.art` (or, for just some of them: `arturo check.art 09 18 --show`): it installs all the packages in a temporary folder first - as if they came from here.
+The examples import our packages by name, as everybody would: `import 'report!`, `import "report/csv"`.
+
+> [!NOTE]
+> To run them: `arturo check.art` (or, for just some of them: `arturo check.art 09 18 --show`). It installs all the packages in a temporary folder first - as if they came from here.
 
 ## Which one is yours?
 
@@ -39,7 +42,8 @@ The examples import our packages by name, as everybody would: `import 'report!`,
 | answer requests: webhooks, a mock server... | [26](26-server) |
 | make functions or types: memoize, once, records... | [27](27-makers) |
 
-Most real packages are two or three of them together.
+> [!TIP]
+> Most real packages are two or three of them together.
 
 ## The skeleton
 
@@ -99,7 +103,10 @@ print slug "Hello World!"
 
 **Few words, with options.** `zstd.level: 19 data`, not `zstdWithLevel data 19`. A word without any arguments takes no options: what would be an option is another word.
 
-**Names.** Words are `camelCase`; questions (predicates) end with `?`: `empty?`, `connected?`. Check that it doesn't exist already: `print set? 'tally`. That goes for what's inside, too: something of yours called `render` would break every `~"|template|"` after it.
+**Names.** Words are `camelCase`; questions (predicates) end with `?`: `empty?`, `connected?`. Check that it doesn't exist already: `print set? 'tally`.
+
+> [!WARNING]
+> That goes for what's inside, too: something of yours called `render` would break every `~"|template|"` after it.
 
 **A module is for hiding things.** Private words, types, whatever you import: that's what it's there for. If it'd be just one function, or a type for everybody & the word that creates it, skip it: `slug: function [...][...]` is a fine package (01, 04, 05).
 
