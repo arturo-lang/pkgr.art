@@ -103,7 +103,10 @@ print slug "Hello World!"
 
 **A module is for hiding things.** Private words, types, whatever you import: that's what it's there for. If it'd be just one function, or a type for everybody & the word that creates it, skip it: `slug: function [...][...]` is a fine package (01, 04, 05).
 
-**Types: yours, or everybody's?** Defined *inside* the module, a type is just for the module: call it `:client`, `:node` or `:header`, it doesn't matter who else has one. That's what most of them should be: people get a client from your words, they don't have to know what it's called (06, 10, 18). Define it *outside*, only if they'd want to mention it in their own code - `function [v :vector]`, `is? :ring x` (04, 05).
+**Types: yours, or everybody's?**
+
+- *Inside* the module, a type is just for the module: call it `:client`, `:node` or `:header`, it doesn't matter who else has one. That's what most of them should be: people get a client from your words, they don't have to know what it's called (06, 10, 18).
+- *Outside* of it, only if they'd want to mention it in their own code: `function [v :vector]`, `is? :ring x` (04, 05).
 
 **Errors are global.** People have to be able to tell them apart: so, they go on top, outside the module - with a name that can only be yours: `gitFailed`.
 
