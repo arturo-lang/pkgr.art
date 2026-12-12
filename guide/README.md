@@ -1,6 +1,6 @@
 # The subtle art of writing packages for Arturo
 
-26 kinds of package one could want to write, each with working code: what it looks like inside, and what it feels like to use it.
+27 kinds of package one could want to write, each with working code: what it looks like inside, and what it feels like to use it.
 
 ```
 18-native-handles/
@@ -37,6 +37,7 @@ The examples import our packages by name, as everybody would: `import 'report!`,
 | be fast where possible, but work everywhere | [24](24-native-optional) |
 | make another program easy to use (git, ffmpeg...) | [25](25-program) |
 | answer requests: webhooks, a mock server... | [26](26-server) |
+| make functions or types: memoize, once, records... | [27](27-makers) |
 
 Most real packages are two or three of them together.
 

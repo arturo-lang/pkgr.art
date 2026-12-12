@@ -1,0 +1,87 @@
+;===============================================
+; makers
+;
+; Words that make words: functions that remember,
+; and types that check what they're given
+;===============================================
+
+recordInvalid: to :errorKind "Invalid Record"
+
+export module [
+    once: method.public [action :block][
+        ;; description: « get a function that runs given block only the first time, and then gives back the same result
+        ;; returns: :function
+        ;; example: {
+        ;;      config: once [ read.json "config.json" ]!
+        ;;      config          ; (reads the file)
+        ;;      config          ; (doesn't)
+        ;; }
+
+        ; what the new function needs from us, it gets with `.import`:
+        ; a dictionary, so that it can change it - and remember
+        state: #[done: false result: null]
+
+        function.import: [action state] [][
+            unless state\done [
+                state\result: do action
+                state\done: true
+            ]
+            state\result
+        ]
+    ]
+
+    remembered: method.public [action :function][
+        ;; description: « get a function that gives back the same result for the same value - for a while
+        ;; options: [
+        ;;      for: :quantity « how long to remember each result (default: 1`min)
+        ;; ]
+        ;; returns: :function
+        ;; example: {
+        ;;      price: remembered.for: 10`s $[item][ request ... ]!
+        ;; }
+        lasting: (attr 'for) ?? 1`min
+        cache: #[]
+
+        function.import: [action lasting cache] [value][
+            key: express value
+            if key? cache key ->
+                if lasting > now - cache\[key]\at ->
+                    return cache\[key]\result
+
+            result: action value
+            cache\[key]: #[result: result at: now]
+            result
+        ]
+    ]
+
+    record: method.public [kind :type fields :block][
+        ;; description: « define given type, with given fields - all of them needed, and nothing else
+        ;; returns: :nothing
+        ;; example: {
+        ;;      record :point [x y]
+        ;;      p: to :point [#[x: 1 y: 2]]!
+        ;;      print p                     ; x=1 y=2
+        ;; }
+
+        ; the type is the user's: they named it (a type belongs
+        ; to the file that gave it its name) - we only fill it in
+        ;
+        ; (a method can't `.import`: what it needs to know,
+        ; goes in the type too)
+        define kind #[
+            fields: fields
+
+            init: method [values :dictionary][
+                expected: sort map \fields 'field -> to :string field
+                unless expected = sort keys values ->
+                    throw.as: recordInvalid ~"expected |expected|, got |sort keys values|"
+
+                loop values [field value] -> this\[field]: value
+            ]
+
+            string: method [][
+                join.with: " " map \fields 'field -> ~"|field|=|get this field|"
+            ]
+        ]
+    ]
+]
