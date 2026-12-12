@@ -26,12 +26,12 @@ quit:        foreign 'SDL_Quit [] :nothing
 problem:     foreign 'SDL_GetError [] :string
 wait:        foreign 'SDL_Delay [ms :u32] :nothing
 
-window:      foreign 'SDL_CreateWindow [title :string x :cint y :cint width :cint height :cint flags :u32] :pointer
-freeWindow:  foreign 'SDL_DestroyWindow [window :pointer] :nothing
-surface:     foreign 'SDL_GetWindowSurface [window :pointer] :pointer
-renderer:    foreign 'SDL_CreateSoftwareRenderer [surface :pointer] :pointer
+window:       foreign 'SDL_CreateWindow [title :string x :cint y :cint width :cint height :cint flags :u32] :pointer
+freeWindow:   foreign 'SDL_DestroyWindow [window :pointer] :nothing
+surface:      foreign 'SDL_GetWindowSurface [window :pointer] :pointer
+renderer:     foreign 'SDL_CreateSoftwareRenderer [surface :pointer] :pointer
 freeRenderer: foreign 'SDL_DestroyRenderer [renderer :pointer] :nothing
-show:        foreign 'SDL_UpdateWindowSurface [window :pointer] :nothing
+show:         foreign 'SDL_UpdateWindowSurface [window :pointer] :nothing
 
 color:       foreign 'SDL_SetRenderDrawColor [renderer :pointer r :u8 g :u8 b :u8 a :u8] :nothing
 clear:       foreign 'SDL_RenderClear [renderer :pointer] :nothing

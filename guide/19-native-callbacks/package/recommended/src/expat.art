@@ -10,6 +10,6 @@ onText:     foreign 'XML_SetCharacterDataHandler [parser :pointer action :pointe
 feed:       foreign 'XML_Parse [parser :pointer data :string size :cint final :cint] :cint
 
 attributeCount: foreign 'XML_GetSpecifiedAttributeCount [parser :pointer] :cint
-line:       foreign 'XML_GetCurrentLineNumber [parser :pointer] :culong
-errorCode:  foreign 'XML_GetErrorCode [parser :pointer] :cint
-errorText:  foreign 'XML_ErrorString [code :cint] :string
+line:           foreign 'XML_GetCurrentLineNumber [parser :pointer] :culong
+errorCode:      foreign 'XML_GetErrorCode [parser :pointer] :cint
+errorText:      foreign 'XML_ErrorString [code :cint] :string

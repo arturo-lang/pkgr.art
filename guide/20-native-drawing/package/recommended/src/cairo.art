@@ -23,12 +23,12 @@ restore:     foreign 'cairo_restore [context :pointer] :nothing
 translate:   foreign 'cairo_translate [context :pointer x :f64 y :f64] :nothing
 rotate:      foreign 'cairo_rotate [context :pointer angle :f64] :nothing
 
-color:       foreign 'cairo_set_source_rgba [context :pointer r :f64 g :f64 b :f64 a :f64] :nothing
-thickness:   foreign 'cairo_set_line_width [context :pointer width :f64] :nothing
-paint:       foreign 'cairo_paint [context :pointer] :nothing
-fill:        foreign 'cairo_fill [context :pointer] :nothing
+color:        foreign 'cairo_set_source_rgba [context :pointer r :f64 g :f64 b :f64 a :f64] :nothing
+thickness:    foreign 'cairo_set_line_width [context :pointer width :f64] :nothing
+paint:        foreign 'cairo_paint [context :pointer] :nothing
+fill:         foreign 'cairo_fill [context :pointer] :nothing
 fillPreserve: foreign 'cairo_fill_preserve [context :pointer] :nothing
-stroke:      foreign 'cairo_stroke [context :pointer] :nothing
+stroke:       foreign 'cairo_stroke [context :pointer] :nothing
 
 path:        foreign 'cairo_new_path [context :pointer] :nothing
 moveTo:      foreign 'cairo_move_to [context :pointer x :f64 y :f64] :nothing
