@@ -1,0 +1,17 @@
+; approach #2: set it up once, use it everywhere
+; (fine for scripts - not if you need two of them)
+import 'claude!
+import ./"../helpers/fake-server.art"!
+
+server: fakeServer 18902
+pause 500
+
+err: try -> ask "Hello?"
+print err\message
+
+claudeSetup.url: "http://localhost:18902" "sk-test"
+
+print ask "Hello!"
+print map ["one" "two"] => ask
+
+cancel server

@@ -70,18 +70,23 @@ failed: 0
 found: 0
 
 loop sort folders 'folder [
-    examples: select list folder ++ "/src" 'file -> match? file {/\/example[^\/]*\.art$/}
+    usages: select list folder ++ "/usage" 'file -> suffix? file ".art"
 
-    loop sort examples 'file [
+    loop sort usages 'file [
         name: replace file path\current ++ "/" ""
         if and? -> not? empty? wanted
                 -> not? some? wanted 'w -> prefix? name w -> continue
 
-        ; everybody gets the recommended ones. And if it's an example
-        ; of another way to write it (example-block), that one (pkg-block)
-        loop folders 'other -> install other ++ "/pkg"
-        variant: folder ++ "/pkg" ++ replace extract.filename file {/^example|\.art$/} ""
-        if exists? variant -> install variant
+        ; everybody gets the recommended ones - and then, the one it's
+        ; about: usage/block.art is for package/block (& so is
+        ; usage/block-something.art, if there's no package/block-something)
+        loop folders 'other -> install other ++ "/package/recommended"
+        implementation: extract.filename file
+        unless exists? ~"|folder|/package/|implementation|" ->
+            implementation: first split.by: "-" implementation
+        unless exists? ~"|folder|/package/|implementation|" ->
+            panic.unstyled ~"|name|: there's no package/|implementation| for it"
+        install ~"|folder|/package/|implementation|"
 
         found: found + 1
         [code printed]: run file

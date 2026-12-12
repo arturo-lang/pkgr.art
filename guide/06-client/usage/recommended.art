@@ -1,0 +1,35 @@
+import 'claude!
+import ./"../helpers/fake-server.art"!
+
+; (our own fake API, just for the sake of the example)
+server: fakeServer 18901
+pause 500
+
+; normally, it would be just:
+;   bot: claude env\ANTHROPIC_API_KEY!
+bot: claude.url: "http://localhost:18901" "sk-test"!
+
+print bot\ask "Hello!"
+
+; with a memory
+print bot\say "My name is Arturo"
+print bot\say "What's my name?"
+bot\forget
+
+; options go where they belong: so, two clients
+; can live side by side, each with its own setup
+poet: claude .url: "http://localhost:18901"
+             .model: "claude-haiku-5-5"
+             .system: "answer in verse"
+             "sk-test"!
+
+print poet\ask "Hello!"
+print [bot poet]
+
+; when something goes wrong
+thief: claude.url: "http://localhost:18901" "sk-stolen"!
+err: try -> thief\ask "Hello!"
+print [err\kind "->" err\message]
+print err\kind = claudeFailed
+
+cancel server

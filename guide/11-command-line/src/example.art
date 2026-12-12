@@ -1,5 +1,0 @@
-; as a library
-import 'textstats!
-
-print textStats "one two\nthree"
-print textStats.top: 1 read ./"poem.txt"
