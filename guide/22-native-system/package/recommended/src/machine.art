@@ -8,7 +8,7 @@
 
 systemFailed: to :errorKind "System Error"
 
-unless contains? [macos linux] to :word sys\os ->
+unless contains? ['macos 'linux] sys\os ->
     throw.as: systemFailed ~"`machine` doesn't support |sys\os| yet"
 
 export module [
