@@ -182,6 +182,7 @@ Where it's *not* needed:
 - **Is there already a type with that name?** Then importing it is an error, as with words - and the solution's the same: `import.as: #[vector3: :vector] 'vector`.
 - **Passing an error on**: `err: try [ ... ]`, clean up, `if error? err -> throw err`. It's the very same error, pointing to the line that really failed (08).
 - **Read your options first.** They belong to whoever asks first: in `to :ring @[size (attr 'of) ?? []]`, it's `@` that gets `.of`. So: one line for each option, at the top.
+- **`.import` & `.export`**, for functions & methods alike. `.import: [fields]` gives what you make the values it needs, as they are right then (27). `.export: [total]` leaves some of its variables set, for whoever called it: in a package, normally don't - unless there's a specific reason, give back a value instead.
 - **`\field` is yours, `field` is not.** Inside a method, `\count: 1` stays; `count: 1` is gone when it ends.
 - **Functions in fields get called** as soon as they're mentioned. To keep one for later: a dictionary, `\listeners\[name]: var 'action` & then `call \listeners\[name] @[...]`.
 - **Words that take a block are `.inline`**, their parameters start with `_` & they have no variables of their own: what they need to remember while the block runs is a parameter too, so that they work one inside the other (08).
