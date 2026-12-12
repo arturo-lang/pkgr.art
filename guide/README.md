@@ -129,7 +129,7 @@ slugTooShort: to :errorKind "Slug Too Short"
 throw.as: slugTooShort ~"at least |minimum| characters, please"
 ```
 
-**Document every option.** It's what `info` shows - and what lets Arturo warn people about the ones that don't exist.
+**Document every option** (if possible). It's what `info` shows - and what lets Arturo warn people about the ones that don't exist.
 
 **What you depend on is your own business.** `import` it *inside* the module: the words - and types - are there for you (`\slug title`) & for nobody else. Outside of it, only if people are supposed to use them along with yours (12).
 
