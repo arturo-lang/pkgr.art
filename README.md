@@ -41,7 +41,7 @@ The idea of packages in Arturo is simply a way of making code portability easier
 As I said above, a package can be just a folder with one single file in it (`main.art`).
 
 > [!TIP]
-> Looking for something to start from? The [guide](guide) has 24 different kinds of packages - from a single word to a whole C library - with working code for each one of them.
+> Looking for something to start from? The [guide](guide) has 25 different kinds of packages - from a single word to a whole C library - with working code for each one of them.
 
 But of course, you can fine-tune more in case you wish.
 

@@ -1,6 +1,6 @@
 # The subtle art of writing packages for Arturo
 
-24 kinds of package one could want to write, each with working code: what it looks like inside, and what it feels like to use it.
+25 kinds of package one could want to write, each with working code: what it looks like inside, and what it feels like to use it.
 
 ```
 17-native-functions/
@@ -32,6 +32,7 @@ The examples import our packages by name, as everybody would: `import 'report!`,
 | use a C library | [17](17-native-functions) - and, depending on the library: [18](18-native-handles) · [19](19-native-callbacks) · [20](20-native-drawing) · [21](21-native-loop) |
 | use the operating system, or C code of my own | [22](22-native-system) · [23](23-native-shim) |
 | be fast where possible, but work everywhere | [24](24-native-optional) |
+| make another program easy to use (git, ffmpeg...) | [25](25-program) |
 
 Most real packages are two or three of them together.
 
