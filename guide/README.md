@@ -99,7 +99,7 @@ print slug "Hello World!"
 
 **Few words, with options.** `zstd.level: 19 data`, not `zstdWithLevel data 19`. A word without any arguments takes no options: what would be an option is another word.
 
-**Names.** Words are `camelCase`, questions end with `?`. Check that it doesn't exist already: `print set? 'tally`. That goes for what's inside, too: something of yours called `render` would break every `~"|template|"` after it.
+**Names.** Words are `camelCase`; questions (predicates) end with `?`: `empty?`, `connected?`. Check that it doesn't exist already: `print set? 'tally`. That goes for what's inside, too: something of yours called `render` would break every `~"|template|"` after it.
 
 **A module is for hiding things.** Private words, types, whatever you import: that's what it's there for. If it'd be just one function, or a type for everybody & the word that creates it, skip it: `slug: function [...][...]` is a fine package (01, 04, 05).
 
