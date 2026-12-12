@@ -14,8 +14,10 @@ Standing on somebody's shoulders.
 
 ## How to write it
 
+> [!TIP]
+> By default, go for the first one. If our users already have a `slug` of their own, nothing happens. With the second one, they get an error about a word that's not even ours.
+
 - Where you write it, is who it's for: inside the module, just for us; outside, for everybody.
-- By default, go for the first one. If our users already have a `slug` of their own, nothing happens. With the second one, they get an error about a word that's not even ours.
 - The second one, only if their words are meant to be used along with ours.
 - The third one, if we need lots of words from many packages & want to see where each one comes from: `\slugs\slug`, `\humanized\ordinal`.
 - `.only`, `.as` & `.force` work inside a module, too.

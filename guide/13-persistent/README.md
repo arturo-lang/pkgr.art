@@ -13,6 +13,8 @@ Settings, caches, history: what has to be there next time too.
 
 ## How to write it
 
+> [!CAUTION]
+> What's read back is data: never `do` it.
+
 - `get` & `set` magic methods: `config\theme: "dark"` is all it takes.
 - Have an option for where things are saved.
-- What's read back is data: never `do` it.
