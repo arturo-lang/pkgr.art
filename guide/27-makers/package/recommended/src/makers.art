@@ -65,22 +65,18 @@ export module [
 
         ; the type is the user's: they named it (a type belongs
         ; to the file that gave it its name) - we only fill it in
-        ;
-        ; (a method can't `.import`: what it needs to know,
-        ; goes in the type too)
         define kind #[
-            fields: fields
-
-            init: method [values :dictionary][
-                expected: sort map \fields 'field -> to :string field
+            ; (`.import`: methods, too, get what they need from us)
+            init: method.import: [fields] [values :dictionary][
+                expected: sort map fields 'field -> to :string field
                 unless expected = sort keys values ->
                     throw.as: recordInvalid ~"expected |expected|, got |sort keys values|"
 
                 loop values [field value] -> this\[field]: value
             ]
 
-            string: method [][
-                join.with: " " map \fields 'field -> ~"|field|=|get this field|"
+            string: method.import: [fields] [][
+                join.with: " " map fields 'field -> ~"|field|=|get this field|"
             ]
         ]
     ]
