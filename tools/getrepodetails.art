@@ -65,10 +65,10 @@ getGH: function [reqtype, req][
 ]
 
 extractCorrectVersion: function [versionString][
-    if throws? -> to :version versionString [
-        if throws? -> to :version strip replace versionString "v" ""
-            -> null
+    if throws? [version: to :version versionString] [
+        if throws? [version: to :version strip replace versionString "v" ""] -> return null
     ]
+    return version
 ]
 
 howAreStarsCalled: function [reqtype][
@@ -167,7 +167,7 @@ getRepoInfo: function [pkg][
         ;         licenseUrl: licenseInfo\html_url
         ;     ]
         ; ]
-        #[
+        details: #[
             name: got\name
             fullName: got\full_name
             url: got\html_url
@@ -185,7 +185,8 @@ getRepoInfo: function [pkg][
                 avatar: got\owner\avatar_url
             ]
         ]
-    ] -> null
+    ] -> return null
+    return details
 ]
 
 getReleaseInfo: function [folder][
