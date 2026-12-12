@@ -1,0 +1,14 @@
+; a small repository, for the example to have
+; something to look into
+
+sampleRepository: function [][
+    folder: path\temp ++ "sample-repository-cli"
+    if exists? folder -> delete.directory folder
+    write.directory null folder
+
+    git: @["-C" folder "-c" "user.name=Arturo" "-c" "user.email=arturo@example.com"]
+    discard execute.args: git ++ ["init" "-q" "-b" "main"] "git"
+    loop ["First things first" "Some more work" "Almost there"] 'message ->
+        discard execute.args: git ++ @["commit" "-q" "--allow-empty" "-m" message] "git"
+    folder
+]

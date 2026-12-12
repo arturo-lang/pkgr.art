@@ -1,0 +1,100 @@
+; What can be used inside a `drawPng` block: Arturo
+; values in (e.g. a :color), C calls out
+
+words: module ::
+
+attach: method.public [cairo context][
+    \cairo: cairo
+    \context: context
+]
+
+;-- shapes
+;   options: .fill, .stroke (= colors) & .thickness
+
+circle: method.public [x y radius][
+    style: \styleFrom attrs
+    \cairo\path \context
+    \cairo\arc \context x y radius 0 2*pi
+    \painted style
+]
+
+box: method.public [x y width height][
+    style: \styleFrom attrs
+    \cairo\path \context
+    \cairo\rectangle \context x y width height
+    \painted style
+]
+
+polygon: method.public [points :block][
+    style: \styleFrom attrs
+    \cairo\path \context
+    loop points 'point ->
+        \cairo\lineTo \context point\0 point\1
+    \painted style
+]
+
+label: method.public [x y content][
+    ; options: .size, .fill & .centered
+    options: extend #[size: 14 fill: #black] attrs
+
+    \cairo\font \context "sans-serif" 0 0
+    \cairo\fontSize \context options\size
+
+    if key? options 'centered [
+        extents: ø
+        \cairo\textSize \context content 'extents
+        x: x - extents\width / 2.0
+    ]
+    \ink options\fill
+    \cairo\moveTo \context x y
+    \cairo\text \context content
+]
+
+background: method.public [color :color][
+    \ink color
+    \cairo\paint \context
+]
+
+;-- transformations: they only last as long as their block
+
+moved: method.public.inline [_x _y _action :block][
+    \cairo\save \context
+    \cairo\translate \context _x _y
+    do _action
+    \cairo\restore \context
+]
+
+turned: method.public.inline [_degrees _action :block][
+    \cairo\save \context
+    \cairo\rotate \context _degrees * pi / 180
+    do _action
+    \cairo\restore \context
+]
+
+;-- private
+
+; Arturo has a type for colors & values from 0 to 255:
+; C wants four numbers, from 0.0 to 1.0
+ink: method [color][
+    c: extract color
+    \cairo\color \context c\red//255 c\green//255 c\blue//255 c\alpha//255
+]
+
+styleFrom: method [options][
+    extend #[fill: null stroke: null thickness: 1] options
+]
+
+; (once something's painted, its path is gone: so,
+; for both filling & outlining it, we have to keep it)
+painted: method [style][
+    if style\fill [
+        \ink style\fill
+        (null? style\stroke)? -> \cairo\fill \context
+                              -> \cairo\fillPreserve \context
+    ]
+    if style\stroke [
+        \ink style\stroke
+        \cairo\thickness \context style\thickness
+        \cairo\stroke \context
+    ]
+]

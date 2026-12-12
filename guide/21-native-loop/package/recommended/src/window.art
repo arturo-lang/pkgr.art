@@ -1,0 +1,156 @@
+;===============================================
+; window
+;
+; A window, to draw on & play with
+; (needs: SDL2)
+;===============================================
+
+windowFailed: to :errorKind "Window Error"
+
+export module ::
+
+;---------------------------
+; Types
+;---------------------------
+
+; The loop belongs to our users: we just tell them if there's
+; still a reason to go on, and what's been going on meanwhile
+define :window [
+    init: method [sdl title width height hidden][
+        \sdl: sdl
+
+        if hidden -> sdl\environment "SDL_VIDEODRIVER" "dummy" 1
+        if 0 > sdl\init 32 -> throw.as: windowFailed sdl\problem
+
+        ; (0x2FFF0000: anywhere on the screen)
+        \handle: sdl\window title 805240832 805240832 width height 0
+        if null? \handle -> throw.as: windowFailed sdl\problem
+
+        \renderer: sdl\renderer sdl\surface \handle
+        \held: []
+        \clicks: []
+
+        ; big enough for any kind of event: the same
+        ; memory is used over and over again
+        \event: allocate 56
+    ]
+
+    ;-- what users call
+
+    open?: method [][
+        ;; description: « is it still there? (also, get whatever's happened since last time)
+        ;; returns: :logical
+        \clicks: []
+        while [and? -> not? null? \handle
+                    -> one? \sdl\poll \event] ->
+            \handled to :u32 \event
+
+        not? null? \handle
+    ]
+
+    pressed?: method [key :string][
+        ;; description: « is given key being pressed right now? (e.g. "Left", "Space", "A")
+        ;; returns: :logical
+        contains? \held key
+    ]
+
+    clear: method [color :color][
+        ;; description: « fill window with given color
+        \ink color
+        \sdl\clear \renderer
+    ]
+
+    rectangle: method [color :color x y width height][
+        ;; description: « draw a rectangle
+        \ink color
+        area: to :rectangle @[to :integer x to :integer y width height]
+        \sdl\fill \renderer 'area
+    ]
+
+    show: method [][
+        ;; description: « show what's been drawn & wait until it's time for the next frame
+        \sdl\show \handle
+        \sdl\wait 16
+    ]
+
+    at: method [x :integer y :integer][
+        ;; description: « get color at given position
+        ;; returns: :color
+        area: to :rectangle @[x y 1 1]
+        pixel: allocate 4
+        \sdl\pixels \renderer 'area 376840196 pixel 4      ; (= RGBA, byte by byte)
+        to :color to :block to.size: 4 :binary pixel
+    ]
+
+    close: method [][
+        ;; description: « close window
+        if null? \handle -> return ø
+        \sdl\freeRenderer \renderer
+        \sdl\freeWindow \handle
+        \sdl\quit
+        \handle: null
+    ]
+
+    simulate: method [key :string down :logical][
+        ;; description: « pretend that given key has been pressed or released (for tests)
+        code: \sdl\keyCode key
+        kind: (down)? -> 768 -> 769
+        pressed: to :keyEvent @[kind 0 0 to :integer down 0 0 0 0 code 0 0]
+        \sdl\copyKeyEvent \event 'pressed 32
+        \sdl\push \event
+    ]
+
+    ;-- everything else
+
+    ; the first number says what it really is:
+    ; so, we read the very same memory again, as that
+    handled: method [kind][
+        when [
+            kind = 256 -> \close
+
+            contains? [768 769] kind [
+                key: \sdl\keyName get to :keyEvent \event 'key
+                \held: remove \held key
+                if kind = 768 -> \held: \held ++ key
+            ]
+
+            kind = 1025 [
+                mouse: to :mouseEvent \event
+                \clicks: \clicks ++ @[#[x: mouse\x y: mouse\y]]
+            ]
+        ]
+    ]
+
+    ink: method [color][
+        c: extract color
+        \sdl\color \renderer c\red c\green c\blue c\alpha
+    ]
+
+    string: method [][ (null? \handle)? -> "<window: closed>" -> "<window>" ]
+]
+
+;---------------------------
+; Private
+;---------------------------
+
+sdl: import.lean ./"sdl.art"
+
+;---------------------------
+; Public
+;---------------------------
+
+window: method.public [title :string width :integer height :integer][
+    ;; description: « open window with given title & size
+    ;; options: [
+    ;;      hidden: :logical « don't show it (e.g. for tests, or when there's no screen)
+    ;; ]
+    ;; returns: :window
+    ;; example: {
+    ;;      win: window "Hello" 320 200!
+    ;;      while [win\open?][
+    ;;          win\clear #black
+    ;;          win\show
+    ;;      ]
+    ;; }
+    to :window @[\sdl title width height attr 'hidden]
+]

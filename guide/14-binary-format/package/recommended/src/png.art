@@ -1,0 +1,201 @@
+;===============================================
+; png
+;
+; Draw & read PNG images - in pure Arturo
+;===============================================
+
+pngInvalid: to :errorKind "Invalid PNG"
+
+;---------------------------
+; Types
+;---------------------------
+
+; What people actually work with: a picture has nothing to do
+; with files, or their format. (Those are nobody else's business:
+; so, they're described in the module)
+define :picture [
+    init: constructor [width :integer height :integer pixels :binary]
+
+    at: method [x :integer y :integer][
+        ;; description: « get color at given position
+        ;; returns: :color
+        start: 4 * x + y * \width
+        to :color to :block slice \pixels start start+3
+    ]
+
+    paint: method [x :integer y :integer color :color][
+        ;; description: « set color at given position
+        ;; returns: :picture
+        start: 4 * x + y * \width
+        loop.with: 'i values extract color 'part ->
+            \pixels\[start + i]: part
+        this
+    ]
+
+    string: method [][ ~"<picture |\width|x|\height|>" ]
+]
+
+;---------------------------
+; The package
+;---------------------------
+
+export module ::
+
+;---------------------------
+; Private
+;---------------------------
+
+; What's in the file, exactly as it is in there: every field
+; with its size. From then on, `to` does everything - both ways
+define.packed :header [
+    width       :u32
+    height      :u32
+    depth       :u8
+    colors      :u8
+    compression :u8
+    filter      :u8
+    interlace   :u8
+]
+
+signature: to :binary [137 80 78 71 13 10 26 10]
+
+; A PNG file is a series of chunks:
+;   size (4) | name (4) | data (size) | checksum (4)
+; and all of its numbers are big-endian
+
+packed: method [name :string data :binary][
+    body: (to :binary name) ++ data
+    checksum: do "0x" ++ crc body
+
+    join @[(\u32 size data) body (\u32 checksum)]
+]
+
+u32: method [number][ to.big.as: :u32 :binary number ]
+
+unpacked: method [data :binary][
+    chunks: #[IDAT: to :binary []]
+    position: 8
+    name: ""
+    while -> name <> "IEND" [
+        if (position + 12) > size data ->
+            throw.as: pngInvalid "the file ends too soon"
+
+        length: to.big :u32 slice data position position+3
+        name: to :string slice data position+4 position+7
+        position: position + 8
+
+        ; (the image itself may be split into many of them)
+        if length > 0 [
+            content: slice data position position+length-1
+            chunks\[name]: (name = "IDAT")? -> chunks\IDAT ++ content
+                                            -> content
+        ]
+        position: position + length + 4
+    ]
+    chunks
+]
+
+; Every row starts with the filter that's been applied to it:
+; what's stored is the difference from the pixels around
+unfiltered: method [data width height channels][
+    stride: width * channels
+    result: []
+    above: array.of: stride 0
+    position: 0
+    loop 1..height 'y [
+        filter: data\[position]
+        row: to :block slice data position+1 position+stride
+        loop 0..dec stride 'i [
+            left: (i < channels)? -> 0 -> row\[i-channels]
+            corner: (i < channels)? -> 0 -> above\[i-channels]
+            guess: \prediction filter left above\[i] corner
+            row\[i]: (guess + row\[i]) % 256
+        ]
+        'result ++ row
+        above: row
+        position: position + stride + 1
+    ]
+    result
+]
+
+prediction: method [filter left up corner][
+    case filter [
+        0   -> 0
+        1   -> left
+        2   -> up
+        3   -> (left + up) / 2
+        any -> \nearest (left + up) - corner left up corner
+    ]
+]
+
+nearest: method [guess left up corner][
+    toLeft: abs guess - left
+    toUp: abs guess - up
+    toCorner: abs guess - corner
+
+    if and? -> toLeft =< toUp
+            -> toLeft =< toCorner -> return left
+    if toUp =< toCorner -> return up
+    corner
+]
+
+;---------------------------
+; Public
+;---------------------------
+
+picture: method.public [width :integer height :integer][
+    ;; description: « get new picture with given size
+    ;; options: [
+    ;;      fill: :color « start with given color (default: transparent)
+    ;; ]
+    ;; returns: :picture
+    ;; example: {
+    ;;      flag: picture.fill: #white 30 20!
+    ;;      flag\paint 15 10 #red
+    ;;      savePng flag "flag.png"
+    ;; }
+    color: (attr 'fill) ?? to :color [0 0 0 0]
+    pixel: to :binary values extract color
+
+    to :picture @[width height repeat pixel width * height]
+]
+
+readPng: method.public [path :string][
+    ;; description: « get picture from PNG file at given path
+    ;; returns: :picture
+    data: read.binary path
+    if or? -> 8 > size data
+           -> \signature <> slice data 0 7 ->
+        throw.as: pngInvalid ~"not a PNG file: |path|"
+
+    chunks: \unpacked data
+    header: to.big :header chunks\IHDR
+
+    channels: (header\colors = 6)? -> 4 -> 3
+    unless and? -> header\depth = 8
+                -> in? header\colors [2 6] ->
+        throw.as: pngInvalid "only 24-bit & 32-bit images are supported"
+
+    pixels: \unfiltered decompress chunks\IDAT header\width header\height channels
+    if channels = 3 ->
+        pixels: flatten map split.every: 3 pixels 'pixel -> pixel ++ 255
+
+    to :picture @[header\width header\height to :binary pixels]
+]
+
+savePng: method.public [image :picture path :string][
+    ;; description: « save picture as a PNG file at given path
+    header: to :header @[image\width image\height 8 6 0 0 0]
+    stride: 4 * image\width
+
+    ; (no filter for any of the rows)
+    rows: map 0..dec image\height 'y ->
+        (to :binary [0]) ++ slice image\pixels y*stride dec stride*y+1
+
+    write.binary join @[
+        \signature
+        \packed "IHDR" to.big.as: :header :binary header
+        \packed "IDAT" compress join rows
+        \packed "IEND" to :binary []
+    ] path
+]

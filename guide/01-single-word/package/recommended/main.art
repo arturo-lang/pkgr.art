@@ -1,0 +1,35 @@
+;===============================================
+; slug
+;
+; Turn any text into a URL-friendly slug
+;===============================================
+
+export module [
+    ; private: only visible inside the module
+    separator: "-"
+
+    ; public: the package's one & only word
+    slug: method.public [title :string][
+        ;; description: « get URL-friendly version of given title
+        ;; options: [
+        ;;      with: :string « use given separator (default: "-")
+        ;;      max: :integer « don't exceed given length (without cutting words in half)
+        ;; ]
+        ;; returns: :string
+        ;; example: {
+        ;;      slug "Hello, World!"                  ; => "hello-world"
+        ;;      slug.with: "_" "Hello, World!"        ; => "hello_world"
+        ;;      slug.max: 8 "Hello, World!"           ; => "hello"
+        ;; }
+        sep: (attr 'with) ?? \separator
+        limit: attr 'max
+
+        parts: split.words replace lower title {/(*UTF8)[^\p{L}\d]+/} " "
+
+        if limit ->
+            while [and? [1 < size parts][limit < size join.with: sep parts]] ->
+                parts: chop parts
+
+        join.with: sep parts
+    ]
+]

@@ -1,0 +1,68 @@
+;===============================================
+; canvas
+;
+; Draw things
+; (needs: libcairo)
+;
+;   cairo.art       cairo, as it is
+;   words.art       cairo, as it should be
+;===============================================
+
+canvasFailed: to :errorKind "Canvas Error"
+
+export module [
+    ;---------------------------
+    ; Private
+    ;---------------------------
+
+    import ./"words.art"
+    cairo: import.lean ./"cairo.art"
+
+    ; what we're drawing on, right now
+    surface: null
+    context: null
+
+    ; (only set *after* the block has run)
+    failure: null
+
+    ; cairo doesn't complain when something goes wrong: it just stops
+    ; doing anything - and waits for us to ask. So, we do: at the end
+    checked: method [status][
+        unless zero? status ->
+            throw.as: canvasFailed \cairo\statusText status
+    ]
+
+    ;---------------------------
+    ; Public
+    ;---------------------------
+
+    drawPng: method.public.inline [_path :string _width :integer _height :integer _action :block][
+        ;; description: « draw something & save it as a PNG image at given path
+        ;; example: {
+        ;;      drawPng "sun.png" 100 100 [
+        ;;          background #skyblue
+        ;;          circle.fill: #gold 50 50 30
+        ;;      ]
+        ;; }
+        unless null? \context ->
+            throw.as: canvasFailed "one drawing at a time, please"
+
+        \surface: \cairo\surface 0 _width _height
+        \context: \cairo\context \surface
+        \words\attach \cairo \context
+
+        \failure: try [
+            using.flat \words _action
+
+            \checked \cairo\status \context
+            \checked \cairo\savePng \surface _path
+        ]
+
+        ; no matter what
+        \cairo\freeContext \context
+        \cairo\freeSurface \surface
+        \context: null
+
+        if error? \failure -> throw \failure
+    ]
+]

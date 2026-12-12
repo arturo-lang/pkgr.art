@@ -1,0 +1,32 @@
+;===============================================
+; likeness
+;
+; Is it *almost* the same?
+;===============================================
+
+export module [
+    ;---------------------------
+    ; Private
+    ;---------------------------
+
+    tolerance: 0.2
+
+    ;---------------------------
+    ; Public
+    ;---------------------------
+
+    like?: method.public [a :string b :string][
+        ;; description: « check if given strings are more or less the same
+        ;; options: [
+        ;;      within: :floating « set tolerance, from 0.0 to 1.0 (default: 0.2)
+        ;; ]
+        ;; returns: :logical
+        ;; example: {
+        ;;      like? "Arturo" "arturro"        ; => true
+        ;; }
+        limit: (attr 'within) ?? \tolerance
+
+        longest: max @[size a size b 1]
+        limit >= (levenshtein lower a lower b) // longest
+    ]
+]

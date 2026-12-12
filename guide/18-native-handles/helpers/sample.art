@@ -1,0 +1,14 @@
+; a small repository, for the examples to have
+; something to look into
+
+sampleRepository: function [][
+    folder: path\temp ++ "sample-repository"
+    if exists? folder -> delete.directory folder
+    write.directory null folder
+
+    git: ~{git -C "|folder|" -c user.name=Arturo -c user.email=arturo@example.com}
+    execute ~"|git| init -q -b main"
+    loop ["First things first" "Some more work" "Almost there"] 'message ->
+        execute ~{|git| commit -q --allow-empty -m "|message|"}
+    folder
+]

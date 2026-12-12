@@ -1,0 +1,24 @@
+; cairo's regions, as they are
+; (https://www.cairographics.org/manual/cairo-Regions.html)
+;
+; Every function that gives us a new region is a `foreign.free`:
+; that's all it takes, for them to behave like any other value
+
+import.library "cairo"
+
+define :box [x :cint y :cint width :cint height :cint]
+
+create:   foreign.free: 'cairo_region_destroy
+              'cairo_region_create_rectangle ['box :box] :pointer
+copy:     foreign.free: 'cairo_region_destroy
+              'cairo_region_copy [region :pointer] :pointer
+
+; (these change the first one)
+union:    foreign 'cairo_region_union [region :pointer other :pointer] :cint
+subtract: foreign 'cairo_region_subtract [region :pointer other :pointer] :cint
+overlap:  foreign 'cairo_region_intersect [region :pointer other :pointer] :cint
+
+count:    foreign 'cairo_region_num_rectangles [region :pointer] :cint
+box:      foreign 'cairo_region_get_rectangle [region :pointer index :cint 'box :box] :nothing
+has:      foreign 'cairo_region_contains_point [region :pointer x :cint y :cint] :cint
+same:     foreign 'cairo_region_equal [region :pointer other :pointer] :cint

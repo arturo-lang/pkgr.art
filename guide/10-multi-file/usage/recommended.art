@@ -1,0 +1,20 @@
+import 'calc!
+
+print calc "2 + 3 * 4"
+print calc "(2 + 3) * 4 - 1"
+print calc "5 - 2 - 1"
+print calc.with: #[r: 2] "3.14 * r * r"
+
+; parse it once, use it many times
+area: formula "w * (h + 1)"!
+print area
+loop 1..3 'n -> print area\value #[w: n h: 10]
+
+; each error is of its own kind
+loop ["2 + " "2 $ 3" "(1 + 2" "x + 1"] 'source [
+    err: try -> calc source
+    print [pad.right source 8 err\kind "->" err\message]
+]
+
+; none of the inner parts leaked out here
+print map ['lexer 'parser 'tokens 'factor] => set?

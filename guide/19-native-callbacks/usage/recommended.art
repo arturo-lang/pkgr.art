@@ -1,0 +1,35 @@
+import 'xmlreader!
+
+depth: 0
+titles: []
+inTitle: false
+
+reader: xmlReader!
+
+reader\onOpen $[name attributes].export:['depth 'inTitle][
+    print [repeat "  " depth name attributes]
+    depth: depth + 1
+    inTitle: name = "title"
+]
+reader\onClose $[name].export:['depth 'inTitle][
+    depth: depth - 1
+    inTitle: false
+]
+reader\onText $[text].export:['titles][
+    if inTitle -> 'titles ++ text
+]
+
+; it comes in pieces - as it would from a (huge) file, or the network:
+; notice that it doesn't have to be cut where a tag ends
+loop ["<books><book id='1' lang='en'><ti" "tle>Dune</title></book>" 
+      "<book id='2'><title>Emma</title>" "</book></books>"] 'piece ->
+    reader\feed piece
+reader\finish
+
+print titles
+
+; errors
+broken: xmlReader!
+err: try -> broken\feed "<a>\n</b>"
+print [err\kind "->" err\message]
+broken\finish

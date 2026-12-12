@@ -1,0 +1,74 @@
+;===============================================
+; zstd
+;
+; Fast compression, with Zstandard
+; (needs: libzstd)
+;===============================================
+
+zstdFailed: to :errorKind "Zstandard Error"
+
+export module [
+    ;---------------------------
+    ; Private
+    ;---------------------------
+
+    ; The C functions: nobody outside gets to see them.
+    ; Pointers, sizes & return codes stay in here
+    import ./"native.art"
+
+    ; Every C library has its own way to say that something
+    ; went wrong: so, let's have a single place that knows it
+    checked: method [code][
+        unless zero? \isError code ->
+            throw.as: zstdFailed \errorName code
+        code
+    ]
+
+    ;---------------------------
+    ; Public
+    ;---------------------------
+
+    zstd: method.public [data :string :binary][
+        ;; description: « compress given data
+        ;; options: [
+        ;;      level: :integer « from 1 (= fastest) to 22 (= smallest) (default: 3)
+        ;; ]
+        ;; returns: :binary
+        ;; example: {
+        ;;      zstd.level: 19 read "book.txt"
+        ;; }
+        level: (attr 'level) ?? 3
+        data: to :binary data
+
+        ; the usual dance: ask how much room it needs, get it, have it
+        ; filled - and keep only what's been used (it's freed on its own)
+        capacity: \bound size data
+        buffer: allocate capacity
+        written: \checked \compress buffer capacity data size data level
+
+        to.size: written :binary buffer
+    ]
+
+    unzstd: method.public [data :binary][
+        ;; description: « decompress given data
+        ;; options: [
+        ;;      string: :logical « get result as a string
+        ;; ]
+        ;; returns: :binary :string
+        ;; example: {
+        ;;      unzstd.string zstd "hello"      ; => hello
+        ;; }
+        asString: attr 'string
+
+        ; (-1: unknown, -2: not even Zstandard)
+        capacity: \contentSize data size data
+        if capacity >= 18446744073709551614 ->
+            throw.as: zstdFailed "this is not something we've compressed"
+
+        buffer: allocate max @[1 capacity]
+        written: \checked \decompress buffer capacity data size data
+
+        (asString)? -> to.size: written :string buffer
+                    -> to.size: written :binary buffer
+    ]
+]

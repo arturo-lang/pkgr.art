@@ -1,0 +1,13 @@
+; an HTML table
+reportFormat 'html $[headers rows][
+    line: function [tag cells][
+        "  <tr>" ++ (join map cells 'cell -> ~"<|tag|>|escape.xml cell|</|tag|>") ++ "</tr>"
+    ]
+
+    join.lines @[
+        "<table>"
+        line "th" headers
+        join.lines map rows 'row -> line "td" row
+        "</table>"
+    ]
+]

@@ -1,0 +1,28 @@
+import 'mockapi!
+
+server: mock.silent.port: 18970 #[
+    "GET /users":   @[#[id: 1 name: "Ada"] #[id: 2 name: "Grace"]]
+    "GET /users/1": #[id: 1 name: "Ada"]
+    "POST /users":  #[id: 3 created: true]
+    "GET /notes":   #[text: "|execute {echo oops}| stays text"]
+]
+
+base: "http://localhost:18970"
+
+users: read.json get request ~"|base|/users" ø 'body
+print ["users:" map users 'user -> user\name]
+
+ada: read.json get request ~"|base|/users/1" ø 'body
+print ["first:" ada\name]
+
+created: read.json get request.post ~"|base|/users" #[name: "Margaret"] 'body
+print ["created?" created\created]
+
+notes: read.json get request ~"|base|/notes" ø 'body
+print ["notes:" notes\text]
+
+print ["unknown:" get request ~"|base|/nothing" ø 'status]
+
+; it's running until we stop it
+cancel server
+print ["stopped?" null? request ~"|base|/users" ø]

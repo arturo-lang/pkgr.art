@@ -1,0 +1,9 @@
+; From text to tokens: "a + 2" => ["a" "+" "2"]
+
+lexer: module [
+    pattern: {/[0-9]+(?:\.[0-9]+)?|[a-z]\w*|[-+*\/()]|\S/}
+
+    tokens: method.public [source :string][
+        match source \pattern
+    ]
+]

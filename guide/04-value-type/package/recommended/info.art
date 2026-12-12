@@ -1,0 +1,2 @@
+entry: {src/vector}
+requires: [> 0.10.0]

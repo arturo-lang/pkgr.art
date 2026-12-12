@@ -1,0 +1,97 @@
+;===============================================
+; claude (with resources)
+;
+; For bigger APIs - dozens of endpoints: what's
+; related goes together, and you get to it with
+; a path: api\models\all, api\messages\create...
+;===============================================
+
+claudeFailed: to :errorKind "Claude API Error"
+
+export module [
+    ; All types are just for us: so, they can have the
+    ; simplest names there are
+
+    ;---------------------------
+    ; The connection
+    ;---------------------------
+
+    ; the only one that knows about HTTP
+    ; (and about the key)
+    define :connection [
+        init: constructor [key :string url :string]
+
+        fetch: method [path :string][
+            \decoded request.headers: \headers \url ++ path ø
+        ]
+
+        post: method [path :string payload :dictionary][
+            \decoded request.post.json.headers: \headers \url ++ path payload
+        ]
+
+        headers: method [][
+            #["x-api-key": \key "anthropic-version": "2026-10-21"]
+        ]
+
+        decoded: method [response][
+            if or? [null? response][response\status <> 200] ->
+                throw.as: claudeFailed "the request failed"
+            read.json response\body
+        ]
+
+        ; (it has our key in it)
+        string: method [][ ~"<connection to |\url|>" ]
+    ]
+
+    ;---------------------------
+    ; The resources
+    ;---------------------------
+
+    define :models [
+        init: constructor [connection]
+
+        all: method [][
+            ;; description: « get the models available
+            ;; returns: :block
+            map get \connection\fetch "/v1/models" 'data 'm -> m\id
+        ]
+    ]
+
+    define :messages [
+        init: constructor [connection]
+
+        create: method [model :string content :string][
+            ;; description: « send a message & get the (whole) reply
+            ;; returns: :dictionary
+            \connection\post "/v1/messages" #[
+                model: model
+                max_tokens: 16000
+                messages: @[#[role: "user" content: content]]
+            ]
+        ]
+    ]
+
+    define :api [
+        init: method [key :string url :string][
+            connection: to :connection @[key url]
+
+            \models: to :models @[connection]
+            \messages: to :messages @[connection]
+        ]
+    ]
+
+    ;---------------------------
+    ; Public
+    ;---------------------------
+
+    claude: method.public [key :string][
+        ;; description: « get access to the Claude API, using given API key
+        ;; options: [
+        ;;      url: :string « use different server
+        ;; ]
+        ;; returns: :api
+        url: (attr 'url) ?? "https://api.anthropic.com"
+
+        to :api @[key url]
+    ]
+]

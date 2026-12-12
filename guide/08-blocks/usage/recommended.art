@@ -1,0 +1,51 @@
+import 'patience!
+
+; something that's not exactly reliable
+tries: 0
+answer: retry 5 [
+    tries: tries + 1
+    if tries < 3 -> throw "nope, not yet"
+    tries * 10
+]
+print [answer "after" tries "tries"]
+
+err: try -> retry.wait: 10 2 [ 1 / 0 ]
+print [err\kind "->" first split.lines err\message]
+
+; a folder, for as long as we need it
+where: ø
+temporary 'folder [
+    where: folder
+    write "hello" folder ++ "/notes.txt"
+    print ["in there:" list folder]
+]
+print ["still there?" exists? where]
+
+; ...gone, even when something goes wrong in the meantime
+err: try [
+    temporary 'folder [
+        where: folder
+        throw "ouch"
+    ]
+]
+print [err\message "- still there?" exists? where]
+
+; one inside the other? no problem
+temporary 'outer [
+    temporary 'inner [ where: @[outer inner] ]
+    print ["outer:" exists? outer "inner:" exists? last where]
+]
+print ["and now:" some? where => exists?]
+
+outside: 0
+total: retry 3 [
+    outside: outside + 1
+    inside: 0
+    retry 3 [
+        inside: inside + 1
+        if inside < 3 -> throw "not yet"
+    ]
+    if outside < 2 -> throw "not yet, either"
+    @[outside inside]
+]
+print total

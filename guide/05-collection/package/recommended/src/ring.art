@@ -1,0 +1,60 @@
+;===============================================
+; ring
+;
+; A collection that only remembers the last N
+; things put in it (e.g. recent files, log lines,
+; samples for a moving average...)
+;===============================================
+
+; (out here, so that people can ask for a :ring, too)
+define :ring [
+    init: method [capacity :integer items :block][
+        ensure.that: "a ring needs room for at least one item" -> capacity > 0
+
+        \capacity: capacity
+        \items: last.n: capacity items
+    ]
+
+    ;-- what makes it a collection
+
+    ; its items: `loop`, `map`, `select`, `fold`, `size`, `to :block`...
+    ; all of them work, just because of this one
+    block: method [][ \items ]
+
+    ; ring ++ item
+    append: method [item][ to :ring @[\capacity append \items @[item]] ]
+
+    ; ring -- item
+    remove: method [item][ to :ring @[\capacity remove \items item] ]
+
+    contains?: method [item][ contains? \items item ]
+
+    ; ring\0, ring\1...
+    get: method [index :integer][ \items\[index] ]
+
+    string: method [][ ~"<ring |size \items|/|\capacity|: |\items|>" ]
+
+    ;-- what's only for rings
+
+    full?: method [][ \capacity = size \items ]
+
+    push: method [item][
+        \items: last.n: \capacity append \items @[item]
+        this
+    ]
+]
+
+ring: function [capacity :integer][
+    ;; description: « get empty ring with given capacity
+    ;; options: [
+    ;;      of: :block « put given items in it
+    ;; ]
+    ;; returns: :ring
+    ;; example: {
+    ;;      recent: ring.of: [1 2 3 4] 3
+    ;;      to :block recent              ; => [2 3 4]
+    ;; }
+    items: (attr 'of) ?? []
+
+    to :ring @[capacity items]
+]

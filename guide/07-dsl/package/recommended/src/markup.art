@@ -1,0 +1,77 @@
+;===============================================
+; markup
+;
+; HTML, as Arturo code
+;===============================================
+
+export module [
+    ;---------------------------
+    ; Private
+    ;---------------------------
+
+    ; The words that can be used inside a `markup` block
+    ; (and nowhere else: they're gone, once it's done)
+    ;
+    ; All tags do the very same thing: so, instead
+    ; of writing down a method for each one of them...
+    ; we generate them
+    vocabulary: module do.scoped [
+        words: #[
+            ; just text, made safe
+            text: method.public [value][ escape.xml to :string value ]
+
+            img: method.public [source][ \opening "img" extend #[src: source] attrs ]
+            br:  method.public [][ "<br>" ]
+            hr:  method.public [][ "<hr>" ]
+
+            ; (inline methods have no variables of their own:
+            ; whatever they set ends up in our users' code -
+            ; so, they better not set anything)
+            element: method.inline [_tag _content _attributes][
+                join @[
+                    \opening _tag _attributes
+                    \inner _content
+                    ~"</|_tag|>"
+                ]
+            ]
+
+            opening: method [tag attributes][
+                ~"<|tag||join map attributes [k v] -> \attribute k v|>"
+            ]
+
+            attribute: method [name value][
+                " " ++ ~{|name|="|escape.xml to :string value|"}
+            ]
+
+            ; a block is more markup, anything else is text
+            inner: method.inline [_content][
+                (block? _content)? -> join flatten @_content
+                                   -> escape.xml to :string _content
+            ]
+        ]
+
+        ; (no "title", "header", "table"... here: inside the
+        ; block, they'd hide our users' variables)
+        loop ["h1" "h2" "h3" "p" "div" "span" "a" "b" "i" "ul" "ol" "li" "tr" "th" "td"] 'tag ->
+            words\[tag]: method.public.inline [_content] to :block ~{\element "|tag|" _content attrs}
+
+        words
+    ]
+
+    ;---------------------------
+    ; Public
+    ;---------------------------
+
+    ; `.inline`: what the block we're given sets, stays set.
+    ; The block sees our own parameters though - so, we better
+    ; not call them anything it could be using itself
+    markup: method.public.inline [_body :block][
+        ;; description: « get HTML from given block
+        ;; returns: :string
+        ;; example: {
+        ;;      markup [ p.class: "intro" "Hello!" ]
+        ;;      ; => <p class="intro">Hello!</p>
+        ;; }
+        join flatten @[using.flat \vocabulary _body]
+    ]
+]

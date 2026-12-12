@@ -1,0 +1,10 @@
+; a Markdown table
+reportFormat 'markdown $[headers rows][
+    line: function [cells][ "| " ++ (join.with: " | " cells) ++ " |" ]
+
+    join.lines @[
+        line headers
+        line map headers 'header -> "---"
+        join.lines map rows 'row -> line row
+    ]
+]

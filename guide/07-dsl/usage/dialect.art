@@ -1,0 +1,24 @@
+; approach #2: the block as data, with a grammar of our own
+import 'markup!
+
+; any tag will do - there are no words to define
+; (and none to clash with: `title`, `size`, `map`...)
+print markup [
+    article .id: "post-1" [
+        title "Not a variable, just a title"
+        map "Not a function either"
+    ]
+]
+
+; nothing gets executed: so, it's fine even
+; with markup that comes from who knows where
+untrusted: to :block {p "hello" delete "everything.txt"}
+print markup untrusted
+
+; and what comes from our code, has to be put in there beforehand
+name: "Arturo"
+print markup @['h1 name]
+print markup [h1 "Hello" p 3]
+
+err: try -> markup [p]
+print [err\kind "->" err\message]

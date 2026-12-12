@@ -1,0 +1,73 @@
+;===============================================
+; markup (as a dialect)
+;
+; Here, the block we're given is never executed:
+; it's just data - words, strings, blocks... - and
+; it's up to us to say what they mean
+;===============================================
+
+markupInvalid: to :errorKind "Invalid Markup"
+
+export module [
+    ;---------------------------
+    ; Private
+    ;---------------------------
+
+    ; grammar:
+    ;   markup  := element*
+    ;   element := text | tag .attribute: value ... content
+    ;   content := text | [ markup ]
+    rendered: method [items :block][
+        html: ""
+        i: 0
+        while -> i < size items [
+            item: items\[i]
+            i: i + 1
+
+            when [
+                string? item ->
+                    'html ++ escape.xml item
+
+                contains? [:word :literal] type item [
+                    tag: to :string item
+                    'html ++ "<" ++ tag
+
+                    ; a tag may be followed by attributes
+                    while [and? -> i < size items -> attributeLabel? items\[i]][
+                        'html ++ " " ++ ~{|to :string items\[i]|="|escape.xml to :string items\[i+1]|"}
+                        i: i + 2
+                    ]
+
+                    if i >= size items ->
+                        throw.as: markupInvalid ~"nothing in <|tag|>"
+
+                    content: items\[i]
+                    i: i + 1
+
+                    inner: (block? content)? -> \rendered content
+                                             -> escape.xml to :string content
+
+                    'html ++ ~">|inner|</|tag|>"
+                ]
+
+                any ->
+                    throw.as: markupInvalid ~"what's this? |item|"
+            ]
+        ]
+        html
+    ]
+
+    ;---------------------------
+    ; Public
+    ;---------------------------
+
+    markup: method.public [body :block][
+        ;; description: « get HTML from given block
+        ;; returns: :string
+        ;; example: {
+        ;;      markup [ p .class: "intro" "Hello!" ]
+        ;;      ; => <p class="intro">Hello!</p>
+        ;; }
+        \rendered body
+    ]
+]

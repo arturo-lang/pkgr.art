@@ -1,0 +1,47 @@
+; SDL2, as it is
+; (https://wiki.libsdl.org/SDL2/CategoryAPI)
+
+import.library ["SDL2" "SDL2-2.0" "libSDL2-2.0.so.0"]
+
+define :rectangle [x :cint y :cint width :cint height :cint]
+
+; An `SDL_Event` is a C union: the same 56 bytes may be any
+; of these - and it's the first number that says which one
+define :keyEvent [
+    kind :u32 time :u32 window :u32
+    state :u8 repeated :u8 unusedA :u8 unusedB :u8
+    scancode :i32 key :i32 modifiers :u16 unusedC :u32
+]
+define :mouseEvent [
+    kind :u32 time :u32 window :u32 device :u32
+    button :u8 state :u8 clicks :u8 unused :u8
+    x :i32 y :i32
+]
+
+; (when there's nothing for us in what a function gives
+; back, we say it gives back :nothing)
+environment: foreign 'SDL_setenv [name :string value :string overwrite :cint] :nothing
+init:        foreign 'SDL_Init [flags :u32] :cint
+quit:        foreign 'SDL_Quit [] :nothing
+problem:     foreign 'SDL_GetError [] :string
+wait:        foreign 'SDL_Delay [ms :u32] :nothing
+
+window:       foreign 'SDL_CreateWindow [title :string x :cint y :cint width :cint height :cint flags :u32] :pointer
+freeWindow:   foreign 'SDL_DestroyWindow [window :pointer] :nothing
+surface:      foreign 'SDL_GetWindowSurface [window :pointer] :pointer
+renderer:     foreign 'SDL_CreateSoftwareRenderer [surface :pointer] :pointer
+freeRenderer: foreign 'SDL_DestroyRenderer [renderer :pointer] :nothing
+show:         foreign 'SDL_UpdateWindowSurface [window :pointer] :nothing
+
+color:       foreign 'SDL_SetRenderDrawColor [renderer :pointer r :u8 g :u8 b :u8 a :u8] :nothing
+clear:       foreign 'SDL_RenderClear [renderer :pointer] :nothing
+fill:        foreign 'SDL_RenderFillRect [renderer :pointer 'area :rectangle] :nothing
+pixels:      foreign 'SDL_RenderReadPixels [renderer :pointer 'area :rectangle format :u32 out :pointer pitch :cint] :nothing
+
+poll:        foreign 'SDL_PollEvent [event :pointer] :cint
+push:        foreign 'SDL_PushEvent [event :pointer] :nothing
+keyName:     foreign 'SDL_GetKeyName [key :i32] :string
+keyCode:     foreign 'SDL_GetKeyFromName [name :string] :i32
+
+; (how to write a struct to memory of our own)
+copyKeyEvent: foreign 'SDL_memcpy [target :pointer 'source :keyEvent size :csize] :nothing

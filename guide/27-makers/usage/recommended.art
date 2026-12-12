@@ -1,0 +1,30 @@
+import 'makers!
+
+; a function that does its work only once
+loaded: 0
+settings: once [
+    loaded: loaded + 1
+    #[theme: "dark"]
+]!
+
+print ["theme:" settings\theme "-" settings\theme]
+print ["loaded:" loaded "time(s)"]
+
+; ...and one that remembers, for a while
+square: remembered.for: 1`s $[x][
+    print ["  (working out" x ")"]
+    x * x
+]!
+
+print [square 3 square 4 square 3]
+pause 1100
+print ["a second later:" square 3]
+
+; a type, made by a word - and named by us
+record :point [x y]
+
+p: to :point [#[x: 1 y: 2]]!
+print ["point:" p "| x:" p\x "| a point?" is? :point p]
+
+err: try -> to :point [#[x: 1]]!
+print ["missing y?" err\kind = recordInvalid]

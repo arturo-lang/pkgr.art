@@ -1,0 +1,12 @@
+import 'checksums!
+
+print adler32 "Wikipedia"
+print adler32.pure "Wikipedia"
+
+; same results, no matter what
+data: repeat "Arturo" 20000
+fast: benchmark.get -> a: adler32 data
+slow: benchmark.get -> b: adler32.pure data
+
+print ["same?" (adler32 data) = adler32.pure data]
+if nativeChecksums? -> print ["faster?" fast < slow]

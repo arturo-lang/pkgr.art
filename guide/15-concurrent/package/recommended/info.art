@@ -1,0 +1,2 @@
+entry: {src/workers}
+requires: [> 0.10.0]

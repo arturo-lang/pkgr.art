@@ -1,0 +1,5 @@
+entry: {src/likeness}
+provides: #[
+    operators: {src/operators}
+]
+requires: [> 0.10.0]

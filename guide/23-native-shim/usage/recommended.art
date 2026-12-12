@@ -1,0 +1,11 @@
+import 'fractal!
+
+shades: split " .:-=+*%@#"
+
+loop mandelbrot.limit: 200 64 22 'row ->
+    print join map row 'steps ->
+        shades\[min @[9 steps / 3]]
+
+; a lot more of it, and still no time to blink
+time: benchmark.get -> big: mandelbrot 800 600
+print ["800x600 in less than a second?" time < 1000`ms]

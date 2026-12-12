@@ -1,0 +1,8 @@
+entry: {src/permalink}
+requires: [> 0.10.0]
+
+; what we need: it gets installed along with ours
+depends: [
+    [slug >= 1.0.0]
+    humanize
+]

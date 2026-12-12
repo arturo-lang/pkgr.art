@@ -1,0 +1,16 @@
+; approach #3: a bigger API, split into resources
+import 'claude!
+import ./"../helpers/fake-server.art"!
+
+server: fakeServer 18903
+pause 500
+
+api: claude.url: "http://localhost:18903" "sk-test"!
+
+print api\models\all
+
+reply: api\messages\create "claude-opus-5-5" "Hello!"
+print get first reply\content 'text
+print ["stopped because of:" reply\stop_reason]
+
+cancel server

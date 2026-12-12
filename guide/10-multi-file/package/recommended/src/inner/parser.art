@@ -1,0 +1,62 @@
+; From tokens to a tree:
+;
+;   sum     := product (("+" | "-") product)*
+;   product := factor (("*" | "/") factor)*
+;   factor  := number | name | "(" sum ")"
+
+parser: module [
+    tokens: []
+
+    parsed: method.public [tokens :block][
+        \tokens: tokens
+        tree: \sum
+        unless empty? \tokens ->
+            throw.as: calcSyntax ~"didn't expect `|first \tokens|`"
+        tree
+    ]
+
+    sum:     method [][ \operations ["+" "-"] 'product ]
+    product: method [][ \operations ["*" "/"] 'factor ]
+
+    operand: method [kind][
+        (kind = 'product)? -> \product
+                           -> \factor
+    ]
+
+    ; (left to right: so, 5 - 2 - 1 is 2)
+    operations: method [operators kind][
+        left: \operand kind
+        while [and? -> not? empty? \tokens
+                    -> in? first \tokens operators][
+            operator: \next
+            right: \operand kind
+            left: to :node @['operation @[operator left right]]
+        ]
+        left
+    ]
+
+    factor: method [][
+        token: \next
+
+        if match? token {/^[0-9]/} ->
+            return to :node @['number @[do token]]
+
+        if match? token {/^[a-z]/} ->
+            return to :node @['name @[token]]
+
+        if token <> "(" ->
+            throw.as: calcSyntax ~"didn't expect `|token|`"
+
+        tree: \sum
+        if ")" <> \next ->
+            throw.as: calcSyntax "missing `)`"
+        tree
+    ]
+
+    next: method [][
+        if empty? \tokens -> throw.as: calcSyntax "there's something missing at the end"
+        token: first \tokens
+        \tokens: drop \tokens
+        token
+    ]
+]

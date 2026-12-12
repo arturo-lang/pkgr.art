@@ -1,0 +1,22 @@
+import 'vector!
+
+a: vec [1 2 3]!
+b: vec [10 20 30]
+
+print a
+print a + b
+print b - a
+print a * 2
+print a * b                     ; (dot product)
+print neg a
+print a = vec [1 2 3]
+print size a
+print a\norm
+
+; it converts to a :block, so anything that works with blocks is fine
+print map a 'x -> x * x
+print to :block a
+
+; its own kind of error
+err: try -> a + vec [1 2]
+print [err\kind "->" err\message]

@@ -1,0 +1,50 @@
+;===============================================
+; textstats (the command)
+;
+; Once installed, it's available as `textstats`.
+; All it does is: read what the user wants, ask
+; the library & show the results
+;===============================================
+
+import ./"src/textstats.art"!
+
+usage: {
+    Usage: textstats <file> [options]
+
+    Options:
+        --top:<n>       show the n most common words
+        --json          get results as JSON
+        --help          show this message
+}
+
+; (`panic` is an `exit` with a code: 1, unless we say otherwise)
+fail: function [message][
+    panic.unstyled ~"textstats: |message|" ++ "\n" ++ usage
+]
+
+if key? args "help" [
+    print usage
+    exit
+]
+
+files: args\values
+if empty? files -> fail "no file given"
+
+file: first files
+unless exists? file -> fail ~"cannot find |file|"
+
+top: (key? args "top")? -> args\top -> 0
+
+stats: (top > 0)? -> textStats.top: top read file
+                  -> textStats read file
+
+if key? args "json" [
+    print write.json stats ø
+    exit
+]
+
+loop [lines words characters] 'field ->
+    print [pad.right to :string field 12 stats\[field]]
+
+if key? stats 'top ->
+    loop stats\top 'entry -> print [" " pad.right entry\word 10 entry\times]

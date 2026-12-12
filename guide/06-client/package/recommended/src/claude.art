@@ -1,0 +1,134 @@
+;===============================================
+; claude
+;
+; A (tiny) client for the Claude API
+;===============================================
+
+;---------------------------
+; Errors
+;---------------------------
+
+claudeUnreachable: to :errorKind "Claude API Unreachable"
+claudeFailed:      to :errorKind "Claude API Error"
+claudeRefused:     to :errorKind "Claude Refused"
+
+export module ::
+
+;---------------------------
+; Types
+;---------------------------
+
+; What people get - without ever having to call it by its name:
+; so, it's in here & nobody else's :client gets in the way
+define :client [
+    init: method [key :string options :dictionary][
+        \key: key
+        \url: options\url
+        \model: options\model
+        \system: options\system
+        \maxTokens: options\maxTokens
+        \history: []
+    ]
+
+    ;-- what users call
+
+    ask: method [question :string][
+        ;; description: « ask a one-off question & get the answer
+        ;; returns: :string
+        \textOf \send @[#[role: "user" content: question]]
+    ]
+
+    say: method [message :string][
+        ;; description: « like `ask`, only it remembers what's been said so far
+        ;; returns: :string
+        said: \history ++ @[#[role: "user" content: message]]
+        reply: \send said
+
+        ; (nothing is remembered, if it failed)
+        \history: said ++ @[#[role: "assistant" content: reply\content]]
+        \textOf reply
+    ]
+
+    forget: method [][
+        ;; description: « start a new conversation
+        \history: []
+        this
+    ]
+
+    ;-- everything else
+
+    send: method [messages :block][
+        payload: #[
+            model: \model
+            max_tokens: \maxTokens
+            messages: messages
+        ]
+        if \system -> payload\system: \system
+
+        headers: #[
+            "x-api-key": \key
+            "anthropic-version": "2026-10-21"
+        ]
+
+        response: request.post.json.headers: headers \url ++ "/v1/messages" payload
+
+        if null? response ->
+            throw.as: claudeUnreachable ~"couldn't get any response from |\url|"
+
+        unless response\status = 200 ->
+            throw.as: claudeFailed ~"|response\status|: |\reasonOf response|"
+
+        reply: read.json response\body
+        if reply\stop_reason = "refusal" ->
+            throw.as: claudeRefused "the model declined to answer"
+
+        reply
+    ]
+
+    reasonOf: method [response][
+        reason: null
+        try [ reason: (read.json response\body)\error\message ]
+        reason ?? response\body
+    ]
+
+    ; (there may be other blocks in there too, e.g. thinking)
+    textOf: method [reply][
+        reply\content | select 'part -> part\type = "text"
+                      | map 'part -> part\text
+                      | join
+    ]
+
+    ; never print the key!
+    string: method [][ ~"<claude |\model|>" ]
+]
+
+;---------------------------
+; Private
+;---------------------------
+
+defaults: #[
+    url: "https://api.anthropic.com"
+    model: "claude-opus-5-5"
+    maxTokens: 16000
+    system: null
+]
+
+;---------------------------
+; Public
+;---------------------------
+
+claude: method.public [key :string][
+    ;; description: « get a client for the Claude API, using given API key
+    ;; options: [
+    ;;      model: :string « use given model (default: "claude-opus-5-5")
+    ;;      system: :string « set system prompt
+    ;;      maxTokens: :integer « limit length of answers (default: 16000)
+    ;;      url: :string « use different server (e.g. for testing)
+    ;; ]
+    ;; returns: :client
+    ;; example: {
+    ;;      bot: claude env\ANTHROPIC_API_KEY!
+    ;;      print bot\ask "What's the capital of Sweden?"
+    ;; }
+    to :client @[key extend \defaults attrs]
+]

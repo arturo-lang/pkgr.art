@@ -1,0 +1,2 @@
+entry: {src/markup}
+requires: [> 0.10.0]

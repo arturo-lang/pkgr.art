@@ -1,0 +1,61 @@
+;===============================================
+; calc
+;
+; Evaluate arithmetic expressions, safely
+;
+; Only what's public is in here. Everything else
+; has a file of its own:
+;
+;   errors.art      what may go wrong
+;   inner/*.art     how it's done
+;===============================================
+
+; errors are for everybody: so, they are
+; loaded out here, before anything else
+import ./"errors.art"
+
+export module [
+    ;---------------------------
+    ; Private
+    ;---------------------------
+
+    ; whatever gets imported in here, stays in here: a type
+    ; (:node) & two modules (`\lexer` & `\parser`). Nobody else
+    ; gets to see any of it - not even by accident
+    import ./"inner/node.art"
+    import ./"inner/lexer.art"
+    import ./"inner/parser.art"
+
+    ;---------------------------
+    ; Public
+    ;---------------------------
+
+    calc: method.public [source :string][
+        ;; description: « calculate given arithmetic expression
+        ;; options: [
+        ;;      with: :dictionary « use given variables
+        ;; ]
+        ;; returns: :integer :floating :rational
+        ;; example: {
+        ;;      calc "2 + 3 * 4"                        ; => 14
+        ;;      calc.with: #[r: 2] "3.14 * r * r"       ; => 12.56
+        ;; }
+        ; (in two steps: in `(attr 'with) ?? #[]`, the `#[]`
+        ; comes first - and takes our `.with:` for itself)
+        variables: attr 'with
+        variables: variables ?? #[]
+
+        tree: \parser\parsed \lexer\tokens source!
+        tree\value variables
+    ]
+
+    formula: method.public [source :string][
+        ;; description: « parse given arithmetic expression, to use it again and again
+        ;; returns: :node
+        ;; example: {
+        ;;      area: formula "w * h"!
+        ;;      area\value #[w: 2 h: 3]                 ; => 6
+        ;; }
+        \parser\parsed \lexer\tokens source
+    ]
+]

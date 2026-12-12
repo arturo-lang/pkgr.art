@@ -1,0 +1,11 @@
+; The slow way: but it works everywhere
+
+adler: function [data :binary][
+    a: 1
+    b: 0
+    loop to :block data 'byte [
+        a: (a + byte) % 65521
+        b: (b + a) % 65521
+    ]
+    a + b * 65536
+]

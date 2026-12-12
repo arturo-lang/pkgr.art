@@ -1,0 +1,23 @@
+;===============================================
+; permalink
+;
+; Web addresses for articles: built on top of
+; two other packages (see: 01 & 02)
+;===============================================
+
+export module [
+    ; What we depend on, stays with us: imported in here, their
+    ; words are ours alone - private, just like any other method
+    ; we haven't made public. Our users will never know
+    import 'slug
+    import.only: [ordinal] 'humanize
+
+    permalink: method.public [title :string number :integer][
+        ;; description: « get permanent address for article with given title & number
+        ;; returns: :string
+        ;; example: {
+        ;;      permalink "Hello World!" 3      ; => /3rd/hello-world
+        ;; }
+        ~"/|\ordinal number|/|\slug title|"
+    ]
+]

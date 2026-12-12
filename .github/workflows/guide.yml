@@ -1,0 +1,58 @@
+name: "Guide"
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'guide/**'
+      - '.github/workflows/guide.yml'
+  pull_request:
+    paths:
+      - 'guide/**'
+      - '.github/workflows/guide.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash -l {0}
+
+jobs:
+  Examples:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      # (the packages need things that only 0.11.0 has: once it's
+      # out, `do` & `src` can go - and we'll get the latest release)
+      - name: "Setup Arturo"
+        uses: arturo-lang/setup-arturo@v2
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          do: compile
+          src: master
+
+      - name: "Checkout"
+        uses: actions/checkout@v6
+        with:
+          path: registry
+
+      - name: "Install C libraries"
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libzstd-dev libgit2-dev libexpat1-dev libcairo2-dev libsdl2-dev zlib1g-dev
+
+      - name: "Run the examples"
+        run: |
+          export PATH="${{ env.arturoDistPath }}:$PATH"
+          cd registry/guide
+          # (line by line: so that we know how far it got)
+          stdbuf -oL arturo check.art
+        env:
+          # (there's no screen in here)
+          SDL_VIDEODRIVER: dummy

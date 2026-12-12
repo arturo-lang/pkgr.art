@@ -1,0 +1,57 @@
+;===============================================
+; machine
+;
+; What the operating system knows, but doesn't
+; tell - unless we ask for it, in C
+; (macOS & Linux)
+;===============================================
+
+systemFailed: to :errorKind "System Error"
+
+unless contains? ['macos 'linux] sys\os ->
+    throw.as: systemFailed ~"`machine` doesn't support |sys\os| yet"
+
+export module [
+    ;---------------------------
+    ; Private
+    ;---------------------------
+
+    import ./"native.art"
+
+    ; C functions say *if* they failed: for the reason, we have
+    ; to ask - right away, before anyone calls something else
+    reason: method [][
+        code: to :i32 \errorAt
+        \errorText code
+    ]
+
+    ;---------------------------
+    ; Public
+    ;---------------------------
+
+    loadAverage: method.public [][
+        ;; description: « how busy has the machine been, in the last 1, 5 & 15 minutes?
+        ;; returns: :block
+        averages: [0.0 0.0 0.0]
+        if 3 > \load 'averages 3 ->
+            throw.as: systemFailed "cannot get load averages"
+        averages
+    ]
+
+    terminalSize: method.public [][
+        ;; description: « get size of terminal - or null, if there isn't any
+        ;; returns: :dictionary :null
+        area: to :area [0 0 0 0]
+        if 0 > \terminal 1 \askForArea 'area ->
+            return null
+        #[columns: area\columns rows: area\rows]
+    ]
+
+    namedPipe: method.public [path :string][
+        ;; description: « create a named pipe at given path
+        ;; returns: :string
+        if 0 > \pipe path 438 ->
+            throw.as: systemFailed ~"|path|: |\reason|"
+        path
+    ]
+]

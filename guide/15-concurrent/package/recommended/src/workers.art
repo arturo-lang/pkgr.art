@@ -1,0 +1,58 @@
+;===============================================
+; workers
+;
+; Many slow things to do, some of them at the
+; same time - but never too many
+;===============================================
+
+; Other people's code may follow what's going on:
+;   on.with: 'job jobDone [ ... ]
+jobDone: event "workers.jobDone"
+
+export module [
+    ;---------------------------
+    ; Private
+    ;---------------------------
+
+    ; Tasks run as separate processes: so, what's thrown
+    ; in there has to be brought back as a value
+    started: method [item action][
+        do.async [
+            result: null
+            problem: try [ result: action item ]
+
+            (error? problem)? -> @[false strip problem\message]
+                              -> @[true result]
+        ]
+    ]
+
+    ;---------------------------
+    ; Public
+    ;---------------------------
+
+    inParallel: method.public [items :block action :function][
+        ;; description: « call function for each one of given items, in parallel & get all results (in order)
+        ;; options: [
+        ;;      limit: :integer « do no more than that many at the same time (default: 4)
+        ;;      or: :any « use given value for whatever failed (default: null)
+        ;; ]
+        ;; returns: :block
+        ;; example: {
+        ;;      pages: inParallel.limit: 10 urls $[url][ read url ]
+        ;; }
+        limit: (attr 'limit) ?? 4
+        fallback: attr 'or
+
+        results: []
+        loop split.every: limit items 'batch [
+            tasks: map batch 'item -> \started item var 'action
+
+            loop.with: 'i wait.all tasks 'outcome [
+                [succeeded result]: outcome
+                'results ++ @[(succeeded)? -> result -> fallback]
+                emit.with: #[item: batch\[i] ok: succeeded] jobDone
+            ]
+        ]
+        results
+    ]
+]

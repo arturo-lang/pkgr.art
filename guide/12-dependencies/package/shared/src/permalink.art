@@ -1,0 +1,21 @@
+;===============================================
+; permalink
+;
+; Web addresses for articles: built on top of
+; two other packages (see: 01 & 02)
+;===============================================
+
+; What we depend on: imported out here, whoever imports us gets
+; these words as well - and that's fine, if they're meant to be
+; used along with ours
+import 'slug
+import 'humanize
+
+permalink: function [title :string number :integer][
+    ;; description: « get permanent address for article with given title & number
+    ;; returns: :string
+    ;; example: {
+    ;;      permalink "Hello World!" 3      ; => /3rd/hello-world
+    ;; }
+    ~"/|ordinal number|/|slug title|"
+]

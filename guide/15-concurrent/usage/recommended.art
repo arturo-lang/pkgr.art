@@ -1,0 +1,20 @@
+import 'workers
+
+; (something slow)
+slowly: function [n][
+    pause 200
+    if n = 3 -> throw "I don't like this one"
+    n * n
+]
+
+done: 0
+on.with: 'job jobDone [ done: done + 1 ]
+
+time: benchmark.get [
+    results: inParallel.limit: 5 .or: "?" [1 2 3 4 5] var 'slowly
+]
+print results
+print ["all at once?" time < 900`ms]
+
+pause 50                        ; (events come when there's time for them)
+print ["jobs done:" done]

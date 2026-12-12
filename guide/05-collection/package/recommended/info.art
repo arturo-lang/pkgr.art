@@ -1,0 +1,2 @@
+entry: {src/ring}
+requires: [> 0.10.0]

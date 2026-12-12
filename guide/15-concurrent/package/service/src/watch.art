@@ -1,0 +1,74 @@
+;===============================================
+; watch
+;
+; Know when something changes in a folder
+;===============================================
+
+export module [
+    ;---------------------------
+    ; Private
+    ;---------------------------
+
+    ; the watchers we've started, by folder
+    running: #[]
+
+    ; what's in there, right now
+    snapshot: method [folder][
+        files: #[]
+        loop list.recursive folder 'file ->
+            files\[file]: @[volume file get timestamp file 'modified]
+        files
+    ]
+
+    compared: method [before after][
+        changes: []
+        loop after [file state] [
+            unless key? before file -> 'changes ++ #[file: file what: 'created]
+            if and? -> key? before file
+                    -> state <> before\[file] -> 'changes ++ #[file: file what: 'modified]
+        ]
+        loop keys before 'file ->
+            unless key? after file -> 'changes ++ #[file: file what: 'deleted]
+        changes
+    ]
+
+    ;---------------------------
+    ; Public
+    ;---------------------------
+
+    watch: method.public [folder :string name :literal action :block][
+        ;; description: « run given block each time something changes in folder (in the background)
+        ;; options: [
+        ;;      every: :integer « how often to check, in ms (default: 500)
+        ;; ]
+        ;; example: {
+        ;;      watch "src" 'change [
+        ;;          print [change\what change\file]
+        ;;      ]
+        ;; }
+        every: (attr 'every) ?? 500
+
+        changed: event ~"watch.|folder|"
+        on.with: name changed action
+
+        \running\[folder]: do.async [
+            before: \snapshot folder
+            while [true][
+                pause every
+                after: \snapshot folder
+                loop \compared before after 'change ->
+                    emit.with: change changed
+                before: after
+            ]
+        ]
+    ]
+
+    unwatch: method.public [folder :string][
+        ;; description: « stop watching given folder
+        if key? \running folder [
+            cancel \running\[folder]
+            off event ~"watch.|folder|"
+            \running: remove.key \running folder
+        ]
+    ]
+]

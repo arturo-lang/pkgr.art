@@ -1,0 +1,82 @@
+;===============================================
+; patience
+;
+; Run some code - and deal with whatever comes
+; out of it
+;===============================================
+
+patienceLost: to :errorKind "Patience Lost"
+
+export module [
+    ; Words that run a block given to them are `.inline`:
+    ; otherwise, whatever it sets would be lost, once we're done.
+    ;
+    ; The price: no variables of our own (they'd end up in our users'
+    ; code). And not in our fields either: what if, inside the block,
+    ; there's another `retry`?
+    ;
+    ; Parameters, on the other hand, are always ours: so, whatever
+    ; we have to remember while the block runs... becomes one
+
+    ;---------------------------
+    ; Private
+    ;---------------------------
+
+    ; (these two are only set *after* a block has run)
+    failure: null
+    results: []
+
+    attempted: method.inline [_attempt _times _wait _action][
+        \failure: try [ \results: @[do _action] ]
+        if null? \failure -> return last \results
+
+        if _attempt >= _times ->
+            throw.as: patienceLost ~"|_attempt| attempts, and then: |strip \failure\message|"
+
+        pause _wait
+        \attempted _attempt+1 _times _wait*2 _action
+    ]
+
+    within: method.inline [_folder _name _action][
+        write.directory null _folder
+
+        ; (`loop`, just so that given name is only there for the block)
+        \failure: try [
+            loop @[_folder] _name [ \results: @[do _action] ]
+        ]
+
+        delete.directory _folder
+        if error? \failure -> throw \failure
+
+        last \results
+    ]
+
+    ;---------------------------
+    ; Public
+    ;---------------------------
+
+    retry: method.public.inline [_times :integer _action :block][
+        ;; description: « run given block until it doesn't fail - but no more than given times
+        ;; options: [
+        ;;      wait: :integer « time to wait before trying again, in ms (doubled every time)
+        ;; ]
+        ;; returns: :any
+        ;; example: {
+        ;;      page: retry.wait: 100 3 [ read "https://arturo-lang.io" ]
+        ;; }
+        \attempted 1 _times (attr 'wait) ?? 0 _action
+    ]
+
+    ; a resource, that's only there while the block runs
+    ; (and gone afterwards: no matter what)
+    temporary: method.public.inline [_name :literal _action :block][
+        ;; description: « create folder, run block with its path as given name & delete it
+        ;; returns: :any
+        ;; example: {
+        ;;      temporary 'folder [
+        ;;          write "hello" folder ++ "/notes.txt"
+        ;;      ]
+        ;; }
+        \within path\temp ++ ~"arturo-|random 100000 999999|" _name _action
+    ]
+]

@@ -1,0 +1,21 @@
+import 'png!
+
+; a red circle, on white
+flag: picture.fill: #white 30 20!
+loop 0..29 'x ->
+    loop 0..19 'y ->
+        if 36 >= (add (x-15)^2 (y-10)^2) -> flag\paint x y #red
+
+file: path\temp ++ "flag.png"
+savePng flag file
+print [flag "->" size read.binary file "bytes"]
+
+; and back
+again: readPng file
+print again
+print [again\at 0 0 again\at 15 10]
+print again\pixels = flag\pixels
+
+err: try -> readPng ./"recommended.art"
+print err\kind
+delete file

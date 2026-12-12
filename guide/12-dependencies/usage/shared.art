@@ -1,0 +1,7 @@
+; approach #2: what the package depends on comes along with it
+import 'permalink!
+
+print permalink "Hello World!" 3
+
+print map ['slug 'ordinal] => set?
+print slug "Ready to use"

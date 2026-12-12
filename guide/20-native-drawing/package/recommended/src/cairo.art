@@ -1,0 +1,42 @@
+; cairo, as it is
+; (https://www.cairographics.org/manual/)
+
+import.library "cairo"
+
+; (a struct the library fills in for us)
+define :textSize [x :f64 y :f64 width :f64 height :f64 advanceX :f64 advanceY :f64]
+
+surface:     foreign 'cairo_image_surface_create [format :cint width :cint height :cint] :pointer
+freeSurface: foreign 'cairo_surface_destroy [surface :pointer] :nothing
+savePng:     foreign 'cairo_surface_write_to_png [surface :pointer path :string] :cint
+flush:       foreign 'cairo_surface_flush [surface :pointer] :nothing
+data:        foreign 'cairo_image_surface_get_data [surface :pointer] :pointer
+stride:      foreign 'cairo_image_surface_get_stride [surface :pointer] :cint
+
+context:     foreign 'cairo_create [surface :pointer] :pointer
+freeContext: foreign 'cairo_destroy [context :pointer] :nothing
+status:      foreign 'cairo_status [context :pointer] :cint
+statusText:  foreign 'cairo_status_to_string [status :cint] :string
+
+save:        foreign 'cairo_save [context :pointer] :nothing
+restore:     foreign 'cairo_restore [context :pointer] :nothing
+translate:   foreign 'cairo_translate [context :pointer x :f64 y :f64] :nothing
+rotate:      foreign 'cairo_rotate [context :pointer angle :f64] :nothing
+
+color:        foreign 'cairo_set_source_rgba [context :pointer r :f64 g :f64 b :f64 a :f64] :nothing
+thickness:    foreign 'cairo_set_line_width [context :pointer width :f64] :nothing
+paint:        foreign 'cairo_paint [context :pointer] :nothing
+fill:         foreign 'cairo_fill [context :pointer] :nothing
+fillPreserve: foreign 'cairo_fill_preserve [context :pointer] :nothing
+stroke:       foreign 'cairo_stroke [context :pointer] :nothing
+
+path:        foreign 'cairo_new_path [context :pointer] :nothing
+moveTo:      foreign 'cairo_move_to [context :pointer x :f64 y :f64] :nothing
+lineTo:      foreign 'cairo_line_to [context :pointer x :f64 y :f64] :nothing
+rectangle:   foreign 'cairo_rectangle [context :pointer x :f64 y :f64 w :f64 h :f64] :nothing
+arc:         foreign 'cairo_arc [context :pointer x :f64 y :f64 radius :f64 from :f64 until :f64] :nothing
+
+font:        foreign 'cairo_select_font_face [context :pointer family :string slant :cint weight :cint] :nothing
+fontSize:    foreign 'cairo_set_font_size [context :pointer size :f64] :nothing
+text:        foreign 'cairo_show_text [context :pointer text :string] :nothing
+textSize:    foreign 'cairo_text_extents [context :pointer text :string 'out :textSize] :nothing

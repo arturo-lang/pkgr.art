@@ -1,0 +1,20 @@
+import 'zstd!
+
+text: repeat "Hello from Arturo! " 200
+
+; strings & binaries go in, strings & binaries come out:
+; that there's C in the middle, is nobody's concern
+packed: zstd text
+print [size text "->" size packed "bytes"]
+print text = unzstd.string packed
+
+print size zstd.level: 19 read ./"recommended.art"
+print express unzstd.string zstd ""
+
+; C return codes are errors, like any other
+err: try -> unzstd to :binary [1 2 3 4]
+print [err\kind "->" err\message]
+
+broken: slice packed 0 dec dec size packed
+err: try -> unzstd broken
+print [err\kind "->" err\message]

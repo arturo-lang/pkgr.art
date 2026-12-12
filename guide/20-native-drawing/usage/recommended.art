@@ -1,0 +1,35 @@
+import 'canvas!
+
+file: path\temp ++ "chart.png"
+
+; inside the block, it's still just Arturo
+sales: #[Mon: 30 Tue: 55 Wed: 80 Thu: 45 Fri: 95]
+best: last sort values sales
+
+drawPng file 320 200 [
+    background #white
+
+    x: 20
+    loop sales [day amount][
+        color: (amount = best)? -> #orangered -> #steelblue
+
+        box.fill: color x 170-amount 40 amount
+        label.centered.size: 12 x+20 188 to :string day
+        x: x + 60
+    ]
+
+    moved 285 35 [
+        loop 0..7 'i ->
+            turned i*45 -> polygon.fill: #gold @[[0 26] @[neg 4 12] [4 12]]
+        circle.fill: #gold.stroke: #orange.thickness: 2 0 0 10
+    ]
+]
+
+print ["saved:" (size read.binary file) > 1000]
+
+err: try -> drawPng "/nowhere/image.png" 10 10 [ background #red ]
+print [err\kind "->" err\message]
+
+err: try -> drawPng file 10 10 [ drawPng file 5 5 [] ]
+print [err\kind "->" err\message]
+delete file

@@ -1,0 +1,9 @@
+; Our own C code: compiled the first time it's needed -
+; and then, only if it ever changes
+
+import.library ./"../native/fractal.c"
+
+mandelbrot: foreign 'mandelbrot [
+    out :pointer width :i32 height :i32
+    left :f64 top :f64 step :f64 limit :i32
+] :nothing

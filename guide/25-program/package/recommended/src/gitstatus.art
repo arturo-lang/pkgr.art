@@ -1,0 +1,101 @@
+;===============================================
+; gitstatus
+;
+; What git has to say about a repository -
+; asking the `git` command itself: no library
+; needed (for that, see 18)
+;===============================================
+
+gitFailed: to :errorKind "Git Error"
+
+export module [
+    ;---------------------------
+    ; Private
+    ;---------------------------
+
+    ; is there a `git` around? (we ask only once)
+    found: null
+
+    ; what `-z` puts between the things it gives back
+    separator: to :string to :char 0
+
+    ; the one place where `git` runs - so, the one place where
+    ; its exit code is checked: everything else goes through it
+    ;
+    ; (the arguments: a block, never a command line put together
+    ; from strings - a file called `a; rm -rf ~` stays a file)
+    git: method [folder :string arguments :block][
+        if null? \found ->
+            \found: zero? get execute.code.args:["--version"] "git" 'code
+
+        unless \found ->
+            throw.as: gitFailed "`gitstatus` needs git - and it's not installed"
+
+        result: execute.code.args: @["-C" folder] ++ arguments "git"
+        unless zero? result\code ->
+            throw.as: gitFailed strip result\output
+
+        ; (only at the end: at the start, a space may mean something)
+        strip.end result\output
+    ]
+
+    ; `XY file`: X for what's staged, Y for what's not
+    ; (what's not, comes first - it's what's newer)
+    what: method [code :string][
+        when [
+            code = "??"                -> 'untracked
+            contains? code "D"         -> 'deleted
+            contains? code "A"         -> 'added
+            any                        -> 'modified
+        ]
+    ]
+
+    ;---------------------------
+    ; Public
+    ;---------------------------
+
+    branch: method.public [folder :string][
+        ;; description: « get name of the current branch of repository in given folder
+        ;; returns: :string
+        ;; example: {
+        ;;      branch "."                ; => "main"
+        ;; }
+        \git folder ["branch" "--show-current"]
+    ]
+
+    changes: method.public [folder :string][
+        ;; description: « get files changed in repository in given folder - and how
+        ;; returns: :block
+        ;; example: {
+        ;;      changes "."
+        ;;      ; => [[file:notes.txt what:untracked]]
+        ;; }
+        ; `--porcelain`: meant for programs - the same in every version,
+        ; in every language (`git status` alone is for people: it may change)
+        ; & `-z`: file names as they are, whatever's in them
+        entries: split.by: \separator \git folder ["status" "--porcelain" "-z"]
+        map select entries 'entry -> not? empty? entry 'entry ->
+            #[file: slice entry 3 dec size entry  what: \what slice entry 0 1]
+    ]
+
+    commits: method.public [folder :string][
+        ;; description: « get most recent commits of repository in given folder
+        ;; options: [
+        ;;      n: :integer « how many, at most (default: 10)
+        ;; ]
+        ;; returns: :block
+        ;; example: {
+        ;;      commits.n: 1 "."
+        ;;      ; => [[id:4f1c2a9 author:Arturo message:First things first]]
+        ;; }
+        howMany: (attr 'n) ?? 10
+
+        ; one line per commit - its parts, separated
+        ; by something no message can contain
+        log: \git folder @["log" ~"-n|howMany|" "--format=%h%x00%an%x00%s"]
+        map split.lines log 'line [
+            [id author message]: split.by: \separator line
+            #[id: id author: author message: message]
+        ]
+    ]
+]

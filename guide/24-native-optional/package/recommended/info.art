@@ -1,0 +1,5 @@
+entry: {src/checksums}
+requires: [> 0.10.0]
+
+; notice: no `needs: [ffi]`. It's better with it, but it
+; works everywhere - even without it, or without the library

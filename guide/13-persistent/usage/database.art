@@ -1,0 +1,16 @@
+; approach #2: for more data than a file can handle
+import 'remember!
+
+forget "answer"
+
+runs: 0
+loop 1..3 'i [
+    answer: remember "answer" [
+        runs: runs + 1
+        #[value: 42 found: "the slow way"]
+    ]
+    print [i ":" answer\value answer\found]
+]
+print ["it ran" runs "time(s)"]
+
+forget "answer"

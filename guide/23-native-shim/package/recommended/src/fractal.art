@@ -1,0 +1,48 @@
+;===============================================
+; fractal
+;
+; The Mandelbrot set - with the heavy lifting
+; done in C: our own, not somebody else's library
+; (needs: a C compiler - only the first time)
+;
+;   native/fractal.c    the C part
+;   src/native.art      how to build & call it
+;===============================================
+
+export module [
+    ;---------------------------
+    ; Private
+    ;---------------------------
+
+    ; only compiled when somebody really needs it,
+    ; and not just by importing the package
+    loaded: null
+    native: method [][
+        if null? \loaded -> \loaded: import.lean ./"native.art"
+        \loaded
+    ]
+
+    ;---------------------------
+    ; Public
+    ;---------------------------
+
+    mandelbrot: method.public [width :integer height :integer][
+        ;; description: « get the Mandelbrot set, as rows of "steps before it escapes"
+        ;; options: [
+        ;;      limit: :integer « maximum number of steps (default: 100)
+        ;; ]
+        ;; returns: :block
+        ;; example: {
+        ;;      loop mandelbrot 60 20 'row -> print join map row 'n -> (n = 100)? -> "#" -> "."
+        ;; }
+        limit: (attr 'limit) ?? 100
+        c: \native!
+
+        ; numbers of a known type, one next to the other:
+        ; C writes them there - and we read them all at once
+        buffer: allocate 4 * width * height
+        c\mandelbrot buffer width height (neg 2.1) (neg 1.2) 2.8 // width limit
+
+        split.every: width to.size: width*height [:i32] buffer
+    ]
+]

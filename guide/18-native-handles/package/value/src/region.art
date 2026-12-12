@@ -1,0 +1,96 @@
+;===============================================
+; region
+;
+; Areas made out of rectangles: add them,
+; subtract them, see what's in there
+; (needs: libcairo)
+;===============================================
+
+regionFailed: to :errorKind "Region Error"
+
+;---------------------------
+; Types
+;---------------------------
+
+; A value - it just happens to live in C. In `(a + b) - c`,
+; nobody has a name for `a + b`: so, nobody could ever close it.
+; That's why it has to close itself (see: `cairo.art`)
+;
+; (out here, so that people can have a `function [area :region]`)
+define :region [
+    init: method [cairo handle][
+        \cairo: cairo
+        \handle: handle
+    ]
+
+    ; operations give back a new one, as with numbers:
+    ; C would change ours - so, we work on a copy
+    add: method [other :region][ \combined 'union other ]
+    sub: method [other :region][ \combined 'subtract other ]
+
+    common: method [other :region][
+        ;; description: « get what's in both this region & given one
+        ;; returns: :region
+        \combined 'overlap other
+    ]
+
+    has?: method [x :integer y :integer][
+        ;; description: « check if given point is in there
+        ;; returns: :logical
+        not? zero? \cairo\has \handle x y
+    ]
+
+    boxes: method [][
+        ;; description: « get rectangles it consists of, as [x y width height]
+        ;; returns: :block
+        map 0..dec \cairo\count \handle 'i [
+            box: ø
+            \cairo\box \handle i 'box
+            @[box\x box\y box\width box\height]
+        ]
+    ]
+
+    area: method [][
+        ;; description: « get total area
+        ;; returns: :integer
+        sum map \boxes 'box -> box\2 * box\3
+    ]
+
+    equal?: method [other][
+        and? -> is? :region other
+             -> not? zero? \cairo\same \handle other\handle
+    ]
+
+    string: method [][ ~"<region: |\area|>" ]
+
+    ;-- everything else
+
+    checked: method [status][
+        unless zero? status -> throw.as: regionFailed "out of memory"
+    ]
+
+    combined: method [how other][
+        result: \cairo\copy \handle
+        \checked call get \cairo how @[result other\handle]
+        to :region @[\cairo result]
+    ]
+]
+
+;---------------------------
+; Public
+;---------------------------
+
+export module [
+    cairo: import.lean ./"cairo.art"
+
+    region: method.public [x :integer y :integer width :integer height :integer][
+        ;; description: « get rectangular region
+        ;; returns: :region
+        ;; example: {
+        ;;      corner: region 0 0 10 10!
+        ;;      print corner\area                   ; => 100
+        ;; }
+        box: to :box @[x y width height]
+        to :region @[\cairo \cairo\create 'box]
+    ]
+]

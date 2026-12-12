@@ -1,0 +1,10 @@
+;===============================================
+; likeness/operators
+;
+; An optional part of the package: the same
+; words - and `=~` as an alias for `like?`
+;===============================================
+
+import ./"likeness.art"
+
+alias.infix {=~} 'like?

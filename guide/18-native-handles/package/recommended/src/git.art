@@ -1,0 +1,40 @@
+; libgit2, as it is
+; (https://libgit2.org/docs/reference/main/)
+;
+; - an opaque struct (`git_repository *`) is just a :pointer
+; - an argument the library writes to (`git_repository **out`)
+;   is a quoted one: 'out
+; - whatever the library opens for us has a function that closes it:
+;   with `foreign.free`, that happens on its own - as soon as nobody
+;   uses it anymore
+
+import.library "git2"
+
+; the structs we need to look into
+; (imported in a module, they're just for that module)
+define :time      [seconds :i64 offset :cint sign :i8]
+define :signature [name :string email :string at :time]
+define :problem   [message :string class :cint]
+define :id        [bytes [20 :u8]]
+
+init:       foreign 'git_libgit2_init [] :nothing
+lastError:  foreign 'git_error_last [] :pointer
+
+open:       foreign.free: 'git_repository_free
+                'git_repository_open ['out :pointer path :string] :cint
+folder:     foreign 'git_repository_workdir [repo :pointer] :string
+head:       foreign.free: 'git_reference_free
+                'git_repository_head ['out :pointer repo :pointer] :cint
+
+branchName: foreign 'git_reference_shorthand [ref :pointer] :string
+
+walk:       foreign.free: 'git_revwalk_free
+                'git_revwalk_new ['out :pointer repo :pointer] :cint
+walkHead:   foreign 'git_revwalk_push_head [walk :pointer] :cint
+walkNext:   foreign 'git_revwalk_next ['id :id walk :pointer] :cint
+
+commit:     foreign.free: 'git_commit_free
+                'git_commit_lookup ['out :pointer repo :pointer 'id :id] :cint
+summary:    foreign 'git_commit_summary [commit :pointer] :string
+author:     foreign 'git_commit_author [commit :pointer] :pointer
+idText:     foreign 'git_oid_tostr_s ['id :id] :string

@@ -1,0 +1,8 @@
+; as a command: it gets installed along with the package
+poem: ~{"|./"../helpers/poem.txt"|"}
+
+print execute ~"textstats |poem| --top:2"
+print execute ~"textstats |poem| --json"
+
+failed: execute.code "textstats nowhere.txt"
+print [failed\output "\nexit code:" failed\code]
