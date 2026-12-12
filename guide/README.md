@@ -148,7 +148,9 @@ export module [
 
 **Don't do anything slow on import.** Load data, open connections, compile code... the first time it's needed. (A C library is different: if it's missing, better to find out right away)
 
-**Don't print. Don't exit.** Unless it's a command. (And then, if something goes wrong: `panic.unstyled "message"`. Its exit code is 1, or whatever `.code:` says - while `exit` always means that everything's fine)
+**Print only if that's the point.** A word that works something out gives it back, it doesn't print it on the side. Words that are *about* the terminal (a progress bar, a prompt, a logger) print, of course - and, if they can, also give the string to whoever wants it.
+
+**Never `exit`, unless that's the explicit intention:** it would end the user's program. Throw an error instead. A command (11) decides when to stop: if something went wrong, `panic.unstyled "what went wrong"` (exit code 1, or another one: `.code: 2`) - not `exit`, which means "everything went fine".
 
 ## `!`
 
