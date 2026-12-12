@@ -1,12 +1,18 @@
 # A package that needs other packages
 
+## What it's for
+
 Standing on somebody's shoulders.
+
+## What's inside
 
 | Package | Usage | |
 |---|---|---|
 | `recommended/` | `recommended.art` | `import`, *inside* the module: their words are private, like our own |
 | `shared/` | `shared.art` | `import`, *outside* of it: our users get them too |
 | `lean/` | `lean.art` | `import.lean`: private, with a name for each package |
+
+## How to write it
 
 - Where you write it, is who it's for: inside the module, just for us; outside, for everybody.
 - By default, go for the first one. If our users already have a `slug` of their own, nothing happens. With the second one, they get an error about a word that's not even ours.

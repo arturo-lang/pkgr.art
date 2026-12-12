@@ -1,12 +1,18 @@
 # A C library: things that have to be closed
 
+## What it's for
+
 Files, connections, documents, repositories, images. (here: libgit2 & cairo)
+
+## What's inside
 
 | Package | Usage | |
 |---|---|---|
 | `recommended/` | `recommended.art` | an object that holds the handle, with a `close` |
 | `block/` | `block.art` | a block: opened before, closed after - no matter what |
 | `value/` | `value.art` | a value, like any other: nobody ever closes anything |
+
+## How to write it
 
 - `foreign.free: 'function_that_closes_it 'function_that_opens_it [...] :pointer` - and it gets closed on its own, when nobody uses it any more. Works with `'out` parameters, too.
 - For something people *open* (a repository, a connection), offer the first two: the second one is built on top of the first. `.free` is there for whoever forgets - and for everything we open ourselves, along the way.

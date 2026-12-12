@@ -1,10 +1,16 @@
 # A server
 
+## What it's for
+
 Webhooks, a mock of some web service, a small web framework: something that answers requests.
+
+## What's inside
 
 | Package | Usage | |
 |---|---|---|
 | `recommended/` | `recommended.art` | routes built from values, `serve.async` |
+
+## How to write it
 
 - Start it in the background, & give back the `:task`: whoever started it, can `cancel` it - and the port is free again. Don't return before it answers.
 - A port option, and `.silent`: the same as `serve`.

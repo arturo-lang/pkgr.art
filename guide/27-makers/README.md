@@ -1,10 +1,16 @@
 # Words that make words
 
+## What it's for
+
 `once`, `memoize`, `debounce`, `curry`; records, enums: the package doesn't do the work - it makes something that does.
+
+## What's inside
 
 | Package | Usage | |
 |---|---|---|
 | `recommended/` | `recommended.art` | functions with `function.import:`, a type filled in with `define` & `method.import:` |
+
+## How to write it
 
 - A function we make sees nothing of ours, unless we give it with `.import`: the values it gets are the ones they had when it was made.
 - For something it has to change (a counter, a cache), give it a dictionary: what it changes there, it remembers.
