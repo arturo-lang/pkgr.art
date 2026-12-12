@@ -1,0 +1,81 @@
+;===============================================
+; mockapi
+;
+; A pretend web service, made of answers given
+; in advance - to try a client out without the
+; real thing
+;===============================================
+
+mockFailed: to :errorKind "Mock Error"
+
+export module [
+    ;---------------------------
+    ; Private
+    ;---------------------------
+
+    verbs: ["GET" "POST" "PUT" "PATCH" "DELETE"]
+
+    ; "GET /users/1" -> a route that always gives the same answer
+    ;
+    ; in the background, the server runs in a process of its own,
+    ; and gets the routes as *code*: whatever they need, has to be
+    ; in them, as values - none of our words, none of our variables
+    route: method [what :string answer][
+        [verb path]: split.words what
+        unless contains? \verbs verb ->
+            throw.as: mockFailed ~"|what|: it should start with one of |\verbs|"
+
+        body: write.json answer ø
+
+        ; `.once`: an answer may contain |...| too - and it's not
+        ; ours to run, it's text
+        to :block render.once {|verb| |express path| -> emit.json |express body|}
+    ]
+
+    ; the server takes a moment to start: we only
+    ; give it back once it answers
+    ready?: method [port :integer][
+        loop 1..50 'attempt [
+            unless null? request ~"http://localhost:|port|/" ø ->
+                return true
+            pause 100
+        ]
+        false
+    ]
+
+    ;---------------------------
+    ; Public
+    ;---------------------------
+
+    mock: method.public [answers :dictionary][
+        ;; description: « start web server in the background, giving the Json for each one of given routes
+        ;; options: [
+        ;;      port: :integer « use given port (default: 18966)
+        ;;      silent: :logical « don't log requests
+        ;; ]
+        ;; returns: :task
+        ;; example: {
+        ;;      server: mock.port: 9000 #[
+        ;;          "GET /users/1": #[name: "Ada"]
+        ;;      ]
+        ;;      ; ...
+        ;;      cancel server
+        ;; }
+        port: (attr 'port) ?? 18966
+
+        routes: []
+        loop answers [what answer] ->
+            'routes ++ \route what answer
+
+        ; always in the background: whoever started it,
+        ; can stop it - `cancel` & the port is free again
+        server: (attr 'silent)? -> serve.async.silent.port: port routes
+                                -> serve.async.port: port routes
+
+        unless \ready? port [
+            cancel server
+            throw.as: mockFailed ~"nothing answers at port |port| (is it taken?)"
+        ]
+        server
+    ]
+]
