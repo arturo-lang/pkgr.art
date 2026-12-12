@@ -1,23 +1,21 @@
-
 name: "grace.art"
 fullName: "drkameleon/grace.art"
 url: "https://github.com/drkameleon/grace.art"
 description: "A minimalistic code editor, inspired by Monaco/VSCode, based on Ace & written in Arturo"
 tags: [
-                "arturo"
-                 "arturo-package"
-                 "code"
-                 "code-editor"
-                 "editor"
-                 "syntax-highlighting"
-        ]
+    "arturo"
+    "arturo-package"
+    "code"
+    "code-editor"
+    "editor"
+    "syntax-highlighting"
+]
 stats: #[
-        stars: 12
-        watch: 12
-        ]
+    stars: 12
+    watch: 12
+]
 author: #[
-        name: "drkameleon"
-        url: "https://github.com/drkameleon"
-        avatar: "https://avatars.githubusercontent.com/u/1265028?v=4"
-        ]
-
+    name: "drkameleon"
+    url: "https://github.com/drkameleon"
+    avatar: "https://avatars.githubusercontent.com/u/1265028?v=4"
+]

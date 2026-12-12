@@ -1,28 +1,26 @@
-
-name: "sql.pkgr.art"
-fullName: "RickBarretto/sql.pkgr.art"
-url: "https://github.com/RickBarretto/sql.pkgr.art"
+name: "sql.art"
+fullName: "RickBarretto/sql.art"
+url: "https://github.com/RickBarretto/sql.art"
 description: "Build SQL with Arturo blocks, compile it for SQLite or PostgreSQL, and keep SQL text separate from parameter values."
 tags: [
-                "arturo"
-                 "arturo-package"
-                 "dsl"
-                 "mysql"
-                 "postgres"
-                 "postgresql"
-                 "query"
-                 "query-builder"
-                 "sql"
-                 "sqlite"
-                 "sqlite3"
-        ]
+    "arturo"
+    "arturo-package"
+    "dsl"
+    "mysql"
+    "postgres"
+    "postgresql"
+    "query"
+    "query-builder"
+    "sql"
+    "sqlite"
+    "sqlite3"
+]
 stats: #[
-        stars: 2
-        watch: 2
-        ]
+    stars: 2
+    watch: 2
+]
 author: #[
-        name: "RickBarretto"
-        url: "https://github.com/RickBarretto"
-        avatar: "https://avatars.githubusercontent.com/u/78623871?v=4"
-        ]
-
+    name: "RickBarretto"
+    url: "https://github.com/RickBarretto"
+    avatar: "https://avatars.githubusercontent.com/u/78623871?v=4"
+]

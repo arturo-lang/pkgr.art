@@ -1,941 +1,188 @@
 [
-        #[
-                version: 0.2.0
-                date: to :date "2026-11-03T15:01:44+00:00"
-                link: "https://github.com/drkameleon/peregrino/releases/tag/v0.2.0"
-                details: #[
-                        size: 3426820
-                        files: 13
-                        readme: {
-                                <p align="center"><img width="90%" align="center" src="https://raw.githubusercontent.com/drkameleon/peregrino.art/master/logo.png"/></p>
-                                <p align="center">
-                                     Lightning-fast command-line<br>benchmarking tool & library for Arturo
-                                     <br><br>
-                                     <img src="https://img.shields.io/github/license/drkameleon/peregrino?style=for-the-badge">
-                                    <a href="https://github.com/arturo-lang/arturo" style="text-decoration: none; display: inline-block;"><img src="https://img.shields.io/badge/language-Arturo-6A156B.svg?style=for-the-badge" alt="Language"/></a>
-                                </p>
-                                
-                                
-                                <p align="center"><img width="90%" align="center" src="https://raw.githubusercontent.com/drkameleon/peregrino.art/master/peregrino.gif"/></p>
-                                
-                                --- 
-                                 
-                                <!--ts-->
-                                
-                                * [What does this package do?](#what-does-this-package-do)
-                                * [How do I use it?](#how-do-i-use-it)
-                                   - [As a library](#as-a-library)
-                                   - [From the terminal](#from-the-terminal)
-                                   - [Some examples](#some-examples)
-                                * [How does it work?](#how-does-it-work)
-                                * [License](#license)   
-                                
-                                <!--te-->
-                                 
-                                ---
-                                
-                                ### What does this package do?
-                                
-                                This is a benchmarker tool to help you measure and compare different scripts, in an ultra-customizeable way, see the results in an intuitive way and... even export them (Json, CSV & Markdown supported so far!) in case you want to keep them for further processing.
-                                
-                                > [!NOTE]
-                                > Peregrino has shamelessly been inspired by a tool I personally love: [Hyperfine](https://github.com/sharkdp/hyperfine). See it mostly as a double personal challenge: a) see how easily this could be done in Arturo, using what we already have, and... b) make something even better and more user-friendly!
-                                
-                                ### How do I use it?
-                                
-                                Peregrino comes in a *hybrid* package; that is: you may use it as a library (via `import`), or you can actually run it via the command-line, after installing it.
-                                
-                                > [!IMPORTANT]
-                                > Peregrino needs one of the latest nightly builds of Arturo (anything after 0.10.0).
-                                
-                                #### As a library
-                                
-                                ```red
-                                import {peregrino}!
-                                
-                                P: to :peregrino @[["command one" "command two"]]!
-                                P\benchmark ø ; and that's it!
-                                ```
-                                
-                                If you want a specific number of runs (instead of letting Peregrino figure it out), just pass it to `benchmark`:
-                                
-                                ```red
-                                P\benchmark 10
-                                ```
-                                
-                                Or, even simpler:
-                                
-                                ```red
-                                peregrino ["command one" "command two"]
-                                ```
-                                
-                                All of the command-line options are also available as attributes, when creating a new benchmarker:
-                                
-                                ```red
-                                P: to :peregrino .minimal .warmup: 3 .timeout: 5000 @[["command one" "command two"]]!
-                                P\benchmark ø
-                                ```
-                                
-                                - `.minimal`, `.ascii`, `.colorless` - for the output
-                                - `.warmup: <times>`, `.timeout: <ms>`, `.prepare: <cmd>` - for how commands are run
-                                - `.ignoreFailure` - for commands that are *expected* to fail
-                                
-                                When a command fails (or takes longer than `.timeout`), a `commandFailed` (or `commandTimedOut`) error is thrown - so you can catch it with `try`, if you want.
-                                
-                                Once you are done benchmarking, you may also export the results: `P\exportToJson "results"`, `P\exportToCsv "results"` or `P\exportToMarkdown "results"`.
-                                
-                                #### From the terminal
-                                
-                                When properly installed, you should be able to run Peregrino as any normal command, directly from your terminal.
-                                
-                                A brief preview of all the options (identical to the output of `--help`):
-                                
-                                ```
-                                Usage:
-                                    peregrino [options] <command>,...
-                                
-                                Arguments:
-                                    <command>
-                                        One or more commands you want to benchmark
-                                
-                                Options:
-                                    -r, --run <times>           Specify number of times to run each command 
-                                    -f, --file                  Read commands from text file (one per line) 
-                                    -p, --params <string>       Use custom params in command 
-                                    -w, --warmup <times>        Number of warm-up runs, before benchmarking (Default: 1) 
-                                    -t, --timeout <ms>          Stop if a warm-up run takes longer than this 
-                                    -i, --ignore-failure        Ignore non-zero exit codes 
-                                        --prepare <cmd>         Command to run before each run (not measured) 
-                                
-                                    -m, --minimal               No fancy output; just the data! 
-                                    -a, --ascii                 Use simple style, with ASCII-only characters 
-                                    -c, --colorless             Don't use colored output 
-                                
-                                        --csv <file>            Export CSV to given file 
-                                        --markdown <file>       Export Markdown to given file 
-                                        --json <file>           Export Json to given file 
-                                
-                                    -h, --help                  Show this help screen 
-                                    -v, --version               Print version 
-                                ```
-                                
-                                > [!IMPORTANT]
-                                > Arturo - and thus Peregrino - use the Nim-inspired way of parsing command-line params. Thus, for setting the `--run` param, you should use `:` before the value, e.g.:
-                                > ```
-                                > peregrino --run:10 "some command" "another command" ...
-                                > ```
-                                
-                                #### Some examples
-                                
-                                Compare two commands - and let Peregrino figure out how many times to run each one (= as many runs as fit in ~3 seconds):
-                                
-                                ```
-                                peregrino "sort data.txt" "sort -n data.txt"
-                                ```
-                                
-                                Run each command exactly 20 times, after 3 warm-up runs (they are not measured, but they help with things like disk caches):
-                                
-                                ```
-                                peregrino --run:20 --warmup:3 "grep -r TODO src" "rg TODO src"
-                                ```
-                                
-                                Clear something before each and every run (this is not measured either):
-                                
-                                ```
-                                peregrino --prepare:"rm -rf build" "make" "make -j4"
-                                ```
-                                
-                                Give up on any command that takes longer than 10 seconds, instead of waiting forever:
-                                
-                                ```
-                                peregrino --timeout:10000 "./slow-script.sh" "./fast-script.sh"
-                                ```
-                                
-                                Benchmark a command that is *expected* to return a non-zero exit code (otherwise, Peregrino stops right away with an error):
-                                
-                                ```
-                                peregrino -i "grep something-that-is-not-there file.txt"
-                                ```
-                                
-                                Use parameters: every `|name|` in a command is replaced with each one of the given values (if more than one parameters are given, all possible combinations are tried):
-                                
-                                ```
-                                peregrino --params:"n: [10 100 1000]" "seq |n|"
-                                ```
-                                
-                                Read the commands from a file (one per line; empty lines are ignored) and export the results:
-                                
-                                ```
-                                peregrino --file --json:results --markdown:results commands.txt
-                                ```
-                                
-                                ### How does it work?
-                                
-                                Here's what Peregrino does, in a nutshell:
-                                
-                                1. **Calibration** - first, we measure how long it takes to just spawn a shell (= the "cost" of running *any* command), so that we can subtract it from every single measurement afterwards. This is done once, for all commands.
-                                2. **Warm-up** - every command is run at least once (or `--warmup` times), without measuring anything. This way, we make sure it actually works, let it fill any caches and get an idea of how long it takes (= how many times we should run it, if `--run` isn't given). During this phase, commands run in the background, so that we can keep the progress bar "alive" (and stop a command, if it hits the `--timeout`).
-                                3. **Benchmarking** - every command is run as many times as needed and each run is measured.
-                                4. **Analysis** - for every command we get the average time, the standard deviation and the range (fastest/slowest run) + how it compares to the fastest one. If some of the runs look "weird" (e.g. because something else was running at the same time), they are marked with `(*)`; outliers are detected using the *modified z-score* (based on the median), just like Hyperfine does.
-                                
-                                > [!TIP]
-                                > For really fast commands (= faster than spawning a shell), the results may show up as 0ms: that basically means that the command itself costs nothing compared to the shell. For really accurate results on such commands, it's better to make them do more work (e.g. run them in a loop).
-                                
-                                <hr/>
-                                
-                                ### License
-                                
-                                MIT License
-                                
-                                Copyright (c) 2026 Yanis Zafirópulos
-                                
-                                Permission is hereby granted, free of charge, to any person obtaining a copy
-                                of this software and associated documentation files (the "Software"), to deal
-                                in the Software without restriction, including without limitation the rights
-                                to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-                                copies of the Software, and to permit persons to whom the Software is
-                                furnished to do so, subject to the following conditions:
-                                
-                                The above copyright notice and this permission notice shall be included in all
-                                copies or substantial portions of the Software.
-                                
-                                THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-                                IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-                                FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-                                AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-                                LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-                                OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-                                SOFTWARE.
-                                
-                        }
-                        license: #[
-                                name: "MIT"
-                                url: "https://choosealicense.com/licenses/mit/"
-                        ]
-                ]
-                url: "https://api.github.com/repos/drkameleon/peregrino/zipball/v0.2.0"
-                info: #[
-                        entry: "src/peregrino.art"
-                        executable: "src/cli.art"
-                        depends: [
-                                [
-                                        progressive
-                                         >=
-                                         0.1.0
-                                ]
-                        ]
-                        requires: [
-                                >
-                                 0.10.0
-                        ]
-                        needs: [
-
-                        ]
-                ]
+    #[
+        version: 0.2.0
+        date: to :date "2026-11-03T15:01:44+00:00"
+        link: "https://github.com/drkameleon/peregrino/releases/tag/v0.2.0"
+        details: #[
+            size: 3426820
+            files: 13
+            readme: "<p align=\"center\"><img width=\"90%\" align=\"center\" src=\"https://raw.githubusercontent.com/drkameleon/peregrino.art/master/logo.png\"/></p>\x0A<p align=\"center\">\x0A     Lightning-fast command-line<br>benchmarking tool & library for Arturo\x0A     <br><br>\x0A     <img src=\"https://img.shields.io/github/license/drkameleon/peregrino?style=for-the-badge\">\x0A    <a href=\"https://github.com/arturo-lang/arturo\" style=\"text-decoration: none; display: inline-block;\"><img src=\"https://img.shields.io/badge/language-Arturo-6A156B.svg?style=for-the-badge\" alt=\"Language\"/></a>\x0A</p>\x0A\x0A\x0A<p align=\"center\"><img width=\"90%\" align=\"center\" src=\"https://raw.githubusercontent.com/drkameleon/peregrino.art/master/peregrino.gif\"/></p>\x0A\x0A--- \x0A \x0A<!--ts-->\x0A\x0A* [What does this package do?](#what-does-this-package-do)\x0A* [How do I use it?](#how-do-i-use-it)\x0A   - [As a library](#as-a-library)\x0A   - [From the terminal](#from-the-terminal)\x0A   - [Some examples](#some-examples)\x0A* [How does it work?](#how-does-it-work)\x0A* [License](#license)   \x0A\x0A<!--te-->\x0A \x0A---\x0A\x0A### What does this package do?\x0A\x0AThis is a benchmarker tool to help you measure and compare different scripts, in an ultra-customizeable way, see the results in an intuitive way and... even export them (Json, CSV & Markdown supported so far!) in case you want to keep them for further processing.\x0A\x0A> [!NOTE]\x0A> Peregrino has shamelessly been inspired by a tool I personally love: [Hyperfine](https://github.com/sharkdp/hyperfine). See it mostly as a double personal challenge: a) see how easily this could be done in Arturo, using what we already have, and... b) make something even better and more user-friendly!\x0A\x0A### How do I use it?\x0A\x0APeregrino comes in a *hybrid* package; that is: you may use it as a library (via `import`), or you can actually run it via the command-line, after installing it.\x0A\x0A> [!IMPORTANT]\x0A> Peregrino needs one of the latest nightly builds of Arturo (anything after 0.10.0).\x0A\x0A#### As a library\x0A\x0A```red\x0Aimport {peregrino}!\x0A\x0AP: to :peregrino @[[\"command one\" \"command two\"]]!\x0AP\\benchmark \xC3\xB8 ; and that\'s it!\x0A```\x0A\x0AIf you want a specific number of runs (instead of letting Peregrino figure it out), just pass it to `benchmark`:\x0A\x0A```red\x0AP\\benchmark 10\x0A```\x0A\x0AOr, even simpler:\x0A\x0A```red\x0Aperegrino [\"command one\" \"command two\"]\x0A```\x0A\x0AAll of the command-line options are also available as attributes, when creating a new benchmarker:\x0A\x0A```red\x0AP: to :peregrino .minimal .warmup: 3 .timeout: 5000 @[[\"command one\" \"command two\"]]!\x0AP\\benchmark \xC3\xB8\x0A```\x0A\x0A- `.minimal`, `.ascii`, `.colorless` - for the output\x0A- `.warmup: <times>`, `.timeout: <ms>`, `.prepare: <cmd>` - for how commands are run\x0A- `.ignoreFailure` - for commands that are *expected* to fail\x0A\x0AWhen a command fails (or takes longer than `.timeout`), a `commandFailed` (or `commandTimedOut`) error is thrown - so you can catch it with `try`, if you want.\x0A\x0AOnce you are done benchmarking, you may also export the results: `P\\exportToJson \"results\"`, `P\\exportToCsv \"results\"` or `P\\exportToMarkdown \"results\"`.\x0A\x0A#### From the terminal\x0A\x0AWhen properly installed, you should be able to run Peregrino as any normal command, directly from your terminal.\x0A\x0AA brief preview of all the options (identical to the output of `--help`):\x0A\x0A```\x0AUsage:\x0A    peregrino [options] <command>,...\x0A\x0AArguments:\x0A    <command>\x0A        One or more commands you want to benchmark\x0A\x0AOptions:\x0A    -r, --run <times>           Specify number of times to run each command \x0A    -f, --file                  Read commands from text file (one per line) \x0A    -p, --params <string>       Use custom params in command \x0A    -w, --warmup <times>        Number of warm-up runs, before benchmarking (Default: 1) \x0A    -t, --timeout <ms>          Stop if a warm-up run takes longer than this \x0A    -i, --ignore-failure        Ignore non-zero exit codes \x0A        --prepare <cmd>         Command to run before each run (not measured) \x0A\x0A    -m, --minimal               No fancy output; just the data! \x0A    -a, --ascii                 Use simple style, with ASCII-only characters \x0A    -c, --colorless             Don\'t use colored output \x0A\x0A        --csv <file>            Export CSV to given file \x0A        --markdown <file>       Export Markdown to given file \x0A        --json <file>           Export Json to given file \x0A\x0A    -h, --help                  Show this help screen \x0A    -v, --version               Print version \x0A```\x0A\x0A> [!IMPORTANT]\x0A> Arturo - and thus Peregrino - use the Nim-inspired way of parsing command-line params. Thus, for setting the `--run` param, you should use `:` before the value, e.g.:\x0A> ```\x0A> peregrino --run:10 \"some command\" \"another command\" ...\x0A> ```\x0A\x0A#### Some examples\x0A\x0ACompare two commands - and let Peregrino figure out how many times to run each one (= as many runs as fit in ~3 seconds):\x0A\x0A```\x0Aperegrino \"sort data.txt\" \"sort -n data.txt\"\x0A```\x0A\x0ARun each command exactly 20 times, after 3 warm-up runs (they are not measured, but they help with things like disk caches):\x0A\x0A```\x0Aperegrino --run:20 --warmup:3 \"grep -r TODO src\" \"rg TODO src\"\x0A```\x0A\x0AClear something before each and every run (this is not measured either):\x0A\x0A```\x0Aperegrino --prepare:\"rm -rf build\" \"make\" \"make -j4\"\x0A```\x0A\x0AGive up on any command that takes longer than 10 seconds, instead of waiting forever:\x0A\x0A```\x0Aperegrino --timeout:10000 \"./slow-script.sh\" \"./fast-script.sh\"\x0A```\x0A\x0ABenchmark a command that is *expected* to return a non-zero exit code (otherwise, Peregrino stops right away with an error):\x0A\x0A```\x0Aperegrino -i \"grep something-that-is-not-there file.txt\"\x0A```\x0A\x0AUse parameters: every `|name|` in a command is replaced with each one of the given values (if more than one parameters are given, all possible combinations are tried):\x0A\x0A```\x0Aperegrino --params:\"n: [10 100 1000]\" \"seq |n|\"\x0A```\x0A\x0ARead the commands from a file (one per line; empty lines are ignored) and export the results:\x0A\x0A```\x0Aperegrino --file --json:results --markdown:results commands.txt\x0A```\x0A\x0A### How does it work?\x0A\x0AHere\'s what Peregrino does, in a nutshell:\x0A\x0A1. **Calibration** - first, we measure how long it takes to just spawn a shell (= the \"cost\" of running *any* command), so that we can subtract it from every single measurement afterwards. This is done once, for all commands.\x0A2. **Warm-up** - every command is run at least once (or `--warmup` times), without measuring anything. This way, we make sure it actually works, let it fill any caches and get an idea of how long it takes (= how many times we should run it, if `--run` isn\'t given). During this phase, commands run in the background, so that we can keep the progress bar \"alive\" (and stop a command, if it hits the `--timeout`).\x0A3. **Benchmarking** - every command is run as many times as needed and each run is measured.\x0A4. **Analysis** - for every command we get the average time, the standard deviation and the range (fastest/slowest run) + how it compares to the fastest one. If some of the runs look \"weird\" (e.g. because something else was running at the same time), they are marked with `(*)`; outliers are detected using the *modified z-score* (based on the median), just like Hyperfine does.\x0A\x0A> [!TIP]\x0A> For really fast commands (= faster than spawning a shell), the results may show up as 0ms: that basically means that the command itself costs nothing compared to the shell. For really accurate results on such commands, it\'s better to make them do more work (e.g. run them in a loop).\x0A\x0A<hr/>\x0A\x0A### License\x0A\x0AMIT License\x0A\x0ACopyright (c) 2026 Yanis Zafir\xC3\xB3pulos\x0A\x0APermission is hereby granted, free of charge, to any person obtaining a copy\x0Aof this software and associated documentation files (the \"Software\"), to deal\x0Ain the Software without restriction, including without limitation the rights\x0Ato use, copy, modify, merge, publish, distribute, sublicense, and/or sell\x0Acopies of the Software, and to permit persons to whom the Software is\x0Afurnished to do so, subject to the following conditions:\x0A\x0AThe above copyright notice and this permission notice shall be included in all\x0Acopies or substantial portions of the Software.\x0A\x0ATHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\x0AIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\x0AFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\x0AAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\x0ALIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\x0AOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\x0ASOFTWARE.\x0A"
+            license: #[
+                name: "MIT"
+                url: "https://choosealicense.com/licenses/mit/"
+            ]
         ]
-         #[
-                version: 0.1.2
-                date: to :date "2025-12-31T14:26:04+00:00"
-                link: "https://github.com/drkameleon/peregrino/releases/tag/v0.1.2"
-                details: #[
-                        size: 3410596
-                        files: 13
-                        readme: {
-                                <p align="center"><img width="90%" align="center" src="https://raw.githubusercontent.com/drkameleon/peregrino.art/master/logo.png"/></p>
-                                <p align="center">
-                                     Lightning-fast command-line<br>benchmarking tool & library for Arturo
-                                     <br><br>
-                                     <img src="https://img.shields.io/github/license/arturo-lang/grafito?style=for-the-badge">
-                                    <img src="https://img.shields.io/badge/language-Arturo-orange.svg?style=for-the-badge">
-                                </p>
-                                
-                                
-                                <p align="center"><img width="90%" align="center" src="https://raw.githubusercontent.com/drkameleon/peregrino.art/master/peregrino.gif"/></p>
-                                
-                                --- 
-                                 
-                                <!--ts-->
-                                
-                                * [What does this package do?](#what-does-this-package-do)
-                                * [How do I use it?](#how-do-i-use-it)
-                                   - [As a library](#as-a-library)
-                                   - [From the terminal](#from-the-terminal)
-                                * [License](#license)   
-                                
-                                <!--te-->
-                                 
-                                ---
-                                
-                                ### What does this package do?
-                                
-                                This is a benchmarker tool to help you measure and compare different scripts, in an ultra-customizeable way, see the results in an intuitive way and... even export them (Json & Markdown supported so far!) in case you want to keep them for further processing.
-                                
-                                > [!NOTE]
-                                > Peregrino has shamelessly been inspired by a tool I personally love: [Hyperfine](https://github.com/sharkdp/hyperfine). See it mostly as a double personal challenge: a) see how easily this could be done in Arturo, using what we already have, and... b) make something even better and more user-friendly!
-                                
-                                ### How do I use it?
-                                
-                                Peregrino comes in a *hybrid* package; that is: you may use it as a library (via `import`), or you can actually run it via the command-line, after installing it.
-                                
-                                #### As a library
-                                
-                                ```red
-                                import {peregrino}!
-                                
-                                P: to :peregrino @["command one", "command two"]!
-                                P\benchmark ; and that's it!
-                                ```
-                                
-                                #### From the terminal
-                                
-                                When properly installed, you should be able to run Peregrino as any normal command, directly from your terminal.
-                                
-                                A brief preview of all the options (identical to the output of `--help`):
-                                
-                                ```
-                                Usage:
-                                    peregrino [options] <command>,...
-                                
-                                Arguments:
-                                    <command>
-                                        One or more commands you want to benchmark
-                                
-                                Options:
-                                    -r, --run <times>           Specify number of times to run each command 
-                                    -f, --file                  Read commands from text file (one per line) 
-                                    -p, --params <string>       Use custom params in command 
-                                
-                                    -m, --minimal               No fancy output; just the data! 
-                                    -a, --ascii                 Use simple style, with ASCII-only characters 
-                                    -c, --colorless             Don't use colored output 
-                                
-                                        --markdown <file>       Export Markdown to given file 
-                                        --json <file>           Export Json to give file 
-                                
-                                    -h, --help                  Show this help screen 
-                                    -v, --version               Print version 
-                                ```
-                                
-                                > [!IMPORTANT]
-                                > Arturo - and thus Peregrino - use the Nim-inspired way of parsing command-line params. Thus, for setting the `--run` param, you should use `:` before the value, e.g.:
-                                > ```
-                                > peregrino --run:10 "some command" "another command" ...
-                                > ```
-                                
-                                <hr/>
-                                
-                                ### License
-                                
-                                MIT License
-                                
-                                Copyright (c) 2024 Yanis Zafirópulos
-                                
-                                Permission is hereby granted, free of charge, to any person obtaining a copy
-                                of this software and associated documentation files (the "Software"), to deal
-                                in the Software without restriction, including without limitation the rights
-                                to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-                                copies of the Software, and to permit persons to whom the Software is
-                                furnished to do so, subject to the following conditions:
-                                
-                                The above copyright notice and this permission notice shall be included in all
-                                copies or substantial portions of the Software.
-                                
-                                THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-                                IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-                                FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-                                AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-                                LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-                                OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-                                SOFTWARE.
-                                
-                        }
-                        license: #[
-                                name: "MIT"
-                                url: "https://choosealicense.com/licenses/mit/"
-                        ]
+        url: "https://api.github.com/repos/drkameleon/peregrino/zipball/v0.2.0"
+        info: #[
+            entry: "src/peregrino.art"
+            executable: "src/cli.art"
+            depends: [
+                [
+                    progressive
+                    >=
+                    0.1.0
                 ]
-                url: "https://api.github.com/repos/drkameleon/peregrino/zipball/v0.1.2"
-                info: #[
-                        entry: "src/peregrino.art"
-                        executable: "src/cli.art"
-                        depends: [
-                                [
-                                        progressive
-                                         >=
-                                         0.0.3
-                                ]
-                        ]
-                        requires: [
-                                >
-                                 0.9.83
-                        ]
-                        needs: [
-
-                        ]
-                ]
+            ]
+            requires: [
+                >
+                0.10.0
+            ]
+            needs: []
         ]
-         #[
-                version: 0.1.1
-                date: to :date "2025-12-31T14:17:37+00:00"
-                link: "https://github.com/drkameleon/peregrino/releases/tag/v0.1.1"
-                details: #[
-                        size: 3410548
-                        files: 13
-                        readme: {
-                                <p align="center"><img width="90%" align="center" src="https://raw.githubusercontent.com/drkameleon/peregrino.art/master/logo.png"/></p>
-                                <p align="center">
-                                     Lightning-fast command-line<br>benchmarking tool & library for Arturo
-                                     <br><br>
-                                     <img src="https://img.shields.io/github/license/arturo-lang/grafito?style=for-the-badge">
-                                    <img src="https://img.shields.io/badge/language-Arturo-orange.svg?style=for-the-badge">
-                                </p>
-                                
-                                
-                                <p align="center"><img width="90%" align="center" src="https://raw.githubusercontent.com/drkameleon/peregrino.art/master/peregrino.gif"/></p>
-                                
-                                --- 
-                                 
-                                <!--ts-->
-                                
-                                * [What does this package do?](#what-does-this-package-do)
-                                * [How do I use it?](#how-do-i-use-it)
-                                   - [As a library](#as-a-library)
-                                   - [From the terminal](#from-the-terminal)
-                                * [License](#license)   
-                                
-                                <!--te-->
-                                 
-                                ---
-                                
-                                ### What does this package do?
-                                
-                                This is a benchmarker tool to help you measure and compare different scripts, in an ultra-customizeable way, see the results in an intuitive way and... even export them (Json & Markdown supported so far!) in case you want to keep them for further processing.
-                                
-                                > [!NOTE]
-                                > Peregrino has shamelessly been inspired by a tool I personally love: [Hyperfine](https://github.com/sharkdp/hyperfine). See it mostly as a double personal challenge: a) see how easily this could be done in Arturo, using what we already have, and... b) make something even better and more user-friendly!
-                                
-                                ### How do I use it?
-                                
-                                Peregrino comes in a *hybrid* package; that is: you may use it as a library (via `import`), or you can actually run it via the command-line, after installing it.
-                                
-                                #### As a library
-                                
-                                ```red
-                                import {peregrino}!
-                                
-                                P: to :peregrino @["command one", "command two"]!
-                                P\benchmark ; and that's it!
-                                ```
-                                
-                                #### From the terminal
-                                
-                                When properly installed, you should be able to run Peregrino as any normal command, directly from your terminal.
-                                
-                                A brief preview of all the options (identical to the output of `--help`):
-                                
-                                ```
-                                Usage:
-                                    peregrino [options] <command>,...
-                                
-                                Arguments:
-                                    <command>
-                                        One or more commands you want to benchmark
-                                
-                                Options:
-                                    -r, --run <times>           Specify number of times to run each command 
-                                    -f, --file                  Read commands from text file (one per line) 
-                                    -p, --params <string>       Use custom params in command 
-                                
-                                    -m, --minimal               No fancy output; just the data! 
-                                    -a, --ascii                 Use simple style, with ASCII-only characters 
-                                    -c, --colorless             Don't use colored output 
-                                
-                                        --markdown <file>       Export Markdown to given file 
-                                        --json <file>           Export Json to give file 
-                                
-                                    -h, --help                  Show this help screen 
-                                    -v, --version               Print version 
-                                ```
-                                
-                                > [!IMPORTANT]
-                                > Arturo - and thus Peregrino - use the Nim-inspired way of parsing command-line params. Thus, for setting the `--run` param, you should use `:` before the value, e.g.:
-                                > ```
-                                > peregrino --run:10 "some command" "another command" ...
-                                > ```
-                                
-                                <hr/>
-                                
-                                ### License
-                                
-                                MIT License
-                                
-                                Copyright (c) 2024 Yanis Zafirópulos
-                                
-                                Permission is hereby granted, free of charge, to any person obtaining a copy
-                                of this software and associated documentation files (the "Software"), to deal
-                                in the Software without restriction, including without limitation the rights
-                                to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-                                copies of the Software, and to permit persons to whom the Software is
-                                furnished to do so, subject to the following conditions:
-                                
-                                The above copyright notice and this permission notice shall be included in all
-                                copies or substantial portions of the Software.
-                                
-                                THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-                                IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-                                FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-                                AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-                                LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-                                OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-                                SOFTWARE.
-                                
-                        }
-                        license: #[
-                                name: "MIT"
-                                url: "https://choosealicense.com/licenses/mit/"
-                        ]
-                ]
-                url: "https://api.github.com/repos/drkameleon/peregrino/zipball/v0.1.1"
-                info: #[
-                        entry: "src/peregrino.art"
-                        executable: "src/cli.art"
-                        depends: [
-                                [
-                                        progressive
-                                         >=
-                                         0.0.3
-                                ]
-                        ]
-                        requires: [
-                                >
-                                 0.9.83
-                        ]
-                        needs: [
-
-                        ]
-                ]
+    ]
+    #[
+        version: 0.1.2
+        date: to :date "2025-12-31T14:26:04+00:00"
+        link: "https://github.com/drkameleon/peregrino/releases/tag/v0.1.2"
+        details: #[
+            size: 3410596
+            files: 13
+            readme: "<p align=\"center\"><img width=\"90%\" align=\"center\" src=\"https://raw.githubusercontent.com/drkameleon/peregrino.art/master/logo.png\"/></p>\x0A<p align=\"center\">\x0A     Lightning-fast command-line<br>benchmarking tool & library for Arturo\x0A     <br><br>\x0A     <img src=\"https://img.shields.io/github/license/arturo-lang/grafito?style=for-the-badge\">\x0A    <img src=\"https://img.shields.io/badge/language-Arturo-orange.svg?style=for-the-badge\">\x0A</p>\x0A\x0A\x0A<p align=\"center\"><img width=\"90%\" align=\"center\" src=\"https://raw.githubusercontent.com/drkameleon/peregrino.art/master/peregrino.gif\"/></p>\x0A\x0A--- \x0A \x0A<!--ts-->\x0A\x0A* [What does this package do?](#what-does-this-package-do)\x0A* [How do I use it?](#how-do-i-use-it)\x0A   - [As a library](#as-a-library)\x0A   - [From the terminal](#from-the-terminal)\x0A* [License](#license)   \x0A\x0A<!--te-->\x0A \x0A---\x0A\x0A### What does this package do?\x0A\x0AThis is a benchmarker tool to help you measure and compare different scripts, in an ultra-customizeable way, see the results in an intuitive way and... even export them (Json & Markdown supported so far!) in case you want to keep them for further processing.\x0A\x0A> [!NOTE]\x0A> Peregrino has shamelessly been inspired by a tool I personally love: [Hyperfine](https://github.com/sharkdp/hyperfine). See it mostly as a double personal challenge: a) see how easily this could be done in Arturo, using what we already have, and... b) make something even better and more user-friendly!\x0A\x0A### How do I use it?\x0A\x0APeregrino comes in a *hybrid* package; that is: you may use it as a library (via `import`), or you can actually run it via the command-line, after installing it.\x0A\x0A#### As a library\x0A\x0A```red\x0Aimport {peregrino}!\x0A\x0AP: to :peregrino @[\"command one\", \"command two\"]!\x0AP\\benchmark ; and that\'s it!\x0A```\x0A\x0A#### From the terminal\x0A\x0AWhen properly installed, you should be able to run Peregrino as any normal command, directly from your terminal.\x0A\x0AA brief preview of all the options (identical to the output of `--help`):\x0A\x0A```\x0AUsage:\x0A    peregrino [options] <command>,...\x0A\x0AArguments:\x0A    <command>\x0A        One or more commands you want to benchmark\x0A\x0AOptions:\x0A    -r, --run <times>           Specify number of times to run each command \x0A    -f, --file                  Read commands from text file (one per line) \x0A    -p, --params <string>       Use custom params in command \x0A\x0A    -m, --minimal               No fancy output; just the data! \x0A    -a, --ascii                 Use simple style, with ASCII-only characters \x0A    -c, --colorless             Don\'t use colored output \x0A\x0A        --markdown <file>       Export Markdown to given file \x0A        --json <file>           Export Json to give file \x0A\x0A    -h, --help                  Show this help screen \x0A    -v, --version               Print version \x0A```\x0A\x0A> [!IMPORTANT]\x0A> Arturo - and thus Peregrino - use the Nim-inspired way of parsing command-line params. Thus, for setting the `--run` param, you should use `:` before the value, e.g.:\x0A> ```\x0A> peregrino --run:10 \"some command\" \"another command\" ...\x0A> ```\x0A\x0A<hr/>\x0A\x0A### License\x0A\x0AMIT License\x0A\x0ACopyright (c) 2024 Yanis Zafir\xC3\xB3pulos\x0A\x0APermission is hereby granted, free of charge, to any person obtaining a copy\x0Aof this software and associated documentation files (the \"Software\"), to deal\x0Ain the Software without restriction, including without limitation the rights\x0Ato use, copy, modify, merge, publish, distribute, sublicense, and/or sell\x0Acopies of the Software, and to permit persons to whom the Software is\x0Afurnished to do so, subject to the following conditions:\x0A\x0AThe above copyright notice and this permission notice shall be included in all\x0Acopies or substantial portions of the Software.\x0A\x0ATHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\x0AIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\x0AFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\x0AAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\x0ALIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\x0AOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\x0ASOFTWARE.\x0A"
+            license: #[
+                name: "MIT"
+                url: "https://choosealicense.com/licenses/mit/"
+            ]
         ]
-         #[
-                version: 0.1.0
-                date: to :date "2025-12-31T13:14:55+00:00"
-                link: "https://github.com/drkameleon/peregrino/releases/tag/v0.1.0"
-                details: #[
-                        size: 3410548
-                        files: 13
-                        readme: {
-                                <p align="center"><img width="90%" align="center" src="https://raw.githubusercontent.com/drkameleon/peregrino.art/master/logo.png"/></p>
-                                <p align="center">
-                                     Lightning-fast command-line<br>benchmarking tool & library for Arturo
-                                     <br><br>
-                                     <img src="https://img.shields.io/github/license/arturo-lang/grafito?style=for-the-badge">
-                                    <img src="https://img.shields.io/badge/language-Arturo-orange.svg?style=for-the-badge">
-                                </p>
-                                
-                                
-                                <p align="center"><img width="90%" align="center" src="https://raw.githubusercontent.com/drkameleon/peregrino.art/master/peregrino.gif"/></p>
-                                
-                                --- 
-                                 
-                                <!--ts-->
-                                
-                                * [What does this package do?](#what-does-this-package-do)
-                                * [How do I use it?](#how-do-i-use-it)
-                                   - [As a library](#as-a-library)
-                                   - [From the terminal](#from-the-terminal)
-                                * [License](#license)   
-                                
-                                <!--te-->
-                                 
-                                ---
-                                
-                                ### What does this package do?
-                                
-                                This is a benchmarker tool to help you measure and compare different scripts, in an ultra-customizeable way, see the results in an intuitive way and... even export them (Json & Markdown supported so far!) in case you want to keep them for further processing.
-                                
-                                > [!NOTE]
-                                > Peregrino has shamelessly been inspired by a tool I personally love: [Hyperfine](https://github.com/sharkdp/hyperfine). See it mostly as a double personal challenge: a) see how easily this could be done in Arturo, using what we already have, and... b) make something even better and more user-friendly!
-                                
-                                ### How do I use it?
-                                
-                                Peregrino comes in a *hybrid* package; that is: you may use it as a library (via `import`), or you can actually run it via the command-line, after installing it.
-                                
-                                #### As a library
-                                
-                                ```red
-                                import {peregrino}!
-                                
-                                P: to :peregrino @["command one", "command two"]!
-                                P\benchmark ; and that's it!
-                                ```
-                                
-                                #### From the terminal
-                                
-                                When properly installed, you should be able to run Peregrino as any normal command, directly from your terminal.
-                                
-                                A brief preview of all the options (identical to the output of `--help`):
-                                
-                                ```
-                                Usage:
-                                    peregrino [options] <command>,...
-                                
-                                Arguments:
-                                    <command>
-                                        One or more commands you want to benchmark
-                                
-                                Options:
-                                    -r, --run <times>           Specify number of times to run each command 
-                                    -f, --file                  Read commands from text file (one per line) 
-                                    -p, --params <string>       Use custom params in command 
-                                
-                                    -m, --minimal               No fancy output; just the data! 
-                                    -a, --ascii                 Use simple style, with ASCII-only characters 
-                                    -c, --colorless             Don't use colored output 
-                                
-                                        --markdown <file>       Export Markdown to given file 
-                                        --json <file>           Export Json to give file 
-                                
-                                    -h, --help                  Show this help screen 
-                                    -v, --version               Print version 
-                                ```
-                                
-                                > [!IMPORTANT]
-                                > Arturo - and thus Peregrino - use the Nim-inspired way of parsing command-line params. Thus, for setting the `--run` param, you should use `:` before the value, e.g.:
-                                > ```
-                                > peregrino --run:10 "some command" "another command" ...
-                                > ```
-                                
-                                <hr/>
-                                
-                                ### License
-                                
-                                MIT License
-                                
-                                Copyright (c) 2024 Yanis Zafirópulos
-                                
-                                Permission is hereby granted, free of charge, to any person obtaining a copy
-                                of this software and associated documentation files (the "Software"), to deal
-                                in the Software without restriction, including without limitation the rights
-                                to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-                                copies of the Software, and to permit persons to whom the Software is
-                                furnished to do so, subject to the following conditions:
-                                
-                                The above copyright notice and this permission notice shall be included in all
-                                copies or substantial portions of the Software.
-                                
-                                THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-                                IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-                                FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-                                AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-                                LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-                                OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-                                SOFTWARE.
-                                
-                        }
-                        license: #[
-                                name: "MIT"
-                                url: "https://choosealicense.com/licenses/mit/"
-                        ]
+        url: "https://api.github.com/repos/drkameleon/peregrino/zipball/v0.1.2"
+        info: #[
+            entry: "src/peregrino.art"
+            executable: "src/cli.art"
+            depends: [
+                [
+                    progressive
+                    >=
+                    0.0.3
                 ]
-                url: "https://api.github.com/repos/drkameleon/peregrino/zipball/v0.1.0"
-                info: #[
-                        entry: "src/peregrino.art"
-                        executable: "src/cli.art"
-                        depends: [
-                                [
-                                        progressive
-                                         >=
-                                         0.0.3
-                                ]
-                        ]
-                        requires: [
-                                >
-                                 0.9.83
-                        ]
-                        needs: [
-
-                        ]
-                ]
+            ]
+            requires: [
+                >
+                0.9.83
+            ]
+            needs: []
         ]
-         #[
-                version: 0.0.2
-                date: to :date "2024-05-22T16:02:24+00:00"
-                link: "https://github.com/drkameleon/peregrino/releases/tag/v0.0.2"
-                details: #[
-                        size: 3410518
-                        files: 13
-                        readme: {
-                                <p align="center"><img width="90%" align="center" src="https://raw.githubusercontent.com/drkameleon/peregrino.art/master/logo.png"/></p>
-                                <p align="center">
-                                     Lightning-fast command-line<br>benchmarking tool & library for Arturo
-                                     <br><br>
-                                     <img src="https://img.shields.io/github/license/arturo-lang/grafito?style=for-the-badge">
-                                    <img src="https://img.shields.io/badge/language-Arturo-orange.svg?style=for-the-badge">
-                                </p>
-                                
-                                
-                                <p align="center"><img width="90%" align="center" src="https://raw.githubusercontent.com/drkameleon/peregrino.art/master/peregrino.gif"/></p>
-                                
-                                --- 
-                                 
-                                <!--ts-->
-                                
-                                * [What does this package do?](#what-does-this-package-do)
-                                * [How do I use it?](#how-do-i-use-it)
-                                   - [As a library](#as-a-library)
-                                   - [From the terminal](#from-the-terminal)
-                                * [License](#license)   
-                                
-                                <!--te-->
-                                 
-                                ---
-                                
-                                ### What does this package do?
-                                
-                                This is a benchmarker tool to help you measure and compare different scripts, in an ultra-customizeable way, see the results in an intuitive way and... even export them (Json & Markdown supported so far!) in case you want to keep them for further processing.
-                                
-                                > [!NOTE]
-                                > Peregrino has shamelessly been inspired by a tool I personally love: [Hyperfine](https://github.com/sharkdp/hyperfine). See it mostly as a double personal challenge: a) see how easily this could be done in Arturo, using what we already have, and... b) make something even better and more user-friendly!
-                                
-                                ### How do I use it?
-                                
-                                Peregrino comes in a *hybrid* package; that is: you may use it as a library (via `import`), or you can actually run it via the command-line, after installing it.
-                                
-                                #### As a library
-                                
-                                ```red
-                                import {peregrino}!
-                                
-                                P: to :peregrino @["command one", "command two"]!
-                                P\benchmark ; and that's it!
-                                ```
-                                
-                                #### From the terminal
-                                
-                                When properly installed, you should be able to run Peregrino as any normal command, directly from your terminal.
-                                
-                                A brief preview of all the options (identical to the output of `--help`):
-                                
-                                ```
-                                Usage:
-                                    peregrino [options] <command>,...
-                                
-                                Arguments:
-                                    <command>
-                                        One or more commands you want to benchmark
-                                
-                                Options:
-                                    -r, --run <times>           Specify number of times to run each command 
-                                    -f, --file                  Read commands from text file (one per line) 
-                                    -p, --params <string>       Use custom params in command 
-                                
-                                    -m, --minimal               No fancy output; just the data! 
-                                    -a, --ascii                 Use simple style, with ASCII-only characters 
-                                    -c, --colorless             Don't use colored output 
-                                
-                                        --markdown <file>       Export Markdown to given file 
-                                        --json <file>           Export Json to give file 
-                                
-                                    -h, --help                  Show this help screen 
-                                    -v, --version               Print version 
-                                ```
-                                
-                                > [!IMPORTANT]
-                                > Arturo - and thus Peregrino - use the Nim-inspired way of parsing command-line params. Thus, for setting the `--run` param, you should use `:` before the value, e.g.:
-                                > ```
-                                > peregrino --run:10 "some command" "another command" ...
-                                > ```
-                                
-                                <hr/>
-                                
-                                ### License
-                                
-                                MIT License
-                                
-                                Copyright (c) 2024 Yanis Zafirópulos
-                                
-                                Permission is hereby granted, free of charge, to any person obtaining a copy
-                                of this software and associated documentation files (the "Software"), to deal
-                                in the Software without restriction, including without limitation the rights
-                                to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-                                copies of the Software, and to permit persons to whom the Software is
-                                furnished to do so, subject to the following conditions:
-                                
-                                The above copyright notice and this permission notice shall be included in all
-                                copies or substantial portions of the Software.
-                                
-                                THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-                                IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-                                FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-                                AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-                                LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-                                OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-                                SOFTWARE.
-                                
-                        }
-                        license: #[
-                                name: "MIT"
-                                url: "https://choosealicense.com/licenses/mit/"
-                        ]
-                ]
-                url: "https://api.github.com/repos/drkameleon/peregrino/zipball/v0.0.2"
-                info: #[
-                        entry: "src/peregrino.art"
-                        executable: "src/cli.art"
-                        depends: [
-                                [
-                                        progressive
-                                         >=
-                                         0.0.3
-                                ]
-                        ]
-                        requires: [
-                                >
-                                 0.9.83
-                        ]
-                        needs: [
-
-                        ]
-                ]
+    ]
+    #[
+        version: 0.1.1
+        date: to :date "2025-12-31T14:17:37+00:00"
+        link: "https://github.com/drkameleon/peregrino/releases/tag/v0.1.1"
+        details: #[
+            size: 3410548
+            files: 13
+            readme: "<p align=\"center\"><img width=\"90%\" align=\"center\" src=\"https://raw.githubusercontent.com/drkameleon/peregrino.art/master/logo.png\"/></p>\x0A<p align=\"center\">\x0A     Lightning-fast command-line<br>benchmarking tool & library for Arturo\x0A     <br><br>\x0A     <img src=\"https://img.shields.io/github/license/arturo-lang/grafito?style=for-the-badge\">\x0A    <img src=\"https://img.shields.io/badge/language-Arturo-orange.svg?style=for-the-badge\">\x0A</p>\x0A\x0A\x0A<p align=\"center\"><img width=\"90%\" align=\"center\" src=\"https://raw.githubusercontent.com/drkameleon/peregrino.art/master/peregrino.gif\"/></p>\x0A\x0A--- \x0A \x0A<!--ts-->\x0A\x0A* [What does this package do?](#what-does-this-package-do)\x0A* [How do I use it?](#how-do-i-use-it)\x0A   - [As a library](#as-a-library)\x0A   - [From the terminal](#from-the-terminal)\x0A* [License](#license)   \x0A\x0A<!--te-->\x0A \x0A---\x0A\x0A### What does this package do?\x0A\x0AThis is a benchmarker tool to help you measure and compare different scripts, in an ultra-customizeable way, see the results in an intuitive way and... even export them (Json & Markdown supported so far!) in case you want to keep them for further processing.\x0A\x0A> [!NOTE]\x0A> Peregrino has shamelessly been inspired by a tool I personally love: [Hyperfine](https://github.com/sharkdp/hyperfine). See it mostly as a double personal challenge: a) see how easily this could be done in Arturo, using what we already have, and... b) make something even better and more user-friendly!\x0A\x0A### How do I use it?\x0A\x0APeregrino comes in a *hybrid* package; that is: you may use it as a library (via `import`), or you can actually run it via the command-line, after installing it.\x0A\x0A#### As a library\x0A\x0A```red\x0Aimport {peregrino}!\x0A\x0AP: to :peregrino @[\"command one\", \"command two\"]!\x0AP\\benchmark ; and that\'s it!\x0A```\x0A\x0A#### From the terminal\x0A\x0AWhen properly installed, you should be able to run Peregrino as any normal command, directly from your terminal.\x0A\x0AA brief preview of all the options (identical to the output of `--help`):\x0A\x0A```\x0AUsage:\x0A    peregrino [options] <command>,...\x0A\x0AArguments:\x0A    <command>\x0A        One or more commands you want to benchmark\x0A\x0AOptions:\x0A    -r, --run <times>           Specify number of times to run each command \x0A    -f, --file                  Read commands from text file (one per line) \x0A    -p, --params <string>       Use custom params in command \x0A\x0A    -m, --minimal               No fancy output; just the data! \x0A    -a, --ascii                 Use simple style, with ASCII-only characters \x0A    -c, --colorless             Don\'t use colored output \x0A\x0A        --markdown <file>       Export Markdown to given file \x0A        --json <file>           Export Json to give file \x0A\x0A    -h, --help                  Show this help screen \x0A    -v, --version               Print version \x0A```\x0A\x0A> [!IMPORTANT]\x0A> Arturo - and thus Peregrino - use the Nim-inspired way of parsing command-line params. Thus, for setting the `--run` param, you should use `:` before the value, e.g.:\x0A> ```\x0A> peregrino --run:10 \"some command\" \"another command\" ...\x0A> ```\x0A\x0A<hr/>\x0A\x0A### License\x0A\x0AMIT License\x0A\x0ACopyright (c) 2024 Yanis Zafir\xC3\xB3pulos\x0A\x0APermission is hereby granted, free of charge, to any person obtaining a copy\x0Aof this software and associated documentation files (the \"Software\"), to deal\x0Ain the Software without restriction, including without limitation the rights\x0Ato use, copy, modify, merge, publish, distribute, sublicense, and/or sell\x0Acopies of the Software, and to permit persons to whom the Software is\x0Afurnished to do so, subject to the following conditions:\x0A\x0AThe above copyright notice and this permission notice shall be included in all\x0Acopies or substantial portions of the Software.\x0A\x0ATHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\x0AIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\x0AFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\x0AAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\x0ALIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\x0AOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\x0ASOFTWARE.\x0A"
+            license: #[
+                name: "MIT"
+                url: "https://choosealicense.com/licenses/mit/"
+            ]
         ]
-         #[
-                version: 0.0.1
-                date: to :date "2024-05-11T12:29:51+00:00"
-                link: "https://github.com/drkameleon/peregrino/releases/tag/v0.0.1"
-                details: #[
-                        size: 3409021
-                        files: 12
-                        readme: {
-                                <p align="center"><img width="90%" align="center" src="https://raw.githubusercontent.com/drkameleon/peregrino.art/master/logo.png"/></p>
-                                <p align="center">
-                                     Lightning-fast command-line<br>benchmarking tool & library for Arturo
-                                     <br><br>
-                                     <img src="https://img.shields.io/github/license/arturo-lang/grafito?style=for-the-badge">
-                                    <img src="https://img.shields.io/badge/language-Arturo-orange.svg?style=for-the-badge">
-                                </p>
-                                
-                                
-                                <p align="center"><img width="90%" align="center" src="https://raw.githubusercontent.com/drkameleon/peregrino.art/master/peregrino.gif"/></p>
-                                
-                                --- 
-                                 
-                                <!--ts-->
-                                
-                                * [What does this package do?](#what-does-this-package-do)
-                                * [How do I use it?](#how-do-i-use-it)
-                                   - [As a library](#as-a-library)
-                                   - [From the terminal](#from-the-terminal)
-                                * [License](#license)   
-                                
-                                <!--te-->
-                                 
-                                ---
-                                
-                                ### What does this package do?
-                                
-                                This is a benchmarker tool to help you measure and compare different scripts, in an ultra-customizeable way, see the results in an intuitive way and... even export them (Json & Markdown supported so far!) in case you want to keep them for further processing.
-                                
-                                > [!NOTE]
-                                > Peregrino has shamelessly been inspired by a tool I personally love: [Hyperfine](https://github.com/sharkdp/hyperfine). See it mostly as a double personal challenge: a) see how easily this could be done in Arturo, using what we already have, and... b) make something even better and more user-friendly!
-                                
-                                ### How do I use it?
-                                
-                                Peregrino comes in a *hybrid* package; that is: you may use it as a library (via `import`), or you can actually run it via the command-line, after installing it.
-                                
-                                #### As a library
-                                
-                                ```red
-                                import {peregrino}!
-                                
-                                P: to :peregrino @["command one", "command two"]!
-                                P\benchmark ; and that's it!
-                                ```
-                                
-                                #### From the terminal
-                                
-                                When properly installed, you should be able to run Peregrino as any normal command, directly from your terminal.
-                                
-                                A brief preview of all the options (identical to the output of `--help`):
-                                
-                                ```
-                                Usage:
-                                    peregrino [options] <command>,...
-                                
-                                Arguments:
-                                    <command>
-                                        One or more commands you want to benchmark
-                                
-                                Options:
-                                    -r, --run <times>           Specify number of times to run each command 
-                                    -f, --file                  Read commands from text file (one per line) 
-                                    -p, --params <string>       Use custom params in command 
-                                
-                                    -m, --minimal               No fancy output; just the data! 
-                                    -a, --ascii                 Use simple style, with ASCII-only characters 
-                                    -c, --colorless             Don't use colored output 
-                                
-                                        --markdown <file>       Export Markdown to given file 
-                                        --json <file>           Export Json to give file 
-                                
-                                    -h, --help                  Show this help screen 
-                                    -v, --version               Print version 
-                                ```
-                                
-                                > [!IMPORTANT]
-                                > Arturo - and thus Peregrino - use the Nim-inspired way of parsing command-line params. Thus, for setting the `--run` param, you should use `:` before the value, e.g.:
-                                > ```
-                                > peregrino --run:10 "some command" "another command" ...
-                                > ```
-                                
-                                <hr/>
-                                
-                                ### License
-                                
-                                MIT License
-                                
-                                Copyright (c) 2024 Yanis Zafirópulos
-                                
-                                Permission is hereby granted, free of charge, to any person obtaining a copy
-                                of this software and associated documentation files (the "Software"), to deal
-                                in the Software without restriction, including without limitation the rights
-                                to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-                                copies of the Software, and to permit persons to whom the Software is
-                                furnished to do so, subject to the following conditions:
-                                
-                                The above copyright notice and this permission notice shall be included in all
-                                copies or substantial portions of the Software.
-                                
-                                THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-                                IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-                                FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-                                AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-                                LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-                                OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-                                SOFTWARE.
-                                
-                        }
-                        license: #[
-                                name: "MIT"
-                                url: "https://choosealicense.com/licenses/mit/"
-                        ]
+        url: "https://api.github.com/repos/drkameleon/peregrino/zipball/v0.1.1"
+        info: #[
+            entry: "src/peregrino.art"
+            executable: "src/cli.art"
+            depends: [
+                [
+                    progressive
+                    >=
+                    0.0.3
                 ]
-                url: "https://api.github.com/repos/drkameleon/peregrino/zipball/v0.0.1"
-                info: #[
-                        entry: "src/peregrino.art"
-                        executable: "src/cli.art"
-                        depends: [
-                                [
-                                        progressive
-                                         >=
-                                         0.0.3
-                                ]
-                        ]
-                        requires: [
-                                >
-                                 0.9.83
-                        ]
-                        needs: [
-
-                        ]
-                ]
+            ]
+            requires: [
+                >
+                0.9.83
+            ]
+            needs: []
         ]
+    ]
+    #[
+        version: 0.1.0
+        date: to :date "2025-12-31T13:14:55+00:00"
+        link: "https://github.com/drkameleon/peregrino/releases/tag/v0.1.0"
+        details: #[
+            size: 3410548
+            files: 13
+            readme: "<p align=\"center\"><img width=\"90%\" align=\"center\" src=\"https://raw.githubusercontent.com/drkameleon/peregrino.art/master/logo.png\"/></p>\x0A<p align=\"center\">\x0A     Lightning-fast command-line<br>benchmarking tool & library for Arturo\x0A     <br><br>\x0A     <img src=\"https://img.shields.io/github/license/arturo-lang/grafito?style=for-the-badge\">\x0A    <img src=\"https://img.shields.io/badge/language-Arturo-orange.svg?style=for-the-badge\">\x0A</p>\x0A\x0A\x0A<p align=\"center\"><img width=\"90%\" align=\"center\" src=\"https://raw.githubusercontent.com/drkameleon/peregrino.art/master/peregrino.gif\"/></p>\x0A\x0A--- \x0A \x0A<!--ts-->\x0A\x0A* [What does this package do?](#what-does-this-package-do)\x0A* [How do I use it?](#how-do-i-use-it)\x0A   - [As a library](#as-a-library)\x0A   - [From the terminal](#from-the-terminal)\x0A* [License](#license)   \x0A\x0A<!--te-->\x0A \x0A---\x0A\x0A### What does this package do?\x0A\x0AThis is a benchmarker tool to help you measure and compare different scripts, in an ultra-customizeable way, see the results in an intuitive way and... even export them (Json & Markdown supported so far!) in case you want to keep them for further processing.\x0A\x0A> [!NOTE]\x0A> Peregrino has shamelessly been inspired by a tool I personally love: [Hyperfine](https://github.com/sharkdp/hyperfine). See it mostly as a double personal challenge: a) see how easily this could be done in Arturo, using what we already have, and... b) make something even better and more user-friendly!\x0A\x0A### How do I use it?\x0A\x0APeregrino comes in a *hybrid* package; that is: you may use it as a library (via `import`), or you can actually run it via the command-line, after installing it.\x0A\x0A#### As a library\x0A\x0A```red\x0Aimport {peregrino}!\x0A\x0AP: to :peregrino @[\"command one\", \"command two\"]!\x0AP\\benchmark ; and that\'s it!\x0A```\x0A\x0A#### From the terminal\x0A\x0AWhen properly installed, you should be able to run Peregrino as any normal command, directly from your terminal.\x0A\x0AA brief preview of all the options (identical to the output of `--help`):\x0A\x0A```\x0AUsage:\x0A    peregrino [options] <command>,...\x0A\x0AArguments:\x0A    <command>\x0A        One or more commands you want to benchmark\x0A\x0AOptions:\x0A    -r, --run <times>           Specify number of times to run each command \x0A    -f, --file                  Read commands from text file (one per line) \x0A    -p, --params <string>       Use custom params in command \x0A\x0A    -m, --minimal               No fancy output; just the data! \x0A    -a, --ascii                 Use simple style, with ASCII-only characters \x0A    -c, --colorless             Don\'t use colored output \x0A\x0A        --markdown <file>       Export Markdown to given file \x0A        --json <file>           Export Json to give file \x0A\x0A    -h, --help                  Show this help screen \x0A    -v, --version               Print version \x0A```\x0A\x0A> [!IMPORTANT]\x0A> Arturo - and thus Peregrino - use the Nim-inspired way of parsing command-line params. Thus, for setting the `--run` param, you should use `:` before the value, e.g.:\x0A> ```\x0A> peregrino --run:10 \"some command\" \"another command\" ...\x0A> ```\x0A\x0A<hr/>\x0A\x0A### License\x0A\x0AMIT License\x0A\x0ACopyright (c) 2024 Yanis Zafir\xC3\xB3pulos\x0A\x0APermission is hereby granted, free of charge, to any person obtaining a copy\x0Aof this software and associated documentation files (the \"Software\"), to deal\x0Ain the Software without restriction, including without limitation the rights\x0Ato use, copy, modify, merge, publish, distribute, sublicense, and/or sell\x0Acopies of the Software, and to permit persons to whom the Software is\x0Afurnished to do so, subject to the following conditions:\x0A\x0AThe above copyright notice and this permission notice shall be included in all\x0Acopies or substantial portions of the Software.\x0A\x0ATHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\x0AIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\x0AFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\x0AAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\x0ALIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\x0AOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\x0ASOFTWARE.\x0A"
+            license: #[
+                name: "MIT"
+                url: "https://choosealicense.com/licenses/mit/"
+            ]
+        ]
+        url: "https://api.github.com/repos/drkameleon/peregrino/zipball/v0.1.0"
+        info: #[
+            entry: "src/peregrino.art"
+            executable: "src/cli.art"
+            depends: [
+                [
+                    progressive
+                    >=
+                    0.0.3
+                ]
+            ]
+            requires: [
+                >
+                0.9.83
+            ]
+            needs: []
+        ]
+    ]
+    #[
+        version: 0.0.2
+        date: to :date "2024-05-22T16:02:24+00:00"
+        link: "https://github.com/drkameleon/peregrino/releases/tag/v0.0.2"
+        details: #[
+            size: 3410518
+            files: 13
+            readme: "<p align=\"center\"><img width=\"90%\" align=\"center\" src=\"https://raw.githubusercontent.com/drkameleon/peregrino.art/master/logo.png\"/></p>\x0A<p align=\"center\">\x0A     Lightning-fast command-line<br>benchmarking tool & library for Arturo\x0A     <br><br>\x0A     <img src=\"https://img.shields.io/github/license/arturo-lang/grafito?style=for-the-badge\">\x0A    <img src=\"https://img.shields.io/badge/language-Arturo-orange.svg?style=for-the-badge\">\x0A</p>\x0A\x0A\x0A<p align=\"center\"><img width=\"90%\" align=\"center\" src=\"https://raw.githubusercontent.com/drkameleon/peregrino.art/master/peregrino.gif\"/></p>\x0A\x0A--- \x0A \x0A<!--ts-->\x0A\x0A* [What does this package do?](#what-does-this-package-do)\x0A* [How do I use it?](#how-do-i-use-it)\x0A   - [As a library](#as-a-library)\x0A   - [From the terminal](#from-the-terminal)\x0A* [License](#license)   \x0A\x0A<!--te-->\x0A \x0A---\x0A\x0A### What does this package do?\x0A\x0AThis is a benchmarker tool to help you measure and compare different scripts, in an ultra-customizeable way, see the results in an intuitive way and... even export them (Json & Markdown supported so far!) in case you want to keep them for further processing.\x0A\x0A> [!NOTE]\x0A> Peregrino has shamelessly been inspired by a tool I personally love: [Hyperfine](https://github.com/sharkdp/hyperfine). See it mostly as a double personal challenge: a) see how easily this could be done in Arturo, using what we already have, and... b) make something even better and more user-friendly!\x0A\x0A### How do I use it?\x0A\x0APeregrino comes in a *hybrid* package; that is: you may use it as a library (via `import`), or you can actually run it via the command-line, after installing it.\x0A\x0A#### As a library\x0A\x0A```red\x0Aimport {peregrino}!\x0A\x0AP: to :peregrino @[\"command one\", \"command two\"]!\x0AP\\benchmark ; and that\'s it!\x0A```\x0A\x0A#### From the terminal\x0A\x0AWhen properly installed, you should be able to run Peregrino as any normal command, directly from your terminal.\x0A\x0AA brief preview of all the options (identical to the output of `--help`):\x0A\x0A```\x0AUsage:\x0A    peregrino [options] <command>,...\x0A\x0AArguments:\x0A    <command>\x0A        One or more commands you want to benchmark\x0A\x0AOptions:\x0A    -r, --run <times>           Specify number of times to run each command \x0A    -f, --file                  Read commands from text file (one per line) \x0A    -p, --params <string>       Use custom params in command \x0A\x0A    -m, --minimal               No fancy output; just the data! \x0A    -a, --ascii                 Use simple style, with ASCII-only characters \x0A    -c, --colorless             Don\'t use colored output \x0A\x0A        --markdown <file>       Export Markdown to given file \x0A        --json <file>           Export Json to give file \x0A\x0A    -h, --help                  Show this help screen \x0A    -v, --version               Print version \x0A```\x0A\x0A> [!IMPORTANT]\x0A> Arturo - and thus Peregrino - use the Nim-inspired way of parsing command-line params. Thus, for setting the `--run` param, you should use `:` before the value, e.g.:\x0A> ```\x0A> peregrino --run:10 \"some command\" \"another command\" ...\x0A> ```\x0A\x0A<hr/>\x0A\x0A### License\x0A\x0AMIT License\x0A\x0ACopyright (c) 2024 Yanis Zafir\xC3\xB3pulos\x0A\x0APermission is hereby granted, free of charge, to any person obtaining a copy\x0Aof this software and associated documentation files (the \"Software\"), to deal\x0Ain the Software without restriction, including without limitation the rights\x0Ato use, copy, modify, merge, publish, distribute, sublicense, and/or sell\x0Acopies of the Software, and to permit persons to whom the Software is\x0Afurnished to do so, subject to the following conditions:\x0A\x0AThe above copyright notice and this permission notice shall be included in all\x0Acopies or substantial portions of the Software.\x0A\x0ATHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\x0AIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\x0AFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\x0AAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\x0ALIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\x0AOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\x0ASOFTWARE.\x0A"
+            license: #[
+                name: "MIT"
+                url: "https://choosealicense.com/licenses/mit/"
+            ]
+        ]
+        url: "https://api.github.com/repos/drkameleon/peregrino/zipball/v0.0.2"
+        info: #[
+            entry: "src/peregrino.art"
+            executable: "src/cli.art"
+            depends: [
+                [
+                    progressive
+                    >=
+                    0.0.3
+                ]
+            ]
+            requires: [
+                >
+                0.9.83
+            ]
+            needs: []
+        ]
+    ]
+    #[
+        version: 0.0.1
+        date: to :date "2024-05-11T12:29:51+00:00"
+        link: "https://github.com/drkameleon/peregrino/releases/tag/v0.0.1"
+        details: #[
+            size: 3409021
+            files: 12
+            readme: "<p align=\"center\"><img width=\"90%\" align=\"center\" src=\"https://raw.githubusercontent.com/drkameleon/peregrino.art/master/logo.png\"/></p>\x0A<p align=\"center\">\x0A     Lightning-fast command-line<br>benchmarking tool & library for Arturo\x0A     <br><br>\x0A     <img src=\"https://img.shields.io/github/license/arturo-lang/grafito?style=for-the-badge\">\x0A    <img src=\"https://img.shields.io/badge/language-Arturo-orange.svg?style=for-the-badge\">\x0A</p>\x0A\x0A\x0A<p align=\"center\"><img width=\"90%\" align=\"center\" src=\"https://raw.githubusercontent.com/drkameleon/peregrino.art/master/peregrino.gif\"/></p>\x0A\x0A--- \x0A \x0A<!--ts-->\x0A\x0A* [What does this package do?](#what-does-this-package-do)\x0A* [How do I use it?](#how-do-i-use-it)\x0A   - [As a library](#as-a-library)\x0A   - [From the terminal](#from-the-terminal)\x0A* [License](#license)   \x0A\x0A<!--te-->\x0A \x0A---\x0A\x0A### What does this package do?\x0A\x0AThis is a benchmarker tool to help you measure and compare different scripts, in an ultra-customizeable way, see the results in an intuitive way and... even export them (Json & Markdown supported so far!) in case you want to keep them for further processing.\x0A\x0A> [!NOTE]\x0A> Peregrino has shamelessly been inspired by a tool I personally love: [Hyperfine](https://github.com/sharkdp/hyperfine). See it mostly as a double personal challenge: a) see how easily this could be done in Arturo, using what we already have, and... b) make something even better and more user-friendly!\x0A\x0A### How do I use it?\x0A\x0APeregrino comes in a *hybrid* package; that is: you may use it as a library (via `import`), or you can actually run it via the command-line, after installing it.\x0A\x0A#### As a library\x0A\x0A```red\x0Aimport {peregrino}!\x0A\x0AP: to :peregrino @[\"command one\", \"command two\"]!\x0AP\\benchmark ; and that\'s it!\x0A```\x0A\x0A#### From the terminal\x0A\x0AWhen properly installed, you should be able to run Peregrino as any normal command, directly from your terminal.\x0A\x0AA brief preview of all the options (identical to the output of `--help`):\x0A\x0A```\x0AUsage:\x0A    peregrino [options] <command>,...\x0A\x0AArguments:\x0A    <command>\x0A        One or more commands you want to benchmark\x0A\x0AOptions:\x0A    -r, --run <times>           Specify number of times to run each command \x0A    -f, --file                  Read commands from text file (one per line) \x0A    -p, --params <string>       Use custom params in command \x0A\x0A    -m, --minimal               No fancy output; just the data! \x0A    -a, --ascii                 Use simple style, with ASCII-only characters \x0A    -c, --colorless             Don\'t use colored output \x0A\x0A        --markdown <file>       Export Markdown to given file \x0A        --json <file>           Export Json to give file \x0A\x0A    -h, --help                  Show this help screen \x0A    -v, --version               Print version \x0A```\x0A\x0A> [!IMPORTANT]\x0A> Arturo - and thus Peregrino - use the Nim-inspired way of parsing command-line params. Thus, for setting the `--run` param, you should use `:` before the value, e.g.:\x0A> ```\x0A> peregrino --run:10 \"some command\" \"another command\" ...\x0A> ```\x0A\x0A<hr/>\x0A\x0A### License\x0A\x0AMIT License\x0A\x0ACopyright (c) 2024 Yanis Zafir\xC3\xB3pulos\x0A\x0APermission is hereby granted, free of charge, to any person obtaining a copy\x0Aof this software and associated documentation files (the \"Software\"), to deal\x0Ain the Software without restriction, including without limitation the rights\x0Ato use, copy, modify, merge, publish, distribute, sublicense, and/or sell\x0Acopies of the Software, and to permit persons to whom the Software is\x0Afurnished to do so, subject to the following conditions:\x0A\x0AThe above copyright notice and this permission notice shall be included in all\x0Acopies or substantial portions of the Software.\x0A\x0ATHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\x0AIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\x0AFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\x0AAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\x0ALIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\x0AOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\x0ASOFTWARE.\x0A"
+            license: #[
+                name: "MIT"
+                url: "https://choosealicense.com/licenses/mit/"
+            ]
+        ]
+        url: "https://api.github.com/repos/drkameleon/peregrino/zipball/v0.0.1"
+        info: #[
+            entry: "src/peregrino.art"
+            executable: "src/cli.art"
+            depends: [
+                [
+                    progressive
+                    >=
+                    0.0.3
+                ]
+            ]
+            requires: [
+                >
+                0.9.83
+            ]
+            needs: []
+        ]
+    ]
 ]

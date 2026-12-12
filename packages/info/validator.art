@@ -1,24 +1,22 @@
-
 name: "validator.art"
 fullName: "drkameleon/validator.art"
 url: "https://github.com/drkameleon/validator.art"
 description: "A batteries-included, supercharged & customizable, string validation library for Arturo"
 tags: [
-                "arturo"
-                 "arturo-package"
-                 "credit-card-validator"
-                 "iban-checker"
-                 "isbn-validation"
-                 "validation-library"
-                 "validator"
-        ]
+    "arturo"
+    "arturo-package"
+    "credit-card-validator"
+    "iban-checker"
+    "isbn-validation"
+    "validation-library"
+    "validator"
+]
 stats: #[
-        stars: 7
-        watch: 7
-        ]
+    stars: 7
+    watch: 7
+]
 author: #[
-        name: "drkameleon"
-        url: "https://github.com/drkameleon"
-        avatar: "https://avatars.githubusercontent.com/u/1265028?v=4"
-        ]
-
+    name: "drkameleon"
+    url: "https://github.com/drkameleon"
+    avatar: "https://avatars.githubusercontent.com/u/1265028?v=4"
+]

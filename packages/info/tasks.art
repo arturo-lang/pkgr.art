@@ -1,18 +1,14 @@
-
 name: "tasks"
 fullName: "RickBarretto/tasks"
 url: "https://github.com/RickBarretto/tasks"
 description: "A rake-inspired task system for Arturo"
-tags: [
-
-        ]
+tags: []
 stats: #[
-        stars: 6
-        watch: 6
-        ]
+    stars: 6
+    watch: 6
+]
 author: #[
-        name: "RickBarretto"
-        url: "https://github.com/RickBarretto"
-        avatar: "https://avatars.githubusercontent.com/u/78623871?v=4"
-        ]
-
+    name: "RickBarretto"
+    url: "https://github.com/RickBarretto"
+    avatar: "https://avatars.githubusercontent.com/u/78623871?v=4"
+]

@@ -1,18 +1,14 @@
-
 name: "art-rsv"
 fullName: "asumbek/art-rsv"
 url: "https://github.com/asumbek/art-rsv"
 description: "RSV parser and serializer for Arturo"
-tags: [
-
-        ]
+tags: []
 stats: #[
-        stars: 3
-        watch: 3
-        ]
+    stars: 3
+    watch: 3
+]
 author: #[
-        name: "asumbek"
-        url: "https://github.com/asumbek"
-        avatar: "https://avatars.githubusercontent.com/u/71205197?v=4"
-        ]
-
+    name: "asumbek"
+    url: "https://github.com/asumbek"
+    avatar: "https://avatars.githubusercontent.com/u/71205197?v=4"
+]

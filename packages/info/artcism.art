@@ -1,23 +1,21 @@
-
 name: "artcism"
 fullName: "RickBarretto/artcism"
 url: "https://github.com/RickBarretto/artcism"
 description: "{Art}cism is an Exercism runner for the Arturo Programming Language"
 tags: [
-                "arturo"
-                 "arturo-language"
-                 "arturo-package"
-                 "exercism"
-                 "learning"
-                 "learning-by-doing"
-        ]
+    "arturo"
+    "arturo-language"
+    "arturo-package"
+    "exercism"
+    "learning"
+    "learning-by-doing"
+]
 stats: #[
-        stars: 1
-        watch: 1
-        ]
+    stars: 1
+    watch: 1
+]
 author: #[
-        name: "RickBarretto"
-        url: "https://github.com/RickBarretto"
-        avatar: "https://avatars.githubusercontent.com/u/78623871?v=4"
-        ]
-
+    name: "RickBarretto"
+    url: "https://github.com/RickBarretto"
+    avatar: "https://avatars.githubusercontent.com/u/78623871?v=4"
+]

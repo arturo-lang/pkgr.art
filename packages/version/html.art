@@ -1,524 +1,102 @@
 [
-        #[
-                version: 1.0.0
-                date: to :date "2026-11-03T01:47:09+00:00"
-                link: "https://github.com/RickBarretto/html.pkgr.art/releases/tag/v1.0.0"
-                details: #[
-                        size: 822735
-                        files: 45
-                        readme: {
-                                <h1 align="center"><i>&lt;html /&gt;</i></h1>
-                                
-                                <p align="center">
-                                    <i>Write HTML in Arturo. Skip the string juggling.</i>
-                                    <br><br><br>
-                                    <img
-                                        src="./docs/icons/arturo-light-mode.png#gh-light-mode-only"
-                                        alt="Arturo logo"
-                                        width="20"
-                                    />
-                                    <img
-                                        src="./docs/icons/arturo-dark-mode.png#gh-dark-mode-only"
-                                        alt="Arturo logo"
-                                        width="20"
-                                    />
-                                    <br>
-                                    <b>~ CODE IS ART ~</b>
-                                    <br><br>
-                                </p>
-                                
-                                <p align="center">
-                                    <a href="https://www.arturo-lang.io"><img src="https://img.shields.io/badge/language-Arturo-6A156B.svg?&style=flat&colorA=000000&colorB=000000" alt="Language: Arturo"/></a>
-                                    &nbsp;
-                                    <a href="https://github.com/RickBarretto/html.pkgr.art/blob/main/LICENSE"><img src="https://img.shields.io/github/license/RickBarretto/html.pkgr.art?&style=flat&colorA=000000&colorB=000000" alt="License"/></a>
-                                    &nbsp;
-                                    <a href="https://github.com/RickBarretto/html.pkgr.art/actions"><img src="https://img.shields.io/github/actions/workflow/status/RickBarretto/html.pkgr.art/test.yml?branch=main&style=flat&colorA=000000&colorB=000000" alt="CI Status"/></a>
-                                </p>
-                                
-                                ## At a Glance
-                                
-                                <p align="center">
-                                    <img src="./terminal.svg" width="720" alt="Arturo SQL query filtering programming languages released since 2000, with Arturo, Rust and Go displayed in a tabular terminal table." />
-                                </p>
-                                
-                                Tags become functions. Text is escaped for you. The result is compact HTML5,
-                                ready to print or write to a file. Requires **Arturo 0.10.0+**; no runtime dependencies.
-                                
-                                [Quick start](#quick-start) · [✨ What's next](#-modern--emerging-html) · [API reference](API.md) · [Examples](examples/README.md) · [Migration](API.md#migration)
-                                
-                                ## ✨ Modern & Emerging HTML
-                                
-                                **Modern interfaces, written in Arturo.** Explore customizable selects, location
-                                sharing, camera and microphone controls, and web app installation with dedicated
-                                tag helpers. Bring a little of the web's next chapter to your next interface. ✨
-                                
-                                | Helper | What you can explore |
-                                | --- | --- |
-                                | `selectedcontent` | Rich selected-option content in customizable selects |
-                                | `geolocation` | Browser-controlled location sharing |
-                                | `usermedia` | Camera and microphone access controls |
-                                | `install` | A browser-controlled web app install button |
-                                | `permission` | The earlier generic permission-control experiment |
-                                
-                                These helpers are available now in the DSL; browser availability varies.
-                                `selectedcontent` is part of the HTML Living Standard; the capability controls
-                                include experimental proposals. `permission` is a deliberately retained
-                                experiment that evolved into `geolocation` and `usermedia`.
-                                See [examples and feature details](API.md#-modern--emerging-html).
-                                
-                                **Built for modern HTML.** HTML4 and obsolete or deprecated HTML APIs and tags,
-                                such as `font`, `center`, and `param`, are outside our supported API. The
-                                superseded `permission` experiment above is an explicit exception.
-                                
-                                ## Installation
-                                
-                                ### 1.0 release candidate
-                                
-                                `v1.0.0-rc.1` is a prerelease for feedback before 1.0. The core API intended
-                                to remain compatible throughout 1.x covers `html`, `body`, `fragment`, the
-                                `markup` DSL object, standard tag helpers, custom elements, attribute
-                                serialization, escaping, and explicit trusted `raw` content.
-                                
-                                Experimental browser tag helpers remain available, but their browser behavior
-                                and underlying proposals may change. They are not a promise of browser support.
-                                
-                                To try the candidate directly:
-                                
-                                ```sh
-                                git clone --branch v1.0.0-rc.1 https://github.com/RickBarretto/html.pkgr.art.git
-                                cd html.pkgr.art
-                                arturo --no-color examples/basics/scoped.art
-                                ```
-                                
-                                ```sh
-                                arturo -p install html
-                                ```
-                                
-                                Then use `import {html}!` in your script. Arturo can also install it on first import.
-                                
-                                **Trying this branch?** Clone the repo and use `import {src/html}!` from its root,
-                                as shown here. Registry installs use published releases and may have an older API.
-                                
-                                ## Quick Start
-                                
-                                Save the example above as `page.art` in the repository root, then run:
-                                
-                                ```sh
-                                arturo page.art > page.html
-                                ```
-                                
-                                Open `page.html` in your browser. That's it.
-                                
-                                ### Just need a fragment?
-                                
-                                Use `fragment` to group elements without adding a wrapper:
-                                
-                                ```art
-                                print fragment [
-                                  h2 "Hello <world>"
-                                  p "This text is escaped."
-                                ]
-                                ; <h2>Hello &lt;world&gt;</h2><p>This text is escaped.</p>
-                                ```
-                                
-                                ### Build a component
-                                
-                                Return a fragment from a function. Nest it like any tag:
-                                
-                                ```art
-                                greeting: function [name][fragment [p name]]
-                                
-                                print fragment [
-                                  section [
-                                    greeting "Ana"
-                                    greeting "João"
-                                  ]
-                                ]
-                                ```
-                                
-                                ### Add attributes
-                                
-                                Use `.name: value`. Underscores become hyphens:
-                                
-                                ```art
-                                print fragment [
-                                  a.href: "https://arturo-lang.io" "Visit Arturo"
-                                  input #[name: "email" required: true]
-                                  p.data_state: "ready" "All set!"
-                                ]
-                                ```
-                                
-                                Need custom tags, loops, or trusted HTML? Head to the [API reference](API.md).
-                                
-                                ## Try the Examples
-                                
-                                Blog, landing page, chat UI, Tailwind, daisyUI, and Bootstrap — [pick an example](examples/README.md).
-                                
-                                ```sh
-                                arturo --no-color preview.art
-                                ```
-                                
-                                Open **http://localhost:18966/**. First run installs Lanx 0.2.0 and its missing
-                                dependencies. Stop with **Ctrl+C**; rerun after edits. Framework examples need
-                                internet access for styling; chat replies are local demos.
-                                
-                                To generate the gallery without starting the server or installing Lanx:
-                                
-                                ```sh
-                                arturo --no-color preview.art build
-                                ```
-                                
-                                ## A Few Rules
-                                
-                                - Every tag takes one content argument. For an empty tag, use `[]` or `#[]`.
-                                - Tags return markup objects. Print them, or use `to :string` when you need a string.
-                                - Inside child blocks, tag names such as `div` and `input` take over built-ins.
-                                  See [name collisions](API.md#name-collisions).
-                                - `raw` skips escaping. Use it only for trusted content, including script and style bodies.
-                                  URLs, JavaScript, and CSS are not sanitized.
-                                - This is an HTML5 serializer. HTML4, SVG/MathML, and content-model validation aren't supported.
-                                
-                                ## Development
-                                
-                                Install [Unitt](https://github.com/RickBarretto/unitt) 3.1.1 and make sure its
-                                executable is on `PATH` (`$HOME/.arturo/packages/bin` on Unix):
-                                
-                                ```sh
-                                arturo -p install unitt 3.1.1
-                                unitt                                # all suites, including example output
-                                arturo spec/element.spec.art # one suite
-                                arturo --no-color examples/basics/scoped.art # small demo
-                                ```
-                                
-                                Unitt reads the spec directory, file suffix, and Arturo binary from `config.art`.
-                                Each spec can also run directly with Arturo and prints its own results.
-                                
-                                ## Sponsorship
-                                
-                                If this package helps you, consider [sponsoring RickBarretto](https://github.com/sponsors/RickBarretto)
-                                to support its development and maintenance.
-                                
-                                You can also support the [Arturo programming language](https://arturo-lang.io)
-                                by [sponsoring its creator, Yanis Zafirópulos (@drkameleon)](https://github.com/sponsors/drkameleon).
-                                
-                                ## License
-                                
-                                [MIT](LICENSE).
-                                
-                        }
-                        license: #[
-                                name: "MIT"
-                                url: "https://choosealicense.com/licenses/mit/"
-                        ]
-                ]
-                url: "https://api.github.com/repos/RickBarretto/html.pkgr.art/zipball/v1.0.0"
-                info: #[
-                        entry: "src/html.art"
-                        requires: [
-                                >=
-                                 0.10.0
-                        ]
-                        executable: false
-                        depends: [
-
-                        ]
-                        needs: [
-
-                        ]
-                ]
+    #[
+        version: 1.0.0
+        date: to :date "2026-11-03T01:47:09+00:00"
+        link: "https://github.com/RickBarretto/html.art/releases/tag/v1.0.0"
+        details: #[
+            size: 822735
+            files: 45
+            readme: "<h1 align=\"center\"><i>&lt;html /&gt;</i></h1>\x0A\x0A<p align=\"center\">\x0A    <i>Write HTML in Arturo. Skip the string juggling.</i>\x0A    <br><br><br>\x0A    <img\x0A        src=\"./docs/icons/arturo-light-mode.png#gh-light-mode-only\"\x0A        alt=\"Arturo logo\"\x0A        width=\"20\"\x0A    />\x0A    <img\x0A        src=\"./docs/icons/arturo-dark-mode.png#gh-dark-mode-only\"\x0A        alt=\"Arturo logo\"\x0A        width=\"20\"\x0A    />\x0A    <br>\x0A    <b>~ CODE IS ART ~</b>\x0A    <br><br>\x0A</p>\x0A\x0A<p align=\"center\">\x0A    <a href=\"https://www.arturo-lang.io\"><img src=\"https://img.shields.io/badge/language-Arturo-6A156B.svg?&style=flat&colorA=000000&colorB=000000\" alt=\"Language: Arturo\"/></a>\x0A    &nbsp;\x0A    <a href=\"https://github.com/RickBarretto/html.pkgr.art/blob/main/LICENSE\"><img src=\"https://img.shields.io/github/license/RickBarretto/html.pkgr.art?&style=flat&colorA=000000&colorB=000000\" alt=\"License\"/></a>\x0A    &nbsp;\x0A    <a href=\"https://github.com/RickBarretto/html.pkgr.art/actions\"><img src=\"https://img.shields.io/github/actions/workflow/status/RickBarretto/html.pkgr.art/test.yml?branch=main&style=flat&colorA=000000&colorB=000000\" alt=\"CI Status\"/></a>\x0A</p>\x0A\x0A## At a Glance\x0A\x0A<p align=\"center\">\x0A    <img src=\"./terminal.svg\" width=\"720\" alt=\"Arturo SQL query filtering programming languages released since 2000, with Arturo, Rust and Go displayed in a tabular terminal table.\" />\x0A</p>\x0A\x0ATags become functions. Text is escaped for you. The result is compact HTML5,\x0Aready to print or write to a file. Requires **Arturo 0.10.0+**; no runtime dependencies.\x0A\x0A[Quick start](#quick-start) \xC2\xB7 [\xE2\x9C\xA8 What\'s next](#-modern--emerging-html) \xC2\xB7 [API reference](API.md) \xC2\xB7 [Examples](examples/README.md) \xC2\xB7 [Migration](API.md#migration)\x0A\x0A## \xE2\x9C\xA8 Modern & Emerging HTML\x0A\x0A**Modern interfaces, written in Arturo.** Explore customizable selects, location\x0Asharing, camera and microphone controls, and web app installation with dedicated\x0Atag helpers. Bring a little of the web\'s next chapter to your next interface. \xE2\x9C\xA8\x0A\x0A\x7C Helper \x7C What you can explore \x7C\x0A\x7C --- \x7C --- \x7C\x0A\x7C `selectedcontent` \x7C Rich selected-option content in customizable selects \x7C\x0A\x7C `geolocation` \x7C Browser-controlled location sharing \x7C\x0A\x7C `usermedia` \x7C Camera and microphone access controls \x7C\x0A\x7C `install` \x7C A browser-controlled web app install button \x7C\x0A\x7C `permission` \x7C The earlier generic permission-control experiment \x7C\x0A\x0AThese helpers are available now in the DSL; browser availability varies.\x0A`selectedcontent` is part of the HTML Living Standard; the capability controls\x0Ainclude experimental proposals. `permission` is a deliberately retained\x0Aexperiment that evolved into `geolocation` and `usermedia`.\x0ASee [examples and feature details](API.md#-modern--emerging-html).\x0A\x0A**Built for modern HTML.** HTML4 and obsolete or deprecated HTML APIs and tags,\x0Asuch as `font`, `center`, and `param`, are outside our supported API. The\x0Asuperseded `permission` experiment above is an explicit exception.\x0A\x0A## Installation\x0A\x0A### 1.0 release candidate\x0A\x0A`v1.0.0-rc.1` is a prerelease for feedback before 1.0. The core API intended\x0Ato remain compatible throughout 1.x covers `html`, `body`, `fragment`, the\x0A`markup` DSL object, standard tag helpers, custom elements, attribute\x0Aserialization, escaping, and explicit trusted `raw` content.\x0A\x0AExperimental browser tag helpers remain available, but their browser behavior\x0Aand underlying proposals may change. They are not a promise of browser support.\x0A\x0ATo try the candidate directly:\x0A\x0A```sh\x0Agit clone --branch v1.0.0-rc.1 https://github.com/RickBarretto/html.pkgr.art.git\x0Acd html.pkgr.art\x0Aarturo --no-color examples/basics/scoped.art\x0A```\x0A\x0A```sh\x0Aarturo -p install html\x0A```\x0A\x0AThen use `import {html}!` in your script. Arturo can also install it on first import.\x0A\x0A**Trying this branch?** Clone the repo and use `import {src/html}!` from its root,\x0Aas shown here. Registry installs use published releases and may have an older API.\x0A\x0A## Quick Start\x0A\x0ASave the example above as `page.art` in the repository root, then run:\x0A\x0A```sh\x0Aarturo page.art > page.html\x0A```\x0A\x0AOpen `page.html` in your browser. That\'s it.\x0A\x0A### Just need a fragment?\x0A\x0AUse `fragment` to group elements without adding a wrapper:\x0A\x0A```art\x0Aprint fragment [\x0A  h2 \"Hello <world>\"\x0A  p \"This text is escaped.\"\x0A]\x0A; <h2>Hello &lt;world&gt;</h2><p>This text is escaped.</p>\x0A```\x0A\x0A### Build a component\x0A\x0AReturn a fragment from a function. Nest it like any tag:\x0A\x0A```art\x0Agreeting: function [name][fragment [p name]]\x0A\x0Aprint fragment [\x0A  section [\x0A    greeting \"Ana\"\x0A    greeting \"Jo\xC3\xA3o\"\x0A  ]\x0A]\x0A```\x0A\x0A### Add attributes\x0A\x0AUse `.name: value`. Underscores become hyphens:\x0A\x0A```art\x0Aprint fragment [\x0A  a.href: \"https://arturo-lang.io\" \"Visit Arturo\"\x0A  input #[name: \"email\" required: true]\x0A  p.data_state: \"ready\" \"All set!\"\x0A]\x0A```\x0A\x0ANeed custom tags, loops, or trusted HTML? Head to the [API reference](API.md).\x0A\x0A## Try the Examples\x0A\x0ABlog, landing page, chat UI, Tailwind, daisyUI, and Bootstrap \xE2\x80\x94 [pick an example](examples/README.md).\x0A\x0A```sh\x0Aarturo --no-color preview.art\x0A```\x0A\x0AOpen **http://localhost:18966/**. First run installs Lanx 0.2.0 and its missing\x0Adependencies. Stop with **Ctrl+C**; rerun after edits. Framework examples need\x0Ainternet access for styling; chat replies are local demos.\x0A\x0ATo generate the gallery without starting the server or installing Lanx:\x0A\x0A```sh\x0Aarturo --no-color preview.art build\x0A```\x0A\x0A## A Few Rules\x0A\x0A- Every tag takes one content argument. For an empty tag, use `[]` or `#[]`.\x0A- Tags return markup objects. Print them, or use `to :string` when you need a string.\x0A- Inside child blocks, tag names such as `div` and `input` take over built-ins.\x0A  See [name collisions](API.md#name-collisions).\x0A- `raw` skips escaping. Use it only for trusted content, including script and style bodies.\x0A  URLs, JavaScript, and CSS are not sanitized.\x0A- This is an HTML5 serializer. HTML4, SVG/MathML, and content-model validation aren\'t supported.\x0A\x0A## Development\x0A\x0AInstall [Unitt](https://github.com/RickBarretto/unitt) 3.1.1 and make sure its\x0Aexecutable is on `PATH` (`$HOME/.arturo/packages/bin` on Unix):\x0A\x0A```sh\x0Aarturo -p install unitt 3.1.1\x0Aunitt                                # all suites, including example output\x0Aarturo spec/element.spec.art # one suite\x0Aarturo --no-color examples/basics/scoped.art # small demo\x0A```\x0A\x0AUnitt reads the spec directory, file suffix, and Arturo binary from `config.art`.\x0AEach spec can also run directly with Arturo and prints its own results.\x0A\x0A## Sponsorship\x0A\x0AIf this package helps you, consider [sponsoring RickBarretto](https://github.com/sponsors/RickBarretto)\x0Ato support its development and maintenance.\x0A\x0AYou can also support the [Arturo programming language](https://arturo-lang.io)\x0Aby [sponsoring its creator, Yanis Zafir\xC3\xB3pulos (@drkameleon)](https://github.com/sponsors/drkameleon).\x0A\x0A## License\x0A\x0A[MIT](LICENSE).\x0A"
+            license: #[
+                name: "MIT"
+                url: "https://choosealicense.com/licenses/mit/"
+            ]
         ]
-         #[
-                version: 1.0.0-rc.1
-                date: to :date "2026-11-01T01:31:40+00:00"
-                link: "https://github.com/RickBarretto/html.pkgr.art/releases/tag/v1.0.0-rc.1"
-                details: #[
-                        size: 356291
-                        files: 45
-                        readme: {
-                                <h1 align="center">html</h1>
-                                
-                                <p align="center">
-                                    <i>Write HTML in Arturo. Skip the string juggling.</i>
-                                    <br><br><br>
-                                    <img
-                                        src="./docs/icons/arturo-light-mode.png#gh-light-mode-only"
-                                        alt="Arturo logo"
-                                        width="20"
-                                    />
-                                    <img
-                                        src="./docs/icons/arturo-dark-mode.png#gh-dark-mode-only"
-                                        alt="Arturo logo"
-                                        width="20"
-                                    />
-                                    <br>
-                                    <b>~ CODE IS ART ~</b>
-                                    <br><br>
-                                </p>
-                                
-                                <p align="center">
-                                    <a href="https://www.arturo-lang.io"><img src="https://img.shields.io/badge/language-Arturo-6A156B.svg?&style=flat&colorA=000000&colorB=000000" alt="Language: Arturo"/></a>
-                                    &nbsp;
-                                    <a href="https://github.com/RickBarretto/html.pkgr.art/blob/main/LICENSE"><img src="https://img.shields.io/github/license/RickBarretto/html.pkgr.art?&style=flat&colorA=000000&colorB=000000" alt="License"/></a>
-                                    &nbsp;
-                                    <a href="https://github.com/RickBarretto/html.pkgr.art/actions"><img src="https://img.shields.io/github/actions/workflow/status/RickBarretto/html.pkgr.art/test.yml?branch=main&style=flat&colorA=000000&colorB=000000" alt="CI Status"/></a>
-                                </p>
-                                
-                                ## At a Glance
-                                
-                                ```art
-                                import {src/html}!
-                                
-                                print html [
-                                  head [title "Hello"]
-                                  body [
-                                    h1.class: "title" "Hello, Arturo!"
-                                    p "HTML without string templates."
-                                  ]
-                                ]
-                                ```
-                                
-                                Tags become functions. Text is escaped for you. The result is compact HTML5,
-                                ready to print or write to a file. Requires **Arturo 0.10.0+**; no runtime dependencies.
-                                
-                                [Quick start](#quick-start) · [✨ What's next](#-modern--emerging-html) · [API reference](API.md) · [Examples](examples/README.md) · [Migration](API.md#migration)
-                                
-                                ## ✨ Modern & Emerging HTML
-                                
-                                **Modern interfaces, written in Arturo.** Explore customizable selects, location
-                                sharing, camera and microphone controls, and web app installation with dedicated
-                                tag helpers. Bring a little of the web's next chapter to your next interface. ✨
-                                
-                                | Helper | What you can explore |
-                                | --- | --- |
-                                | `selectedcontent` | Rich selected-option content in customizable selects |
-                                | `geolocation` | Browser-controlled location sharing |
-                                | `usermedia` | Camera and microphone access controls |
-                                | `install` | A browser-controlled web app install button |
-                                | `permission` | The earlier generic permission-control experiment |
-                                
-                                These helpers are available now in the DSL; browser availability varies.
-                                `selectedcontent` is part of the HTML Living Standard; the capability controls
-                                include experimental proposals. `permission` is a deliberately retained
-                                experiment that evolved into `geolocation` and `usermedia`.
-                                See [examples and feature details](API.md#-modern--emerging-html).
-                                
-                                **Built for modern HTML.** HTML4 and obsolete or deprecated HTML APIs and tags,
-                                such as `font`, `center`, and `param`, are outside our supported API. The
-                                superseded `permission` experiment above is an explicit exception.
-                                
-                                ## Installation
-                                
-                                ### 1.0 release candidate
-                                
-                                `v1.0.0-rc.1` is a prerelease for feedback before 1.0. The core API intended
-                                to remain compatible throughout 1.x covers `html`, `body`, `fragment`, the
-                                `markup` DSL object, standard tag helpers, custom elements, attribute
-                                serialization, escaping, and explicit trusted `raw` content.
-                                
-                                Experimental browser tag helpers remain available, but their browser behavior
-                                and underlying proposals may change. They are not a promise of browser support.
-                                
-                                To try the candidate directly:
-                                
-                                ```sh
-                                git clone --branch v1.0.0-rc.1 https://github.com/RickBarretto/html.pkgr.art.git
-                                cd html.pkgr.art
-                                arturo --no-color exp.art
-                                ```
-                                
-                                ```sh
-                                arturo -p install html
-                                ```
-                                
-                                Then use `import {html}!` in your script. Arturo can also install it on first import.
-                                
-                                **Trying this branch?** Clone the repo and use `import {src/html}!` from its root,
-                                as shown here. Registry installs use published releases and may have an older API.
-                                
-                                ## Quick Start
-                                
-                                Save the example above as `page.art` in the repository root, then run:
-                                
-                                ```sh
-                                arturo page.art > page.html
-                                ```
-                                
-                                Open `page.html` in your browser. That's it.
-                                
-                                ### Just need a fragment?
-                                
-                                Use `fragment` to group elements without adding a wrapper:
-                                
-                                ```art
-                                print fragment [
-                                  h2 "Hello <world>"
-                                  p "This text is escaped."
-                                ]
-                                ; <h2>Hello &lt;world&gt;</h2><p>This text is escaped.</p>
-                                ```
-                                
-                                ### Build a component
-                                
-                                Return a fragment from a function. Nest it like any tag:
-                                
-                                ```art
-                                greeting: function [name][fragment [p name]]
-                                
-                                print fragment [
-                                  section [
-                                    greeting "Ana"
-                                    greeting "João"
-                                  ]
-                                ]
-                                ```
-                                
-                                ### Add attributes
-                                
-                                Use `.name: value`. Underscores become hyphens:
-                                
-                                ```art
-                                print fragment [
-                                  a.href: "https://arturo-lang.io" "Visit Arturo"
-                                  input #[name: "email" required: true]
-                                  p.data_state: "ready" "All set!"
-                                ]
-                                ```
-                                
-                                Need custom tags, loops, or trusted HTML? Head to the [API reference](API.md).
-                                
-                                ## Try the Examples
-                                
-                                Blog, landing page, chat UI, Tailwind, daisyUI, and Bootstrap — [pick an example](examples/README.md).
-                                
-                                ```sh
-                                arturo --no-color preview.art
-                                ```
-                                
-                                Open **http://localhost:18966/**. First run installs Lanx 0.2.0 and its missing
-                                dependencies. Stop with **Ctrl+C**; rerun after edits. Framework examples need
-                                internet access for styling; chat replies are local demos.
-                                
-                                To generate the gallery without starting the server or installing Lanx:
-                                
-                                ```sh
-                                arturo --no-color preview.art build
-                                ```
-                                
-                                ## A Few Rules
-                                
-                                - Every tag takes one content argument. For an empty tag, use `[]` or `#[]`.
-                                - Tags return markup objects. Print them, or use `to :string` when you need a string.
-                                - Inside child blocks, tag names such as `div` and `input` take over built-ins.
-                                  See [name collisions](API.md#name-collisions).
-                                - `raw` skips escaping. Use it only for trusted content, including script and style bodies.
-                                  URLs, JavaScript, and CSS are not sanitized.
-                                - This is an HTML5 serializer. HTML4, SVG/MathML, and content-model validation aren't supported.
-                                
-                                ## Development
-                                
-                                Install [Unitt](https://github.com/RickBarretto/unitt) 3.1.1 and make sure its
-                                executable is on `PATH` (`$HOME/.arturo/packages/bin` on Unix):
-                                
-                                ```sh
-                                arturo -p install unitt 3.1.1
-                                arturo --no-color test.art            # all suites, including example output
-                                arturo --no-color test.art element    # one suite
-                                arturo --no-color exp.art             # small demo
-                                ```
-                                
-                                The test entry point uses `config.art` and preserves failure status for Unitt's
-                                uncaught-error path on Arturo 0.10.0.
-                                
-                                ## License
-                                
-                                [MIT](LICENSE).
-                                
-                        }
-                        license: #[
-                                name: "MIT"
-                                url: "https://choosealicense.com/licenses/mit/"
-                        ]
-                ]
-                url: "https://api.github.com/repos/RickBarretto/html.pkgr.art/zipball/v1.0.0-rc.1"
-                info: #[
-                        entry: "src/html.art"
-                        requires: [
-                                >=
-                                 0.10.0
-                        ]
-                        executable: false
-                        depends: [
-
-                        ]
-                        needs: [
-
-                        ]
-                ]
+        url: "https://api.github.com/repos/RickBarretto/html.art/zipball/v1.0.0"
+        info: #[
+            entry: "src/html.art"
+            requires: [
+                >=
+                0.10.0
+            ]
+            executable: false
+            depends: []
+            needs: []
         ]
-         #[
-                version: 0.0.4
-                date: to :date "2024-05-10T11:52:20+00:00"
-                link: "https://github.com/RickBarretto/html.pkgr.art/releases/tag/v0.0.4"
-                details: #[
-                        size: 9556
-                        files: 8
-                        readme: {
-                                # art-html-module
-                                HTML generator for Arturo
-                                
-                        }
-                        license: #[
-                                name: "MIT"
-                                url: "https://choosealicense.com/licenses/mit/"
-                        ]
-                ]
-                url: "https://api.github.com/repos/RickBarretto/html.pkgr.art/zipball/v0.0.4"
-                info: #[
-                        entry: "src/html.art"
-                        requires: [
-                                >
-                                 0.9.83
-                        ]
-                        executable: false
-                        depends: [
-
-                        ]
-                        needs: [
-
-                        ]
-                ]
+    ]
+    #[
+        version: 1.0.0-rc.1
+        date: to :date "2026-11-01T01:31:40+00:00"
+        link: "https://github.com/RickBarretto/html.art/releases/tag/v1.0.0-rc.1"
+        details: #[
+            size: 356291
+            files: 45
+            readme: "<h1 align=\"center\">html</h1>\x0A\x0A<p align=\"center\">\x0A    <i>Write HTML in Arturo. Skip the string juggling.</i>\x0A    <br><br><br>\x0A    <img\x0A        src=\"./docs/icons/arturo-light-mode.png#gh-light-mode-only\"\x0A        alt=\"Arturo logo\"\x0A        width=\"20\"\x0A    />\x0A    <img\x0A        src=\"./docs/icons/arturo-dark-mode.png#gh-dark-mode-only\"\x0A        alt=\"Arturo logo\"\x0A        width=\"20\"\x0A    />\x0A    <br>\x0A    <b>~ CODE IS ART ~</b>\x0A    <br><br>\x0A</p>\x0A\x0A<p align=\"center\">\x0A    <a href=\"https://www.arturo-lang.io\"><img src=\"https://img.shields.io/badge/language-Arturo-6A156B.svg?&style=flat&colorA=000000&colorB=000000\" alt=\"Language: Arturo\"/></a>\x0A    &nbsp;\x0A    <a href=\"https://github.com/RickBarretto/html.pkgr.art/blob/main/LICENSE\"><img src=\"https://img.shields.io/github/license/RickBarretto/html.pkgr.art?&style=flat&colorA=000000&colorB=000000\" alt=\"License\"/></a>\x0A    &nbsp;\x0A    <a href=\"https://github.com/RickBarretto/html.pkgr.art/actions\"><img src=\"https://img.shields.io/github/actions/workflow/status/RickBarretto/html.pkgr.art/test.yml?branch=main&style=flat&colorA=000000&colorB=000000\" alt=\"CI Status\"/></a>\x0A</p>\x0A\x0A## At a Glance\x0A\x0A```art\x0Aimport {src/html}!\x0A\x0Aprint html [\x0A  head [title \"Hello\"]\x0A  body [\x0A    h1.class: \"title\" \"Hello, Arturo!\"\x0A    p \"HTML without string templates.\"\x0A  ]\x0A]\x0A```\x0A\x0ATags become functions. Text is escaped for you. The result is compact HTML5,\x0Aready to print or write to a file. Requires **Arturo 0.10.0+**; no runtime dependencies.\x0A\x0A[Quick start](#quick-start) \xC2\xB7 [\xE2\x9C\xA8 What\'s next](#-modern--emerging-html) \xC2\xB7 [API reference](API.md) \xC2\xB7 [Examples](examples/README.md) \xC2\xB7 [Migration](API.md#migration)\x0A\x0A## \xE2\x9C\xA8 Modern & Emerging HTML\x0A\x0A**Modern interfaces, written in Arturo.** Explore customizable selects, location\x0Asharing, camera and microphone controls, and web app installation with dedicated\x0Atag helpers. Bring a little of the web\'s next chapter to your next interface. \xE2\x9C\xA8\x0A\x0A\x7C Helper \x7C What you can explore \x7C\x0A\x7C --- \x7C --- \x7C\x0A\x7C `selectedcontent` \x7C Rich selected-option content in customizable selects \x7C\x0A\x7C `geolocation` \x7C Browser-controlled location sharing \x7C\x0A\x7C `usermedia` \x7C Camera and microphone access controls \x7C\x0A\x7C `install` \x7C A browser-controlled web app install button \x7C\x0A\x7C `permission` \x7C The earlier generic permission-control experiment \x7C\x0A\x0AThese helpers are available now in the DSL; browser availability varies.\x0A`selectedcontent` is part of the HTML Living Standard; the capability controls\x0Ainclude experimental proposals. `permission` is a deliberately retained\x0Aexperiment that evolved into `geolocation` and `usermedia`.\x0ASee [examples and feature details](API.md#-modern--emerging-html).\x0A\x0A**Built for modern HTML.** HTML4 and obsolete or deprecated HTML APIs and tags,\x0Asuch as `font`, `center`, and `param`, are outside our supported API. The\x0Asuperseded `permission` experiment above is an explicit exception.\x0A\x0A## Installation\x0A\x0A### 1.0 release candidate\x0A\x0A`v1.0.0-rc.1` is a prerelease for feedback before 1.0. The core API intended\x0Ato remain compatible throughout 1.x covers `html`, `body`, `fragment`, the\x0A`markup` DSL object, standard tag helpers, custom elements, attribute\x0Aserialization, escaping, and explicit trusted `raw` content.\x0A\x0AExperimental browser tag helpers remain available, but their browser behavior\x0Aand underlying proposals may change. They are not a promise of browser support.\x0A\x0ATo try the candidate directly:\x0A\x0A```sh\x0Agit clone --branch v1.0.0-rc.1 https://github.com/RickBarretto/html.pkgr.art.git\x0Acd html.pkgr.art\x0Aarturo --no-color exp.art\x0A```\x0A\x0A```sh\x0Aarturo -p install html\x0A```\x0A\x0AThen use `import {html}!` in your script. Arturo can also install it on first import.\x0A\x0A**Trying this branch?** Clone the repo and use `import {src/html}!` from its root,\x0Aas shown here. Registry installs use published releases and may have an older API.\x0A\x0A## Quick Start\x0A\x0ASave the example above as `page.art` in the repository root, then run:\x0A\x0A```sh\x0Aarturo page.art > page.html\x0A```\x0A\x0AOpen `page.html` in your browser. That\'s it.\x0A\x0A### Just need a fragment?\x0A\x0AUse `fragment` to group elements without adding a wrapper:\x0A\x0A```art\x0Aprint fragment [\x0A  h2 \"Hello <world>\"\x0A  p \"This text is escaped.\"\x0A]\x0A; <h2>Hello &lt;world&gt;</h2><p>This text is escaped.</p>\x0A```\x0A\x0A### Build a component\x0A\x0AReturn a fragment from a function. Nest it like any tag:\x0A\x0A```art\x0Agreeting: function [name][fragment [p name]]\x0A\x0Aprint fragment [\x0A  section [\x0A    greeting \"Ana\"\x0A    greeting \"Jo\xC3\xA3o\"\x0A  ]\x0A]\x0A```\x0A\x0A### Add attributes\x0A\x0AUse `.name: value`. Underscores become hyphens:\x0A\x0A```art\x0Aprint fragment [\x0A  a.href: \"https://arturo-lang.io\" \"Visit Arturo\"\x0A  input #[name: \"email\" required: true]\x0A  p.data_state: \"ready\" \"All set!\"\x0A]\x0A```\x0A\x0ANeed custom tags, loops, or trusted HTML? Head to the [API reference](API.md).\x0A\x0A## Try the Examples\x0A\x0ABlog, landing page, chat UI, Tailwind, daisyUI, and Bootstrap \xE2\x80\x94 [pick an example](examples/README.md).\x0A\x0A```sh\x0Aarturo --no-color preview.art\x0A```\x0A\x0AOpen **http://localhost:18966/**. First run installs Lanx 0.2.0 and its missing\x0Adependencies. Stop with **Ctrl+C**; rerun after edits. Framework examples need\x0Ainternet access for styling; chat replies are local demos.\x0A\x0ATo generate the gallery without starting the server or installing Lanx:\x0A\x0A```sh\x0Aarturo --no-color preview.art build\x0A```\x0A\x0A## A Few Rules\x0A\x0A- Every tag takes one content argument. For an empty tag, use `[]` or `#[]`.\x0A- Tags return markup objects. Print them, or use `to :string` when you need a string.\x0A- Inside child blocks, tag names such as `div` and `input` take over built-ins.\x0A  See [name collisions](API.md#name-collisions).\x0A- `raw` skips escaping. Use it only for trusted content, including script and style bodies.\x0A  URLs, JavaScript, and CSS are not sanitized.\x0A- This is an HTML5 serializer. HTML4, SVG/MathML, and content-model validation aren\'t supported.\x0A\x0A## Development\x0A\x0AInstall [Unitt](https://github.com/RickBarretto/unitt) 3.1.1 and make sure its\x0Aexecutable is on `PATH` (`$HOME/.arturo/packages/bin` on Unix):\x0A\x0A```sh\x0Aarturo -p install unitt 3.1.1\x0Aarturo --no-color test.art            # all suites, including example output\x0Aarturo --no-color test.art element    # one suite\x0Aarturo --no-color exp.art             # small demo\x0A```\x0A\x0AThe test entry point uses `config.art` and preserves failure status for Unitt\'s\x0Auncaught-error path on Arturo 0.10.0.\x0A\x0A## License\x0A\x0A[MIT](LICENSE).\x0A"
+            license: #[
+                name: "MIT"
+                url: "https://choosealicense.com/licenses/mit/"
+            ]
         ]
-         #[
-                version: 0.0.3
-                date: to :date "2024-04-16T14:32:07+00:00"
-                link: "https://github.com/RickBarretto/html.pkgr.art/releases/tag/v0.0.3"
-                details: #[
-                        size: 2183
-                        files: 4
-                        readme: {
-                                # art-html-module
-                                HTML generator for Arturo
-                                
-                        }
-                        license: #[
-                                name: "MIT"
-                                url: "https://choosealicense.com/licenses/mit/"
-                        ]
-                ]
-                url: "https://api.github.com/repos/RickBarretto/html.pkgr.art/zipball/v0.0.3"
-                info: #[
-                        requires: [
-                                >
-                                 0.9.83
-                        ]
-                        entry: "main.art"
-                        executable: false
-                        depends: [
-
-                        ]
-                        needs: [
-
-                        ]
-                ]
+        url: "https://api.github.com/repos/RickBarretto/html.art/zipball/v1.0.0-rc.1"
+        info: #[
+            entry: "src/html.art"
+            requires: [
+                >=
+                0.10.0
+            ]
+            executable: false
+            depends: []
+            needs: []
         ]
+    ]
+    #[
+        version: 0.0.4
+        date: to :date "2024-05-10T11:52:20+00:00"
+        link: "https://github.com/RickBarretto/html.art/releases/tag/v0.0.4"
+        details: #[
+            size: 9556
+            files: 8
+            readme: "# art-html-module\x0AHTML generator for Arturo\x0A"
+            license: #[
+                name: "MIT"
+                url: "https://choosealicense.com/licenses/mit/"
+            ]
+        ]
+        url: "https://api.github.com/repos/RickBarretto/html.art/zipball/v0.0.4"
+        info: #[
+            entry: "src/html.art"
+            requires: [
+                >
+                0.9.83
+            ]
+            executable: false
+            depends: []
+            needs: []
+        ]
+    ]
+    #[
+        version: 0.0.3
+        date: to :date "2024-04-16T14:32:07+00:00"
+        link: "https://github.com/RickBarretto/html.art/releases/tag/v0.0.3"
+        details: #[
+            size: 2183
+            files: 4
+            readme: "# art-html-module\x0AHTML generator for Arturo\x0A"
+            license: #[
+                name: "MIT"
+                url: "https://choosealicense.com/licenses/mit/"
+            ]
+        ]
+        url: "https://api.github.com/repos/RickBarretto/html.art/zipball/v0.0.3"
+        info: #[
+            requires: [
+                >
+                0.9.83
+            ]
+            entry: "main.art"
+            executable: false
+            depends: []
+            needs: []
+        ]
+    ]
 ]

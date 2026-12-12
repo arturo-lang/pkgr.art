@@ -1,25 +1,23 @@
-
 name: "optionally.art"
 fullName: "RickBarretto/optionally.art"
 url: "https://github.com/RickBarretto/optionally.art"
 description: "Supercharged typed optionals interface support for Arturo Programming Language"
 tags: [
-                "arturo"
-                 "arturo-package"
-                 "attributes"
-                 "dsl"
-                 "function"
-                 "metaprogramming"
-                 "optional"
-                 "pkgr-art"
-        ]
+    "arturo"
+    "arturo-package"
+    "attributes"
+    "dsl"
+    "function"
+    "metaprogramming"
+    "optional"
+    "pkgr-art"
+]
 stats: #[
-        stars: 2
-        watch: 2
-        ]
+    stars: 2
+    watch: 2
+]
 author: #[
-        name: "RickBarretto"
-        url: "https://github.com/RickBarretto"
-        avatar: "https://avatars.githubusercontent.com/u/78623871?v=4"
-        ]
-
+    name: "RickBarretto"
+    url: "https://github.com/RickBarretto"
+    avatar: "https://avatars.githubusercontent.com/u/78623871?v=4"
+]

@@ -1,140 +1,27 @@
 [
-        #[
-                version: 0.3.0
-                date: to :date "2024-05-07T14:36:37+00:00"
-                link: "https://github.com/drkameleon/artsembly/releases/tag/v0.3.0"
-                details: #[
-                        size: 28664
-                        files: 5
-                        readme: {
-                                <h1 align="center">
-                                    ArtSembly
-                                </h1>
-                                
-                                <p align="center">
-                                     <i>Arturo VM Bytecode assembler for Arturo</i> 
-                                     <br><br>
-                                     <img src="https://img.shields.io/github/license/arturo-lang/grafito?style=for-the-badge">
-                                    <img src="https://img.shields.io/badge/language-Arturo-orange.svg?style=for-the-badge">
-                                </p>
-                                
-                                --- 
-                                
-                                ### What does this package do?
-                                
-                                This package features a bytecode "assembler" for the Arturo programming language. In a few words, it allows to write bytecode for the Arturo VM directly, only in a friendly, Assembly-style fashion.
-                                
-                                > [!WARNING]
-                                > This package is to be considered mostly an - adventurous - experiment, highlighting what is possible and is not meant to be neither a replacement of Arturo nor a 100% functional bytecode assembler that aims to cover everything!
-                                
-                                ### How do I use it?
-                                
-                                All you have to do is `import` it and then pass a block (or text) of valid ArtSembly code. The returned value is always a Bytecode object, which means that you can either run it directly (via [`do`](https://arturo-lang.io/documentation/library/core/do/)) or manipulate it further, if you wish.
-                                
-                                #### Example 
-                                
-                                ```arturo
-                                import "artsembly"!
-                                
-                                do assemble {
-                                    push 0                 ; x: 0
-                                    store 'x
-                                
-                                    theLoop:
-                                        load 'x            ; print x
-                                        call 'print
-                                
-                                        load 'x
-                                        push 1
-                                        call 'add
-                                        store 'x           ; x: 1 + x
-                                
-                                        load 'x
-                                        push 5
-                                        call 'equal?       ; x = 5
-                                
-                                        jmpIf 'finished    ; if x = 10 -> go to finished
-                                
-                                        goto 'theLoop      ; else -> go back up
-                                
-                                    finished:
-                                        push "finished!"
-                                        call 'print        ; print "finished!"
-                                }
-                                ```
-                                
-                                **Output:**
-                                
-                                ```bash
-                                0
-                                1
-                                2
-                                3
-                                4
-                                finished!
-                                ```
-                                
-                                ### Available commands
-                                
-                                | Name | Arguments | Description |
-                                |---|---|---|
-                                | `push` | :any | push a value onto the stack |
-                                | `store` | :literal, :string | store topmost stack item to given symbol |
-                                | `load` | :literal, :string | push given symbol value to stack |
-                                | `call` | :literal, :string | call given function by name |
-                                | `goto` | :literal, :string | go to given label |
-                                | `jmpIf` | :literal, :string | jump forward to given label if topmost stack value is true |
-                                | `jmpIfNot` | :literal, :string | jump forward to given label if topmost stack value is not true |
-                                
-                                > [!TIP]
-                                > As highlighted in the example above, all commands listed here are to be used solely *within* an `assemble` call.
-                                
-                                <hr/>
-                                
-                                ### License
-                                
-                                MIT License
-                                
-                                Copyright (c) 2024 Yanis Zafirópulos
-                                
-                                Permission is hereby granted, free of charge, to any person obtaining a copy
-                                of this software and associated documentation files (the "Software"), to deal
-                                in the Software without restriction, including without limitation the rights
-                                to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-                                copies of the Software, and to permit persons to whom the Software is
-                                furnished to do so, subject to the following conditions:
-                                
-                                The above copyright notice and this permission notice shall be included in all
-                                copies or substantial portions of the Software.
-                                
-                                THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-                                IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-                                FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-                                AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-                                LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-                                OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-                                SOFTWARE.
-                                
-                        }
-                        license: #[
-                                name: "MIT"
-                                url: "https://choosealicense.com/licenses/mit/"
-                        ]
-                ]
-                url: "https://api.github.com/repos/drkameleon/artsembly/zipball/v0.3.0"
-                info: #[
-                        entry: "src/artsembly.art"
-                        requires: [
-                                >
-                                 0.9.83
-                        ]
-                        executable: false
-                        depends: [
-
-                        ]
-                        needs: [
-
-                        ]
-                ]
+    #[
+        version: 0.3.0
+        date: to :date "2024-05-07T14:36:37+00:00"
+        link: "https://github.com/drkameleon/artsembly/releases/tag/v0.3.0"
+        details: #[
+            size: 28664
+            files: 5
+            readme: "<h1 align=\"center\">\x0A    ArtSembly\x0A</h1>\x0A\x0A<p align=\"center\">\x0A     <i>Arturo VM Bytecode assembler for Arturo</i> \x0A     <br><br>\x0A     <img src=\"https://img.shields.io/github/license/arturo-lang/grafito?style=for-the-badge\">\x0A    <img src=\"https://img.shields.io/badge/language-Arturo-orange.svg?style=for-the-badge\">\x0A</p>\x0A\x0A--- \x0A\x0A### What does this package do?\x0A\x0AThis package features a bytecode \"assembler\" for the Arturo programming language. In a few words, it allows to write bytecode for the Arturo VM directly, only in a friendly, Assembly-style fashion.\x0A\x0A> [!WARNING]\x0A> This package is to be considered mostly an - adventurous - experiment, highlighting what is possible and is not meant to be neither a replacement of Arturo nor a 100% functional bytecode assembler that aims to cover everything!\x0A\x0A### How do I use it?\x0A\x0AAll you have to do is `import` it and then pass a block (or text) of valid ArtSembly code. The returned value is always a Bytecode object, which means that you can either run it directly (via [`do`](https://arturo-lang.io/documentation/library/core/do/)) or manipulate it further, if you wish.\x0A\x0A#### Example \x0A\x0A```arturo\x0Aimport \"artsembly\"!\x0A\x0Ado assemble {\x0A    push 0                 ; x: 0\x0A    store \'x\x0A\x0A    theLoop:\x0A        load \'x            ; print x\x0A        call \'print\x0A\x0A        load \'x\x0A        push 1\x0A        call \'add\x0A        store \'x           ; x: 1 + x\x0A\x0A        load \'x\x0A        push 5\x0A        call \'equal?       ; x = 5\x0A\x0A        jmpIf \'finished    ; if x = 10 -> go to finished\x0A\x0A        goto \'theLoop      ; else -> go back up\x0A\x0A    finished:\x0A        push \"finished!\"\x0A        call \'print        ; print \"finished!\"\x0A}\x0A```\x0A\x0A**Output:**\x0A\x0A```bash\x0A0\x0A1\x0A2\x0A3\x0A4\x0Afinished!\x0A```\x0A\x0A### Available commands\x0A\x0A| Name | Arguments | Description |\x0A|---|---|---|\x0A| `push` | :any | push a value onto the stack |\x0A| `store` | :literal, :string | store topmost stack item to given symbol |\x0A| `load` | :literal, :string | push given symbol value to stack |\x0A| `call` | :literal, :string | call given function by name |\x0A| `goto` | :literal, :string | go to given label |\x0A| `jmpIf` | :literal, :string | jump forward to given label if topmost stack value is true |\x0A| `jmpIfNot` | :literal, :string | jump forward to given label if topmost stack value is not true |\x0A\x0A> [!TIP]\x0A> As highlighted in the example above, all commands listed here are to be used solely *within* an `assemble` call.\x0A\x0A<hr/>\x0A\x0A### License\x0A\x0AMIT License\x0A\x0ACopyright (c) 2024 Yanis Zafir\xC3\xB3pulos\x0A\x0APermission is hereby granted, free of charge, to any person obtaining a copy\x0Aof this software and associated documentation files (the \"Software\"), to deal\x0Ain the Software without restriction, including without limitation the rights\x0Ato use, copy, modify, merge, publish, distribute, sublicense, and/or sell\x0Acopies of the Software, and to permit persons to whom the Software is\x0Afurnished to do so, subject to the following conditions:\x0A\x0AThe above copyright notice and this permission notice shall be included in all\x0Acopies or substantial portions of the Software.\x0A\x0ATHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\x0AIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\x0AFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\x0AAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\x0ALIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\x0AOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\x0ASOFTWARE.\x0A"
+            license: #[
+                name: "MIT"
+                url: "https://choosealicense.com/licenses/mit/"
+            ]
         ]
+        url: "https://api.github.com/repos/drkameleon/artsembly/zipball/v0.3.0"
+        info: #[
+            entry: "src/artsembly.art"
+            requires: [
+                >
+                0.9.83
+            ]
+            executable: false
+            depends: []
+            needs: []
+        ]
+    ]
 ]

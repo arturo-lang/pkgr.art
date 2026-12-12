@@ -1,30 +1,28 @@
-
 name: "grafito"
 fullName: "drkameleon/grafito"
 url: "https://github.com/drkameleon/grafito"
 description: "Portable, Serverless & Lightweight SQLite-based Graph Database in Arturo"
 tags: [
-                "arturo"
-                 "cross-platform"
-                 "database"
-                 "database-engine"
-                 "graph"
-                 "graph-database"
-                 "graphdb"
-                 "portable"
-                 "portable-database"
-                 "query-language"
-                 "serverless"
-                 "sqlite"
-                 "sqlite3"
-        ]
+    "arturo"
+    "cross-platform"
+    "database"
+    "database-engine"
+    "graph"
+    "graph-database"
+    "graphdb"
+    "portable"
+    "portable-database"
+    "query-language"
+    "serverless"
+    "sqlite"
+    "sqlite3"
+]
 stats: #[
-        stars: 209
-        watch: 209
-        ]
+    stars: 209
+    watch: 209
+]
 author: #[
-        name: "drkameleon"
-        url: "https://github.com/drkameleon"
-        avatar: "https://avatars.githubusercontent.com/u/1265028?v=4"
-        ]
-
+    name: "drkameleon"
+    url: "https://github.com/drkameleon"
+    avatar: "https://avatars.githubusercontent.com/u/1265028?v=4"
+]
