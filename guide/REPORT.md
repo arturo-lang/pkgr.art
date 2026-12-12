@@ -10,7 +10,7 @@ Everything here runs on 0.11.0-rc2, macOS, Intel: 38 examples, no errors & no wa
 |---|---|---|
 | NULL in callbacks | an error: only functions with no types would do | `null`: plain blocks are fine (19) |
 | what a C library gives us | closed by hand, every time | `foreign.free` (18) - 200 images of 1000x1000 left open were 763 MB |
-| *values* backed by a C library | impossible to write properly | `pkg-value`, in 18 |
+| *values* backed by a C library | impossible to write properly | `package/value`, in 18 |
 | throwing an error again | `throw.as: e\kind e\message`, pointing to the wrong line | `throw e` (08, 18, 20) |
 | `info`, for words that come from a module | no description | the same as for any other function |
 | `numeric? "("` | an error | `false` |

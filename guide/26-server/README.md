@@ -2,9 +2,9 @@
 
 Webhooks, a mock of some web service, a small web framework: something that answers requests.
 
-| Package | Example | |
+| Package | Usage | |
 |---|---|---|
-| `pkg/` | `example.art` | routes built from values, `serve.async` |
+| `recommended/` | `recommended.art` | routes built from values, `serve.async` |
 
 - Start it in the background, & give back the `:task`: whoever started it, can `cancel` it - and the port is free again. Don't return before it answers.
 - A port option, and `.silent`: the same as `serve`.

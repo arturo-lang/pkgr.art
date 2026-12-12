@@ -2,9 +2,9 @@
 
 `git`, `ffmpeg`, `pandoc`, `docker`: it already does it - we just make it easy to use from Arturo.
 
-| Package | Example | |
+| Package | Usage | |
 |---|---|---|
-| `pkg/` | `example.art` | `execute.code.args:`, in one place |
+| `recommended/` | `recommended.art` | `execute.code.args:`, in one place |
 
 - The arguments go in a block, with `.args:` - never a command line put together from strings: a file called `a; rm -rf ~` stays a file.
 - One word runs the program, and only there is its exit code checked: anything but `0` becomes an error of ours. `127` means it's not installed - say so, once.

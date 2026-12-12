@@ -2,9 +2,9 @@
 
 Parsers, event sources, sorting, visitors. (here: expat)
 
-| Package | Example | |
+| Package | Usage | |
 |---|---|---|
-| `pkg/` | `example.art` | callbacks made once, kept in a field |
+| `recommended/` | `recommended.art` | callbacks made once, kept in a field |
 
 - If C keeps the function for later, it has to be a `callback` - and somebody has to hold on to it. Otherwise it's gone by the time it's called, and that's a crash.
 - C may pass NULL for any `:pointer` or `:string` (here: `data`, always). In Arturo, that's `null`.

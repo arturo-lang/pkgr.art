@@ -2,11 +2,11 @@
 
 Standing on somebody's shoulders.
 
-| Package | Example | |
+| Package | Usage | |
 |---|---|---|
-| `pkg/` | `example.art` | `import`, *inside* the module: their words are private, like our own |
-| `pkg-shared/` | `example-shared.art` | `import`, *outside* of it: our users get them too |
-| `pkg-lean/` | `example-lean.art` | `import.lean`: private, with a name for each package |
+| `recommended/` | `recommended.art` | `import`, *inside* the module: their words are private, like our own |
+| `shared/` | `shared.art` | `import`, *outside* of it: our users get them too |
+| `lean/` | `lean.art` | `import.lean`: private, with a name for each package |
 
 - Where you write it, is who it's for: inside the module, just for us; outside, for everybody.
 - By default, go for the first one. If our users already have a `slug` of their own, nothing happens. With the second one, they get an error about a word that's not even ours.

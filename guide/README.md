@@ -3,12 +3,15 @@
 26 kinds of package one could want to write, each with working code: what it looks like inside, and what it feels like to use it.
 
 ```
-17-native-functions/
+18-native-handles/
     README.md               what it's about & what to keep in mind
-    pkg/                    the package (the recommended way)
-    pkg-something/          ...another way to do the same, if there's one
-    src/example.art         how it's used
-    src/example-something.art
+    package/
+        recommended/        the package, written the recommended way
+        block/              ...another way to write it, if there's one
+    usage/
+        recommended.art     how each one is used (same name)
+        block.art
+    helpers/                anything the usage files need: sample data...
 ```
 
 The examples import our packages by name, as everybody would: `import 'report!`, `import "report/csv"`. To run them, there's `arturo check.art` (or, for just some of them: `arturo check.art 09 18 --show`): it installs all the packages in a temporary folder first - as if they came from here.

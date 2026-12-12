@@ -2,9 +2,9 @@
 
 PNG, WAV, ZIP, fonts: bytes with a meaning. No C involved.
 
-| Package | Example | |
+| Package | Usage | |
 |---|---|---|
-| `pkg/` | `example.art` | `define.packed` describes the header; `to` reads & writes it |
+| `recommended/` | `recommended.art` | `define.packed` describes the header; `to` reads & writes it |
 
 - `to.big` for formats with big-endian numbers (most of the older ones, and everything from the network).
 - The type people work with (`:picture`) knows nothing about the file - and the one that describes the file (`:header`) is inside the module: nobody else has to know about it.

@@ -2,9 +2,9 @@
 
 Games, windows, anything interactive. (here: SDL2)
 
-| Package | Example | |
+| Package | Usage | |
 |---|---|---|
-| `pkg/` | `example.art` | the loop belongs to the user: `while [win\open?][ ... ]` |
+| `recommended/` | `recommended.art` | the loop belongs to the user: `while [win\open?][ ... ]` |
 
 - C unions: read the first number, then read the same memory again - as the right struct.
 - Allocate once, use it at every frame.

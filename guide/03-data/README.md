@@ -2,9 +2,9 @@
 
 The package *is* its data: countries, MIME types, emoji, time zones...
 
-| Package | Example | |
+| Package | Usage | |
 |---|---|---|
-| `pkg/` | `example.art` | a data file, loaded the first time it's needed - and only once |
+| `recommended/` | `recommended.art` | a data file, loaded the first time it's needed - and only once |
 
 - `./"../data/countries.csv"` is relative to the package's own file, wherever it's called from.
 - Keep data in a format others can edit (CSV, JSON), not in code.

@@ -2,9 +2,9 @@
 
 Data in, data out: compression, hashing, parsing, conversions. (here: zstd)
 
-| Package | Example | |
+| Package | Usage | |
 |---|---|---|
-| `pkg/` | `example.art` | `native.art` (C, as it is) + a module (Arturo, as it should be) |
+| `recommended/` | `recommended.art` | `native.art` (C, as it is) + a module (Arturo, as it should be) |
 
 - Two layers, always: `import ./"native.art"`, inside the module, makes the first one ours alone: `\compress ...`. The first one is boring, and can be checked against the header line by line. The second one is what people see.
 - If some C name would clash with one of ours - or a type needs them too - give them a name instead, after the library: `cairo: import.lean ./"cairo.art"`, and then `\cairo\paint ...` (see: 18-21).

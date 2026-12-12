@@ -2,9 +2,9 @@
 
 When something has to be really fast - or a C library is too awkward to be used directly.
 
-| Package | Example | |
+| Package | Usage | |
 |---|---|---|
-| `pkg/` | `example.art` | a `.c` file, compiled the first time it's needed |
+| `recommended/` | `recommended.art` | a `.c` file, compiled the first time it's needed |
 
 - Keep the C part tiny: numbers & memory in, numbers out.
 - `import.library "something.c"` does it all: it's compiled once, and again only if it - or any header next to it - changes.

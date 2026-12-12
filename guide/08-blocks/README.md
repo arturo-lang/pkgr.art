@@ -2,9 +2,9 @@
 
 `retry`, `timed`, `temporary`: they're given a block & run it in their own way.
 
-| Package | Example | |
+| Package | Usage | |
 |---|---|---|
-| `pkg/` | `example.art` | public & `.inline` methods |
+| `recommended/` | `recommended.art` | public & `.inline` methods |
 
 - `.inline`: whatever the block sets, stays set - as with `loop` or `if`.
 - The block sees our parameters: hence the underscore (`_action`). And we have no variables of our own: what has to be remembered while the block runs, becomes a parameter of a private method (not a field: there may be another `retry` inside the block).
