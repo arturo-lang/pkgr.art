@@ -144,7 +144,7 @@ export module [
 ]
 ```
 
-**Plain values in, plain values out.** Strings, blocks, dictionaries, `:color`, `:date`, `:binary`: everything else in the language already knows what to do with them.
+**Plain data stays plain.** If what you give back is just data - a list of commits, a row, some numbers - a block, a dictionary, a `:date` is best: people can `print` it, `sort` it, `map` over it, `write.json` it. A type of your own is for things that *mean* something, with a behavior of their own: a vector, a record, a client (04, 06, 27) - with magic methods, so that `print`, `=` or `+` work with them too.
 
 **Don't do anything slow on import.** Load data, open connections, compile code... the first time it's needed. (A C library is different: if it's missing, better to find out right away)
 
