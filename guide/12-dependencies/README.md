@@ -2,7 +2,7 @@
 
 ## What it's for
 
-Standing on somebody's shoulders.
+When part of the job is already done by somebody else's package: here, `slug` & `humanize`.
 
 ## What's inside
 
