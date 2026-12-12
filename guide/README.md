@@ -16,6 +16,9 @@
 
 The examples import our packages by name, as everybody would: `import 'report!`, `import "report/csv"`.
 
+> [!TIP]
+> Writing it with an AI agent? Copy [AGENTS.md](AGENTS.md) into your package's repository: it points the agent to the language, to this guide - and to the mistakes it's likely to make.
+
 > [!NOTE]
 > To run them: `arturo check.art` (or, for just some of them: `arturo check.art 09 18 --show`). It installs all the packages in a temporary folder first - as if they came from here.
 
