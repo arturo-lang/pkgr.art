@@ -1,7 +1,10 @@
-<picture align="center">
-  <img alt="Description" src="./logo-light.png#gh-light-mode-only">
-  <img alt="Description" src="./logo-dark.png#gh-dark-mode-only">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./logo-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="./logo-light.png">
+    <img alt="Arturo Package Registry" src="./logo-light.png">
+  </picture>
+</p>
 
 <p align="center">
   <b>The official package registry<br>for the Arturo programming language</b>
