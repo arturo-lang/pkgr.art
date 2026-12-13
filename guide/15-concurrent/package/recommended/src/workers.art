@@ -18,11 +18,8 @@ export module [
     ; in there has to be brought back as a value
     started: method [item action][
         do.async [
-            result: null
-            problem: try [ result: action item ]
-
-            (error? problem)? -> @[false strip problem\message]
-                              -> @[true result]
+            (error? got: <= try -> action item)? -> @[false strip got\message]
+                                                 -> @[true got]
         ]
     ]
 
