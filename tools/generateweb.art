@@ -150,6 +150,14 @@ postprocessHTML: function [htm][
     postprocessAlerts htm
 ]
 
+latestOf: function [versions][
+    ; the latest is the newest stable version - not a pre-release
+    ; (unless there's nothing else yet)
+    stable: select versions 'vv ->
+        not? contains? first split.by:["+"] to :string vv\version "-"
+    (empty? stable)? -> first versions -> first stable
+]
+
 createSpecFile: function [package, versionToProcess, targetFolder][
     ret: #[
         name: package\name,
@@ -198,7 +206,7 @@ loop packages [k,v][
         value: k,
         description: inf\description,
         tags: inf\tags,
-        version: vers\0\version
+        version: get latestOf vers 'version
     ]
 ]
 
@@ -221,7 +229,8 @@ loop entries 'entry [
         write.directory ø tgtName 
     ]
 
-    currentVersion: first entry\version
+    latestVersion: latestOf entry\version
+    currentVersion: latestVersion
     currentVersionIsLatest: true
     write processPackagePage entry ~{|tgtName|/index.html} 
     compressHTML ~{|tgtName|/index.html}
@@ -237,7 +246,7 @@ loop entries 'entry [
 
         currentVersion: vv
         currentVersionIsLatest: false
-        if currentVersion = first entry\version ->
+        if currentVersion = latestVersion ->
             currentVersionIsLatest: true
 
         write processPackagePage entry ~{|versionTgt|/index.html} 
