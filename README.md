@@ -1,9 +1,6 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./logo-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="./logo-light.png">
-    <img alt="Arturo Package Registry" src="./logo-light.png">
-  </picture>
+  <img alt="Arturo Package Registry" src="./logo-light.png#gh-light-mode-only">
+  <img alt="Arturo Package Registry" src="./logo-dark.png#gh-dark-mode-only">
 </p>
 
 <p align="center">
