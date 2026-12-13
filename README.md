@@ -1,10 +1,7 @@
 <picture align="center">
-  <source 
-    media="(prefers-color-scheme: dark)"
-    srcset="./logo-dark.png"
-  >
-  <img align="center" alt="Description" src="./logo-light.png">
-</picture>   
+  <img alt="Description" src="./logo-light.png#gh-light-mode-only">
+  <img alt="Description" src="./logo-dark.png#gh-dark-mode-only">
+</picture>
 
 <p align="center">
   <b>The official package registry<br>for the Arturo programming language</b>
