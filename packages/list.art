@@ -1,5 +1,6 @@
 artcism:        gh "RickBarretto/artcism"
 artsembly:      gh "drkameleon/artsembly"
+bdd:            gh "RickBarretto/unitt-bdd"
 carpintero:     gh "Lulzx/carpintero"
 claude:         gh "drkameleon/claude.ai.art"
 climax:         gh "drkameleon/climax.art"
