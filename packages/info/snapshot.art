@@ -1,0 +1,22 @@
+name: "unitt-snapshot"
+fullName: "RickBarretto/unitt-snapshot"
+url: "https://github.com/RickBarretto/unitt-snapshot"
+description: "Snapshot tests plugin for unitt. Keep expected output in ordinary files."
+tags: [
+    "arturo"
+    "package"
+    "plugin"
+    "snapshot"
+    "snapshot-testing"
+    "testing"
+    "unit-testing"
+]
+stats: #[
+    stars: 0
+    watch: 0
+]
+author: #[
+    name: "RickBarretto"
+    url: "https://github.com/RickBarretto"
+    avatar: "https://avatars.githubusercontent.com/u/78623871?v=4"
+]

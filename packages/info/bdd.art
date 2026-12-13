@@ -1,7 +1,7 @@
 name: "unitt-bdd"
 fullName: "RickBarretto/unitt-bdd"
 url: "https://github.com/RickBarretto/unitt-bdd"
-description: " Describe what your software should do."
+description: "Behavior-Driven Design DSL for unitt. Describe what your software should do."
 tags: []
 stats: #[
     stars: 1

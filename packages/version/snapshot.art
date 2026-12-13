@@ -1,0 +1,96 @@
+[
+    #[
+        version: 1.0.0
+        date: to :date "2026-12-13T19:02:00+00:00"
+        link: "https://github.com/RickBarretto/unitt-snapshot/releases/tag/v1.0.0"
+        details: #[
+            size: 258516
+            files: 25
+            readme: "<h1 align=\"center\"><i>snapshot \xE2\x9D\x9B<b>Say cheese!</b>\xE2\x9D\x9C</i></h1>\x0A\x0A<p align=\"center\">\x0A    <i>Keep expected output in ordinary files.</i>\x0A    <br><br><br>\x0A    <img src=\"./docs/arturo-light-mode.png#gh-light-mode-only\" alt=\"Arturo logo\" width=\"20\" />\x0A    <img src=\"./docs/arturo-dark-mode.png#gh-dark-mode-only\" alt=\"Arturo logo\" width=\"20\" />\x0A    <br>\x0A    <b>~ CODE IS ART ~</b>\x0A    <br><br>\x0A</p>\x0A\x0A<p align=\"center\">\x0A    <a href=\"https://arturo-lang.io/\"><img src=\"https://img.shields.io/badge/language-Arturo-000000?style=flat&amp;colorA=000000&amp;colorB=000000\" alt=\"Language: Arturo\" /></a>\x0A    <a href=\"LICENSE\"><img src=\"https://img.shields.io/github/license/RickBarretto/unitt-snapshot?style=flat&amp;colorA=000000&amp;colorB=000000\" alt=\"MIT License\" /></a>\x0A    <a href=\"https://github.com/RickBarretto/unitt-snapshot/actions\"><img src=\"https://img.shields.io/github/actions/workflow/status/RickBarretto/unitt-snapshot/test.yml?style=flat&amp;colorA=000000&amp;colorB=000000\" alt=\"CI status\" /></a>\x0A</p>\x0A\x0ACompare generated output against committed fixtures with **snapshot**, a plugin for [Unitt](https://github.com/RickBarretto/unitt).\x0A\x0A```arturo\x0ArenderButton: $[label] -> \"<button>\" ++ label ++ \"</button>\"\x0A\x0Adescribe \"HTML generation\" [\x0A    it \"renders a button\" [\x0A        snapshot \"button.html\" renderButton \"Submit\"\x0A    ]\x0A]\x0A```\x0A\x0A> [!IMPORTANT]\x0A> Requires **Arturo 0.11 or later** and **Unitt 4.0.0 or later**.\x0A\x0A[At a glance](#at-a-glance) \xC2\xB7 [Installation](#installation) \xC2\xB7 [Quick start](#quick-start) \xC2\xB7 [Run tests](#run-tests) \xC2\xB7\x0A[Write tests](#write-tests) \xC2\xB7 [Use from Arturo](#use-from-arturo) \xC2\xB7 [Documentation](#documentation)\x0A\x0A## At a glance\x0A\x0A```text\x0Aspecs/html.spec.art\x0A  HTML generation\x0A    FAIL    renders a button\x0A      FAIL    Snapshot: button.html\x0A        Line 1, column 9\x0A        - \"<button>Submit</button>\"\x0A        + \"<button>Cancel</button>\"\x0A```\x0A\x0AReview changes with Git and inspect snapshots with the tools you already use for their file formats.\x0A\x0A## Installation\x0A\x0A```sh\x0Aarturo -p install snapshot\x0A```\x0A\x0AKeep Arturo\xE2\x80\x99s package binaries directory on your PATH so you can run `unitt` and `snapshot`.\x0A\x0A## Quick start\x0A\x0ASave the opening example as `specs/html.spec.art`. Add the plugin to your project\xE2\x80\x99s `config.art`.\x0A\x0A```arturo\x0Aplugins: [\"snapshot\"]\x0A```\x0A\x0ARun these commands from the project root. The first creates `specs/snapshots/button.html`, and the second checks it. Commit the snapshot alongside the spec.\x0A\x0A```sh\x0Asnapshot update --file specs/html.spec.art\x0Aunitt\x0A```\x0A\x0AChange `\"Submit\"` to `\"Cancel\"` and rerun `unitt` to see the diff.\x0A\x0A## Run tests\x0A\x0A```sh\x0Aunitt\x0Aunitt --reporter json\x0Asnapshot update --file specs/html.spec.art\x0A```\x0A\x0A| Snapshot | `unitt` | `snapshot update` |\x0A| --- | --- | --- |\x0A| Missing | Fails | Creates |\x0A| Matching | Passes | Passes |\x0A| Different | Fails | Replaces |\x0A\x0A## Write tests\x0A\x0ACall `snapshot` inside a Unitt case. Give each snapshot a unique filename relative to `specs/snapshots`. Use a nested path if several specs need the same basename.\x0A\x0A```arturo\x0Asnapshot \"button.html\" \"<button>Submit</button>\"\x0Asnapshot.json \"user.json\" #[name: \"Ada\"]\x0Asnapshot.art \"config.art\" #[enabled: true]\x0Asnapshot.binary \"logo.png\" read.binary \"assets/logo.png\"\x0A```\x0A\x0A## Use from Arturo\x0A\x0AImport each package on its own line.\x0A\x0A```arturo\x0Aimport \"unitt\"!\x0Aimport \"snapshot\"!\x0A\x0Ait \"greets Arturo\" [\x0A    snapshot \"greeting.txt\" \"Hello, Arturo\"\x0A]\x0A\x0Aunitt\\report \'full\x0A```\x0A\x0A## Documentation\x0A\x0A- [Snapshot API](docs/API.md)\x0A- [Command line](docs/CLI.md)\x0A- [Programmatic usage and reporting](docs/PROGRAMMATIC.md)\x0A- [Standalone example](example)\x0A- [More examples](specs)\x0A- [Contributing](CONTRIBUTING.md)\x0A- [Changelog](CHANGELOG.md)\x0A"
+            license: #[
+                name: "MIT"
+                url: "https://choosealicense.com/licenses/mit/"
+            ]
+        ]
+        url: "https://api.github.com/repos/RickBarretto/unitt-snapshot/zipball/v1.0.0"
+        info: #[
+            entry: "src/snapshot.art"
+            executable: "src/app.art"
+            depends: [
+                [
+                    unitt
+                    >=
+                    4.0.0
+                ]
+            ]
+            requires: [
+                >=
+                0.11.0
+            ]
+            name: "snapshot"
+            description: "File snapshot assertions for Unitt"
+            license: "MIT"
+            authors: [
+                "RickBarretto"
+            ]
+            repository: "https://github.com/RickBarretto/unitt-snapshot"
+            keywords: [
+                arturo
+                testing
+                snapshot
+            ]
+            categories: [
+                development
+                tool
+            ]
+            needs: []
+        ]
+    ]
+    #[
+        version: 0.1.0
+        date: to :date "2026-12-13T18:25:36+00:00"
+        link: "https://github.com/RickBarretto/unitt-snapshot/releases/tag/v0.1.0"
+        details: #[
+            size: 20516
+            files: 23
+            readme: "<h1 align=\"center\"><i>snapshot \xE2\x9D\x9B<b>Say cheese!</b>\xE2\x9D\x9C</i></h1>\x0A\x0A<p align=\"center\"><i>Keep expected output in ordinary files.</i></p>\x0A\x0A<p align=\"center\">\x0A    <a href=\"https://arturo-lang.io/\"><img src=\"https://img.shields.io/badge/language-Arturo-000000?style=flat\" alt=\"Language: Arturo\" /></a>\x0A    <a href=\"LICENSE\"><img src=\"https://img.shields.io/github/license/RickBarretto/unitt-snapshot?style=flat\" alt=\"MIT License\" /></a>\x0A    <a href=\"https://github.com/RickBarretto/unitt-snapshot/actions\"><img src=\"https://img.shields.io/github/actions/workflow/status/RickBarretto/unitt-snapshot/test.yml?style=flat\" alt=\"CI status\" /></a>\x0A</p>\x0A\x0ACompare generated output against committed fixtures with **snapshot**, a plugin for [Unitt](https://github.com/RickBarretto/unitt).\x0A\x0A```arturo\x0ArenderButton: $[label] -> \"<button>\" ++ label ++ \"</button>\"\x0A\x0Adescribe \"HTML generation\" [\x0A    it \"renders a button\" [\x0A        snapshot \"button.html\" renderButton \"Submit\"\x0A    ]\x0A]\x0A```\x0A\x0A> [!IMPORTANT]\x0A> Requires **Arturo 0.11 or later** and **Unitt 4.0.0-rc.3 or later**.\x0A\x0A[At a glance](#at-a-glance) \xC2\xB7 [Installation](#installation) \xC2\xB7 [Quick start](#quick-start) \xC2\xB7 [Run tests](#run-tests) \xC2\xB7\x0A[Write tests](#write-tests) \xC2\xB7 [Use from Arturo](#use-from-arturo) \xC2\xB7 [Documentation](#documentation)\x0A\x0A## At a glance\x0A\x0A```text\x0Aspecs/html.spec.art\x0A  HTML generation\x0A    FAIL    renders a button\x0A      FAIL    Snapshot: button.html\x0A        Line 1, column 9\x0A        - \"<button>Submit</button>\"\x0A        + \"<button>Cancel</button>\"\x0A```\x0A\x0AReview changes with Git and inspect snapshots with the tools you already use for their file formats.\x0A\x0A## Installation\x0A\x0A```sh\x0Aarturo -p install snapshot\x0A```\x0A\x0AKeep Arturo\xE2\x80\x99s package binaries directory on your PATH so you can run `unitt` and `snapshot`.\x0A\x0A## Quick start\x0A\x0ASave the opening example as `specs/html.spec.art`. Add the plugin to your project\xE2\x80\x99s `config.art`.\x0A\x0A```arturo\x0Aplugins: [\"snapshot\"]\x0A```\x0A\x0ARun these commands from the project root. The first creates `specs/snapshots/button.html`, and the second checks it. Commit the snapshot alongside the spec.\x0A\x0A```sh\x0Asnapshot update --file specs/html.spec.art\x0Aunitt\x0A```\x0A\x0AChange `\"Submit\"` to `\"Cancel\"` and rerun `unitt` to see the diff.\x0A\x0A## Run tests\x0A\x0A```sh\x0Aunitt\x0Aunitt --reporter json\x0Asnapshot update --file specs/html.spec.art\x0A```\x0A\x0A| Snapshot | `unitt` | `snapshot update` |\x0A| --- | --- | --- |\x0A| Missing | Fails | Creates |\x0A| Matching | Passes | Passes |\x0A| Different | Fails | Replaces |\x0A\x0A## Write tests\x0A\x0ACall `snapshot` inside a Unitt case. Give each snapshot a unique filename relative to `specs/snapshots`. Use a nested path if several specs need the same basename.\x0A\x0A```arturo\x0Asnapshot \"button.html\" \"<button>Submit</button>\"\x0Asnapshot.json \"user.json\" #[name: \"Ada\"]\x0Asnapshot.art \"config.art\" #[enabled: true]\x0Asnapshot.binary \"logo.png\" read.binary \"assets/logo.png\"\x0A```\x0A\x0A## Use from Arturo\x0A\x0AImport each package on its own line.\x0A\x0A```arturo\x0Aimport \"unitt\"!\x0Aimport \"snapshot\"!\x0A\x0Ait \"greets Arturo\" [\x0A    snapshot \"greeting.txt\" \"Hello, Arturo\"\x0A]\x0A\x0Aunitt\\report \'full\x0A```\x0A\x0A## Documentation\x0A\x0A- [Snapshot API](docs/API.md)\x0A- [Command line](docs/CLI.md)\x0A- [Programmatic usage and reporting](docs/PROGRAMMATIC.md)\x0A- [Standalone example](example)\x0A- [More examples](specs)\x0A- [Contributing](CONTRIBUTING.md)\x0A- [Changelog](CHANGELOG.md)\x0A"
+            license: #[
+                name: "MIT"
+                url: "https://choosealicense.com/licenses/mit/"
+            ]
+        ]
+        url: "https://api.github.com/repos/RickBarretto/unitt-snapshot/zipball/v0.1.0"
+        info: #[
+            entry: "src/snapshot.art"
+            executable: "src/app.art"
+            depends: [
+                [
+                    unitt
+                    >=
+                    4.0.0-rc.3
+                ]
+            ]
+            requires: [
+                >=
+                0.11.0
+            ]
+            name: "snapshot"
+            description: "File snapshot assertions for Unitt"
+            license: "MIT"
+            authors: [
+                "RickBarretto"
+            ]
+            repository: "https://github.com/RickBarretto/unitt-snapshot"
+            keywords: [
+                arturo
+                testing
+                snapshot
+            ]
+            categories: [
+                development
+                tool
+            ]
+            needs: []
+        ]
+    ]
+]

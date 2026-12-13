@@ -1,5 +1,56 @@
 [
     #[
+        version: 1.0.0
+        date: to :date "2026-12-13T19:00:06+00:00"
+        link: "https://github.com/RickBarretto/unitt-bdd/releases/tag/v1.0.0"
+        details: #[
+            size: 328118
+            files: 22
+            readme: "<h1 align=\"center\"><i>feature \xE2\x9D\x9B<b>Behavior-Driven Design</b>\xE2\x9D\x9C</i></h1>\x0A\x0A<p align=\"center\">\x0A    <i>Describe what your software <b>should do</b>.</i>\x0A    <br><br><br>\x0A    <img src=\"./docs/arturo-light-mode.png#gh-light-mode-only\" alt=\"Arturo logo\" width=\"20\" />\x0A    <img src=\"./docs/arturo-dark-mode.png#gh-dark-mode-only\" alt=\"Arturo logo\" width=\"20\" />\x0A    <br>\x0A    <b>~ CODE IS ART ~</b>\x0A    <br><br>\x0A</p>\x0A\x0A<p align=\"center\">\x0A    <a href=\"https://arturo-lang.io/\"><img src=\"https://img.shields.io/badge/language-Arturo-000000?style=flat&amp;colorA=000000&amp;colorB=000000\" alt=\"Language: Arturo\" /></a>\x0A    &nbsp;\x0A    <a href=\"LICENSE\"><img src=\"https://img.shields.io/github/license/RickBarretto/unitt-bdd?style=flat&amp;colorA=000000&amp;colorB=000000\" alt=\"MIT License\" /></a>\x0A    &nbsp;\x0A    <a href=\"https://github.com/RickBarretto/unitt-bdd/actions\"><img src=\"https://img.shields.io/github/actions/workflow/status/RickBarretto/unitt-bdd/test.yml?style=flat&amp;colorA=000000&amp;colorB=000000\" alt=\"CI status\" /></a>\x0A</p>\x0A\x0AWrite behavior-driven tests in Arturo with **bdd**, a plugin for [Unitt](https://github.com/RickBarretto/unitt). Describe each step alongside the code that runs it.\x0A\x0A```arturo\x0Afeature \"Shopping cart\" ::\x0A    scenario.tags: [checkout] \"Adding two apples\" ::\x0A        given \"an empty cart\" -> cart: new []\x0A        when \"I add two apples\" -> append \'cart [\"apple\" \"apple\"]\x0A        then \"the cart contains two apples\" -> 2 = size cart\x0A```\x0A\x0A> [!IMPORTANT]\x0A> Requires **Arturo 0.11** and **Unitt 4.0.0 or later**. Unitt discovers `.spec.art` files under `specs/` by default.\x0A\x0A[At a glance](#at-a-glance) \xC2\xB7 [Installation](#installation) \xC2\xB7 [Quick start](#quick-start) \xC2\xB7 [Run tests](#run-tests) \xC2\xB7\x0A[Write tests](#write-tests) \xC2\xB7 [Use from Arturo](#use-from-arturo) \xC2\xB7 [Documentation](#documentation)\x0A\x0A## At a glance\x0A\x0A<p align=\"center\">\x0A    <img src=\"./docs/terminal.png\" width=\"720\" alt=\"A passing feature showing a rule, scenario and four steps in the terminal.\" />\x0A</p>\x0A\x0AEach sentence in the report comes from the test itself. There is no separate `.feature` file to maintain.\x0A\x0A## Installation\x0A\x0A```sh\x0Aarturo -p install bdd\x0A```\x0A\x0ARun your scenarios alongside your existing tests with the `unitt` command.\x0A\x0A## Quick start\x0A\x0ASave the opening example as `specs/cart.spec.art`. You can mix `feature` and `describe` in the same file.\x0A\x0AAdd BDD to `plugins` in your project\'s `config.art` to load the DSL for every spec. For step-by-step output, also register and select the BDD reporter. Append each entry to its list if you already load other plugins or reporters.\x0A\x0A```arturo\x0Aplugins: [\"bdd\"]\x0Areporters: [\"bdd/reporter\"]\x0Areporter: \"bdd\"\x0A```\x0A\x0ARun `unitt` from your project root. To see a failure, change `2 = size cart` to `3 = size cart` and run it again. The report highlights the failed step and gives you a command to rerun just that scenario.\x0A\x0A## Run tests\x0A\x0A```sh\x0Aunitt\x0Aunitt --only checkout\x0Aunitt --file specs/cart.spec.art --watch\x0Aunitt --reporter json\x0A```\x0A\x0A## Write tests\x0A\x0AUse `::` for the rest of a file or block. Wrap a scenario in brackets when another follows. Write one expression with `->` or use brackets for multiple expressions. A boolean result in `then` becomes an assertion.\x0A\x0AUse `background` for steps shared by several scenarios. Use an `outline` to exercise the same behavior with different values. Keep reusable implementation in ordinary Arturo functions.\x0A\x0A```arturo\x0Afeature \"Discounts\" ::\x0A    outline \"Applying a discount\" ::\x0A        given \"a price of $<price>\" -> amount: price\x0A        when \"I save $<saving>\" -> amount: amount - saving\x0A        then \"I pay $<total>\" -> amount = total\x0A\x0A        examples [\x0A            [price saving total]\x0A            [100   10     90]\x0A            [200   50     150]\x0A        ]\x0A```\x0A\x0A## Use from Arturo\x0A\x0A```arturo\x0Aimport \'unitt!\x0Aimport \"bdd/reporter\"!\x0A\x0Areport: unitt\\run.plugins:[\"bdd\"] \"specs/cart.spec.art\"\x0Aprint unitt\\render \'bdd report\x0A```\x0A\x0A## Documentation\x0A\x0A- [Writing features](docs/API.md)\x0A- [Command line](docs/CLI.md)\x0A- [Programmatic usage and reporting](docs/PROGRAMMATIC.md)\x0A- [Standalone example](example)\x0A- [More examples](specs)\x0A- [Contributing](CONTRIBUTING.md)\x0A- [Changelog](CHANGELOG.md)\x0A"
+            license: #[
+                name: "MIT"
+                url: "https://choosealicense.com/licenses/mit/"
+            ]
+        ]
+        url: "https://api.github.com/repos/RickBarretto/unitt-bdd/zipball/v1.0.0"
+        info: #[
+            entry: "src/bdd.art"
+            provides: #[
+                reporter: "src/reporter"
+            ]
+            depends: [
+                [
+                    unitt
+                    >=
+                    4.0.0
+                ]
+            ]
+            requires: [
+                >=
+                0.11.0
+            ]
+            name: "bdd"
+            description: "Executable behavior specifications for Unitt"
+            license: "MIT"
+            authors: [
+                "RickBarretto"
+            ]
+            repository: "https://github.com/RickBarretto/unitt-bdd"
+            keywords: [
+                arturo
+                testing
+                bdd
+                gherkin
+            ]
+            categories: [
+                development
+                tool
+            ]
+            executable: false
+            needs: []
+        ]
+    ]
+    #[
         version: 0.2.0
         date: to :date "2026-12-13T17:29:08+00:00"
         link: "https://github.com/RickBarretto/unitt-bdd/releases/tag/0.2.0"
