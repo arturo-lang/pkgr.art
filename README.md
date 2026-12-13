@@ -1,4 +1,11 @@
-<p align="center"><img align="center" width="350" src="https://raw.githubusercontent.com/arturo-lang/pkgr.art/main/logo.png"/></p>
+<picture align="center">
+  <source 
+    media="(prefers-color-scheme: dark)"
+    srcset="./logo-dark.png"
+  >
+  <img align="center" alt="Description" src="./logo-light.png">
+</picture>   
+
 <p align="center">
   <b>The official package registry<br>for the Arturo programming language</b>
   <br><br>
