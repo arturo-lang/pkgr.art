@@ -186,7 +186,7 @@ Where it's *not* needed:
 - **A private type has to be written as it is**: `to :node [...]`. From a string (`to :type "node"`), it won't be found.
 - **Is there already a type with that name?** Then importing it is an error, as with words - and the solution's the same: `import.as: #[vector3: :vector] 'vector`.
 - **Passing an error on**: `err: try [ ... ]`, clean up, `if error? err -> throw err`. It's the very same error, pointing to the line that really failed (08).
-- **Read your options first.** They belong to whoever asks first: in `to :ring @[size (attr 'of) ?? []]`, it's `@` that gets `.of`. So: one line for each option, at the top.
+- **Read your options first.** They belong to whoever asks first: in `to :ring [size attr 'format]`, it's `to` that gets `.format`. So: one line for each option, at the top.
 - **`.import` & `.export`**, for functions & methods alike. `.import: [fields]` gives what you make the values it needs, as they are right then (27). `.export: [total]` leaves some of its variables set, for whoever called it: in a package, normally don't - unless there's a specific reason, give back a value instead.
 - **`\field` is yours, `field` is not.** Inside a method, `\count: 1` stays; `count: 1` is gone when it ends.
 - **Functions in fields get called** as soon as they're mentioned. To keep one for later: a dictionary, `\listeners\[name]: var 'action` & then `call \listeners\[name] @[...]`.
