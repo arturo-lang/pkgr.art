@@ -109,8 +109,10 @@ cloneRelease: function [pkg, tag, target][
     remote: ~"https://|host|/|owner|/|repo|.git"
     into: ~"|target|/|repo|"
 
+    ; (git has no time limit of its own: with a host that accepts the
+    ; connection, but never answers, it would just wait)
     execute ~{!sh
-        git clone --quiet --depth 1 --branch |tag| |remote| |into| && rm -rf |into|/.git
+        git -c http.lowSpeedLimit=1 -c http.lowSpeedTime=|ArchiveTimeout| clone --quiet --depth 1 --branch |tag| |remote| |into| && rm -rf |into|/.git
     }
 
     if directory? into -> return into
