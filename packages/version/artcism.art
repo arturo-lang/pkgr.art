@@ -1,5 +1,54 @@
 [
     #[
+        version: 1.0.1
+        date: to :date "2026-12-14T23:49:25+00:00"
+        link: "https://github.com/RickBarretto/artcism/releases/tag/v1.0.1"
+        details: #[
+            size: 27427
+            files: 19
+            readme: "<h1 align=\"center\"><i>{<b>Art</b>}cism</i></h1>\x0A\x0A<p align=\"center\">\x0A    <i>Exercism test runner for Arturo.</i>\x0A    <br><br><br>\x0A    <img src=\"https://github.com/arturo-lang/arturo/raw/master/docs/images/logo.png#gh-light-mode-only\" alt=\"Arturo logo\" width=\"20\" />\x0A    <img src=\"https://github.com/arturo-lang/arturo/raw/master/docs/images/logo-lightgray.png#gh-dark-mode-only\" alt=\"Arturo logo\" width=\"20\" />\x0A    <br>\x0A    <b>~ CODE IS ART ~</b>\x0A    <br><br>\x0A</p>\x0A\x0A<p align=\"center\">\x0A    <a href=\"https://arturo-lang.io/\"><img src=\"https://img.shields.io/badge/language-Arturo-000000?style=flat&amp;colorA=000000&amp;colorB=000000\" alt=\"Language: Arturo\" /></a>\x0A    &nbsp;\x0A    <a href=\"LICENSE\"><img src=\"https://img.shields.io/github/license/RickBarretto/artcism?style=flat&amp;colorA=000000&amp;colorB=000000\" alt=\"MIT License\" /></a>\x0A    &nbsp;\x0A    <a href=\"https://github.com/RickBarretto/artcism/actions\"><img src=\"https://img.shields.io/github/actions/workflow/status/RickBarretto/artcism/test.yml?style=flat&amp;colorA=000000&amp;colorB=000000\" alt=\"CI status\" /></a>\x0A</p>\x0A\x0AWrite tests with Unitt\xE2\x80\x99s Arturo API and turn the results into an Exercism\x0Areport. Artcism records assertions, case errors, debug output, and links to\x0Aexercise tasks.\x0A\x0A~~~~ arturo\x0Aimport {unitt}!\x0A\x0Adescribe \"List append\" [\x0A    it.tags: \"task:1\" \"preserves element order\" [\x0A        actual: [1 2] ++ [3]\x0A        expects.be: \'equal? @[[1 2 3] actual]\x0A    ]\x0A]\x0A~~~~\x0A\x0A> [!IMPORTANT]\x0A> Requires **Arturo 0.11 or later** and **Unitt 4.0.0**.\x0A\x0A[At a glance](#at-a-glance) \xC2\xB7 [Installation](#installation) \xC2\xB7\x0A[Quick start](#quick-start) \xC2\xB7 [Run tests](#run-tests) \xC2\xB7\x0A[Write tests](#write-tests) \xC2\xB7 [Use from Arturo](#use-from-arturo) \xC2\xB7\x0A[Documentation](#documentation)\x0A\x0A\x0AAt a glance\x0A-----------\x0A\x0AArtcism writes one Exercism v3 report to `results.json`. Each case has a name,\x0Astatus, and test code. The report includes a message for failures and errors,\x0Acaptured output when present, and a numeric `task_id` when the case has a valid\x0Atask tag.\x0A\x0A\x0AInstallation\x0A------------\x0A\x0A~~~~ sh\x0Aarturo --package install unitt 4.0.0\x0Aarturo --package install artcism\x0A~~~~\x0A\x0A\x0AQuick start\x0A-----------\x0A\x0ASave the opening example as `append.spec.art` and run it.\x0A\x0A~~~~ sh\x0Aartcism append.spec.art\x0A~~~~\x0A\x0AOpen `results.json` to see the passing case and `task_id` set to `1`. Change\x0Athe expected list to `[3 2 1]` and run it again to see how Artcism reports a\x0Afailed assertion.\x0A\x0A\x0ARun tests\x0A---------\x0A\x0APass a test file and, optionally, an existing output directory. The output\x0Adefaults to the current directory.\x0A\x0A~~~~ sh\x0Aartcism append.spec.art\x0Aartcism append.spec.art ./output/\x0A~~~~\x0A\x0AFor hosted exercises, pass the slug, solution directory, and output directory.\x0AArtcism finds `tests/test-<slug>.art` inside the solution and enables skipped\x0Acases using Unitt\xE2\x80\x99s `.unskip` option. The CLI runs hosted tests in a temporary\x0Acopy and creates the output directory automatically.\x0A\x0A~~~~ sh\x0Aartcism two-fer ./solution/ ./output/\x0A~~~~\x0A\x0AA completed report exits with code zero even when tests fail. Use the report\xE2\x80\x99s\x0A`status` field to read the outcome. In single-file mode, skipped cases are\x0Areported as errors. Cases that complete without assertions are also reported as\x0Aerrors.\x0A\x0A\x0AWrite tests\x0A-----------\x0A\x0AUse `describe` to group cases, `it` to name a case, and `expects` to record an\x0Aassertion. Unitt also provides the `suite`, `test`, and `assert` aliases and\x0Asupports async and parameterized cases.\x0A\x0AUse `it.tags: \"task:1\"` or `test.tags: [\"fast\" \"task:1\"]` to associate a case\x0Awith task 1 in the exercise instructions. Each parameterized row inherits that\x0Aassociation. Leave cases that cover multiple tasks untagged. Invalid or\x0Aambiguous task tags produce no `task_id`.\x0A\x0AWhen run through Artcism, tests and student solutions can call `debug`\x0Adirectly. It returns its input and attaches a line to the active case,\x0Aincluding async cases. Use `.fmt:` with `\x7Cvalue\x7C` to add context.\x0A\x0A~~~~ arturo\x0Atext: debug.fmt: \"value: \x7Cvalue\x7C\" \"hello\"\x0A~~~~\x0A\x0AArtcism limits captured output to 500 characters per case. When using the\x0Ahelper from an Arturo script outside the Artcism runner, import Artcism\x0Aexplicitly.\x0A\x0A\x0AUse from Arturo\x0A---------------\x0A\x0AFrom the Artcism checkout, load the Exercism reporter to format a Unitt\x0Adocument. For example, this runs a test file and prints the report.\x0A\x0A~~~~ arturo\x0Aimport \'unitt!\x0Aimport ./\"src/reporter.art\"!\x0A\x0Adocument: unitt\\run.jobs:1 \"example.spec.art\"\x0Aprint unitt\\render \'exercism document\x0A~~~~\x0A\x0AImport Unitt with `!` when writing tests so Arturo exposes the test syntax.\x0A\x0A\x0ADocumentation\x0A-------------\x0A\x0A\x7C Looking for\xE2\x80\xA6                                                  \x7C Read                     \x7C\x0A\x7C ------------------------------------------------------------- \x7C ------------------------ \x7C\x0A\x7C Result fields, statuses, and task associations                \x7C [Runner rules](Rules.md) \x7C\x0A\x7C Assertions, fixtures, async cases, and the test DSL           \x7C [Unitt test API]         \x7C\x0A\x7C Exercism\xE2\x80\x99s runner contract                                    \x7C [Test runner interface]  \x7C\x0A\x7C Plans for the official Exercism runner and Docker integration \x7C [Roadmap](ROADMAP.md)    \x7C\x0A\x0ARun `bash tests/runner.sh` from the checkout with Unitt 4 installed to check\x0Athe adapter.\x0A\x0A[MIT License](LICENSE)\x0A\x0A[Unitt test API]: https://github.com/RickBarretto/unitt/blob/master/docs/API.md\x0A[Test runner interface]: https://exercism.org/docs/building/tooling/test-runners/interface\x0A"
+            license: #[
+                name: "MIT"
+                url: "https://choosealicense.com/licenses/mit/"
+            ]
+        ]
+        url: "https://api.github.com/repos/RickBarretto/artcism/zipball/v1.0.1"
+        info: #[
+            entry: "src/artcism.art"
+            executable: "src/script.art"
+            depends: [
+                [
+                    unitt
+                    =
+                    4.0.0
+                ]
+            ]
+            requires: [
+                >=
+                0.11.0
+            ]
+            name: "artcism"
+            description: "Exercism runner for Arturo Programming Language."
+            license: "MIT"
+            authors: [
+                "RickBarretto"
+            ]
+            homepage: "https://artcism.pkgr.art"
+            repository: "https://github.com/RickBarretto/artcism"
+            keywords: [
+                arturo
+                testing
+                unittesting
+                cli
+            ]
+            categories: [
+                learning
+                tool
+            ]
+            needs: []
+        ]
+    ]
+    #[
         version: 1.0.0
         date: to :date "2026-12-13T19:04:47+00:00"
         link: "https://github.com/RickBarretto/artcism/releases/tag/v1.0.0"
