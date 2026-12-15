@@ -37,10 +37,17 @@ do ::
         infoD: getRepoInfo pkg
         write express.unwrapped.pretty infoD ~"|targetFolder|/info/|targetName|" 
 
+        ; if its sources can't be fetched right now, it doesn't mean
+        ; there are none: better keep what we already have
+        unreachable: size unreachableSources
         versionD: getVersions pkg
-        write express.pretty versionD ~"|targetFolder|/version/|targetName|" 
+        (unreachable = size unreachableSources)? [
+            write express.pretty versionD ~"|targetFolder|/version/|targetName|" 
 
-        print color #green "[ ✅  OK   ]"  
+            print color #green "[ ✅  OK   ]"  
+        ][
+            print color #orange "[ ⏳  KEPT ]"
+        ]
 
         listWithDescriptions\[name]: #[
             description: infoD\description
