@@ -157,7 +157,7 @@ picture: method.public [width :integer height :integer][
     color: (attr 'fill) ?? to :color [0 0 0 0]
     pixel: to :binary values extract color
 
-    to :picture @[width height repeat pixel width * height]
+    to :picture [width height repeat pixel width * height]
 ]
 
 readPng: method.public [path :string][
@@ -180,12 +180,12 @@ readPng: method.public [path :string][
     if channels = 3 ->
         pixels: flatten map split.every: 3 pixels 'pixel -> pixel ++ 255
 
-    to :picture @[header\width header\height to :binary pixels]
+    to :picture [header\width header\height to :binary pixels]
 ]
 
 savePng: method.public [image :picture path :string][
     ;; description: « save picture as a PNG file at given path
-    header: to :header @[image\width image\height 8 6 0 0 0]
+    header: to :header [image\width image\height 8 6 0 0 0]
     stride: 4 * image\width
 
     ; (no filter for any of the rows)

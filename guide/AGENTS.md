@@ -25,6 +25,7 @@ Follow the guide's conventions. When it and your habits from other languages dis
 - Package files are loaded with `import` (or `import.lean`), never with `do`.
 - A character is `'c'` - quotes on both sides.
 - `[#[a: 1]]` is not evaluated: the dictionary is still code. For values, `@[#[a: 1]]`.
+- An object is `to :ring [size items]`, not `to :ring @[size items]`: `to` evaluates the block itself. With `@`, it's evaluated twice - and that's slower.
 - `write` takes what to write first, then where: `write "text" "notes.txt"`.
 - `~"..."` (`render`) also runs any `|...|` that the inserted values contain. Text from outside (files, requests, other programs): `render.once`.
 - A word of yours named like a builtin hides it, even for code you call. Check first: `print set? 'name`.

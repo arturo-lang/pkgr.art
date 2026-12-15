@@ -30,7 +30,7 @@ parser: module [
                     -> in? first \tokens operators][
             operator: \next
             right: \operand kind
-            left: to :node @['operation @[operator left right]]
+            left: to :node ['operation @[operator left right]]
         ]
         left
     ]
@@ -39,10 +39,10 @@ parser: module [
         token: \next
 
         if match? token {/^[0-9]/} ->
-            return to :node @['number @[do token]]
+            return to :node ['number @[do token]]
 
         if match? token {/^[a-z]/} ->
-            return to :node @['name @[token]]
+            return to :node ['name @[token]]
 
         if token <> "(" ->
             throw.as: calcSyntax ~"didn't expect `|token|`"

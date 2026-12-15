@@ -48,7 +48,7 @@ define :repository [
         \checked \git\walkHead walk
 
         result: []
-        id: to :id @[array.of: 20 0]
+        id: to :id [array.of: 20 0]
         while [and? -> howMany > size result
                     -> zero? \git\walkNext 'id walk] ->
             'result ++ @[\details id]
@@ -128,5 +128,5 @@ repository: method.public [path :string][
         problem: to :problem \git\lastError
         throw.as: gitFailed problem\message
     ]
-    to :repository @[\git handle]
+    to :repository [\git handle]
 ]

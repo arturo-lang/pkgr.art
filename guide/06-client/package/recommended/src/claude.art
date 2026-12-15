@@ -130,5 +130,5 @@ claude: method.public [key :string][
     ;;      bot: claude env\ANTHROPIC_API_KEY!
     ;;      print bot\ask "What's the capital of Sweden?"
     ;; }
-    to :client @[key extend \defaults attrs]
+    to :client [key extend \defaults attrs]
 ]

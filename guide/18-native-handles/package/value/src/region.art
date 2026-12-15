@@ -72,7 +72,7 @@ define :region [
     combined: method [how other][
         result: \cairo\copy \handle
         \checked call get \cairo how @[result other\handle]
-        to :region @[\cairo result]
+        to :region [\cairo result]
     ]
 ]
 
@@ -90,7 +90,7 @@ export module [
         ;;      corner: region 0 0 10 10!
         ;;      print corner\area                   ; => 100
         ;; }
-        box: to :box @[x y width height]
-        to :region @[\cairo \cairo\create 'box]
+        box: to :box [x y width height]
+        to :region [\cairo \cairo\create 'box]
     ]
 ]
