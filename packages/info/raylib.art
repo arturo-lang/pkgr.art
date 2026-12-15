@@ -1,0 +1,28 @@
+name: "raylib.art"
+fullName: "drkameleon/raylib.art"
+url: "https://github.com/drkameleon/raylib.art"
+description: "Raylib-based 2D & 3D graphics, sprites, sounds, physics, shaders & more"
+tags: [
+    "2d"
+    "3d"
+    "arturo"
+    "arturo-package"
+    "bindings"
+    "creative-coding"
+    "ffi"
+    "game-development"
+    "gamedev"
+    "graphics"
+    "opengl"
+    "pixel-art"
+    "raylib"
+]
+stats: #[
+    stars: 1
+    watch: 1
+]
+author: #[
+    name: "drkameleon"
+    url: "https://github.com/drkameleon"
+    avatar: "https://avatars.githubusercontent.com/u/1265028?v=4"
+]
