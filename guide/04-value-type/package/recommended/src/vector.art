@@ -22,9 +22,9 @@ define :vector [
 
     ;-- operators
 
-    add: method [that :vector][ to :vector @[map \pairs that 'p -> p\0 + p\1] ]
-    sub: method [that :vector][ to :vector @[map \pairs that 'p -> p\0 - p\1] ]
-    neg: method [][ to :vector @[map \items 'x -> neg x] ]
+    add: method [that :vector][ to :vector [map \pairs that 'p -> p\0 + p\1] ]
+    sub: method [that :vector][ to :vector [map \pairs that 'p -> p\0 - p\1] ]
+    neg: method [][ to :vector [map \items 'x -> neg x] ]
 
     ; vector * vector is their dot product,
     ; vector * number scales it
@@ -32,7 +32,7 @@ define :vector [
         if is? :vector that ->
             return sum map \pairs that 'p -> p\0 * p\1
 
-        to :vector @[map \items 'x -> x * that]
+        to :vector [map \items 'x -> x * that]
     ]
 
     ;-- comparison
@@ -71,5 +71,5 @@ vec: function [items :block][
     ;; example: {
     ;;      (vec [1 2 3]) + vec [10 20 30]        ; => ⟨11, 22, 33⟩
     ;; }
-    to :vector @[items]
+    to :vector [items]
 ]

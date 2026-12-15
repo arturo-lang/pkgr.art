@@ -22,10 +22,10 @@ define :ring [
     block: method [][ \items ]
 
     ; ring ++ item
-    append: method [item][ to :ring @[\capacity append \items @[item]] ]
+    append: method [item][ to :ring [\capacity append \items @[item]] ]
 
     ; ring -- item
-    remove: method [item][ to :ring @[\capacity remove \items item] ]
+    remove: method [item][ to :ring [\capacity remove \items item] ]
 
     contains?: method [item][ contains? \items item ]
 
@@ -56,5 +56,5 @@ ring: function [capacity :integer][
     ;; }
     items: (attr 'of) ?? []
 
-    to :ring @[capacity items]
+    to :ring [capacity items]
 ]

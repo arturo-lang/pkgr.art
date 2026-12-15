@@ -138,5 +138,5 @@ xmlReader: method.public [][
     ;;      reader\feed "<a><b/></a>"
     ;;      reader\finish
     ;; }
-    to :reader @[\expat]
+    to :reader [\expat]
 ]

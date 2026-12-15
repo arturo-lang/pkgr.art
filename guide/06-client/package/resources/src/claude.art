@@ -73,10 +73,10 @@ export module [
 
     define :api [
         init: method [key :string url :string][
-            connection: to :connection @[key url]
+            connection: to :connection [key url]
 
-            \models: to :models @[connection]
-            \messages: to :messages @[connection]
+            \models: to :models [connection]
+            \messages: to :messages [connection]
         ]
     ]
 
@@ -92,6 +92,6 @@ export module [
         ;; returns: :api
         url: (attr 'url) ?? "https://api.anthropic.com"
 
-        to :api @[key url]
+        to :api [key url]
     ]
 ]
