@@ -1,0 +1,30 @@
+name: "gpio.art"
+fullName: "drkameleon/gpio.art"
+url: "https://github.com/drkameleon/gpio.art"
+description: "Raspberry Pi GPIO: LEDs, buttons, motors, servos, sensors & more"
+tags: [
+    "arturo"
+    "arturo-package"
+    "bindings"
+    "buttons"
+    "electronics"
+    "ffi"
+    "gpio"
+    "hardware"
+    "led"
+    "libgpiod"
+    "physical-computing"
+    "pwm"
+    "raspberry-pi"
+    "sensors"
+    "servo"
+]
+stats: #[
+    stars: 1
+    watch: 1
+]
+author: #[
+    name: "drkameleon"
+    url: "https://github.com/drkameleon"
+    avatar: "https://avatars.githubusercontent.com/u/1265028?v=4"
+]
