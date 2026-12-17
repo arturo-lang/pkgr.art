@@ -316,8 +316,15 @@ loop list "website" 'file [
     ]
 ]
 
-; copy main javascript
-copy "website/script.js" ~"|assetsFolder|/script.js"
+; copy main javascript - with the names of everything
+; in the standard library, for the syntax highlighter
+builtins: sort map select keys symbols 'sym -> key? info.get sym 'module 'sym -> to :string sym
+predicates: select builtins 'sym -> suffix? sym "?"
+
+write replace read "website/script.js" 
+              ["%<[keywordPredicates]>%" "%<[keywordRest]>%"] 
+              @[join.with:"|" map predicates => chop, join.with:"|" builtins -- predicates]
+      ~"|assetsFolder|/script.js"
 
 ; copy server scripts
 copy "website/download.php" "public/download.php"
