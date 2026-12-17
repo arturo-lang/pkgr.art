@@ -21,7 +21,11 @@ generateThumbnail: function [title, author, description][
     xx ~{convert -background transparent -fill '#82138d' -font 'website/resources/Inter-Bold.ttf' -pointsize 100 label:'|title|' thumb_title.png}
     xx {convert thumb_bg.png thumb_title.png -gravity northwest -geometry +90+90 -composite thumb_pre.png}
 
-    xx ~{convert -size 600x200 -background transparent -fill '#575759' -font 'website/resources/Inter-Regular.ttf' -pointsize 38 caption:"|description|" thumb_desc.png}
+    execute.args: @[
+        "-size" "600x200" "-background" "transparent" "-fill" "#575759"
+        "-font" "website/resources/Inter-Regular.ttf" "-pointsize" "38"
+        "caption:" ++ to :string description "thumb_desc.png"
+    ] "convert"
 
     xx {convert -size 100x10 canvas:#e0e0e0 thumb_line_1.png}
     xx {convert -size 100x10 canvas:#D7CDD8 thumb_line_2.png}
