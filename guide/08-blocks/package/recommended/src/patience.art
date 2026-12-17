@@ -27,8 +27,7 @@ export module [
     results: []
 
     attempted: method.inline [_attempt _times _wait _action][
-        \failure: try [ \results: @[do _action] ]
-        if null? \failure -> return last \results
+        unless error? \failure: <= try -> do _action -> return \failure
 
         if _attempt >= _times ->
             throw.as: patienceLost ~"|_attempt| attempts, and then: |strip \failure\message|"

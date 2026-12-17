@@ -86,9 +86,9 @@ define :client [
     ]
 
     reasonOf: method [response][
-        reason: null
-        try [ reason: (read.json response\body)\error\message ]
-        reason ?? response\body
+        (error? reason: <= try -> (read.json response\body)\error\message)?
+            -> response\body
+            -> reason ?? response\body
     ]
 
     ; (there may be other blocks in there too, e.g. thinking)
