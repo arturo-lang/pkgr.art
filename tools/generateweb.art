@@ -121,7 +121,7 @@ getLink: function [loc, subv][
 ]
 
 getPackageBox: function [entry][
-    render.template.once read "website/components/package-box.html"
+    render.template read "website/components/package-box.html"
 ]
 
 getCleanTags: function [taglist][
@@ -216,7 +216,7 @@ loop packages [k,v][
 
 processPackagePage: function [entry][
     packageTitle: entry\name ++ " &bull; "
-    postprocessHTML render.template.once read "website/package.html"
+    postprocessHTML render.template read "website/package.html"
 ]
 
 searchable: write.compact.json searchable ø 
@@ -271,7 +271,7 @@ if odd? size entries ->
 isHome: true
 isSearch: false
 packageTitle: ""
-write render.template.once read "website/index.html" "public/index.html"
+write render.template read "website/index.html" "public/index.html"
       
 
 ; and compress it
@@ -283,7 +283,7 @@ isSearch: true
 write.directory  ø "public/search"
 if null? last entries ->
     pop 'entries
-write render.template.once read "website/search.html"
+write render.template read "website/search.html"
       "public/search/index.html"
       
 

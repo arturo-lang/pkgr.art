@@ -1,14 +1,14 @@
-<section class="hero main-hero <|| (isHome)? [||>is-fullheight<|| ] [||>is-hidden<|| ] ||>">
+<section class="hero main-hero <| (isHome)? [|>is-fullheight<| ] [|>is-hidden<| ] |>">
     <div class="hero-body">
         <div class="container has-text-centered">
             <div class="column is-4 is-offset-4 main-header">
-                <|| if isHome [||>
+                <| if isHome [|>
                     <figure class="logo">
-                        <img src="<||= siteroot ||>/assets/logo.png" alt="Arturo package manager">
+                        <img src="<| siteroot |>/assets/logo.png" alt="Arturo package manager">
                     </figure>
-                <|| ] ||>
+                <| ] |>
                 <h1 class="title has-text-black main-title">
-                    <a href="<||= siteroot ||>/">
+                    <a href="<| siteroot |>/">
                         <!--<b>Arturo</b><br>--><span class="animate-character">Packager</span><br>
                     </a>
                 </h1>
@@ -18,17 +18,17 @@
                         <i class="fa fa-search"></i>
                     </span>
                 </div>
-                <|| if isHome [||>
+                <| if isHome [|>
                     <div class="subnote-wrapper">
                         <span class="subnote">The official package registry</span>
                         <span class="subnote">for the Arturo programming language</span>
                     </div>
-                <|| ] ||>
+                <| ] |>
             </div>
         </div>
     </div>
 </section>
 
-<|| unless isHome [ ||>
+<| unless isHome [ |>
     <div class="hero search-line" onclick="showSearch()">&nbsp;<i class="showsearch-icon fas fa-caret-square-down" onclick="showSearch()"></i>&nbsp;</div>
-<||]||>
+<|]|>
