@@ -1,5 +1,59 @@
 [
     #[
+        version: 4.0.1
+        date: to :date "2026-12-19T17:27:23+00:00"
+        link: "https://github.com/RickBarretto/unitt/releases/tag/v4.0.1"
+        details: #[
+            size: 2376694
+            files: 79
+            readme: "<h1 align=\"center\"><i>describe \xE2\x9D\x9B<b>unitt</b>\xE2\x9D\x9C</i></h1>\x0A\x0A<p align=\"center\">\x0A    <i>Get what you <b>expects</b>.</i>\x0A    <br><br><br>\x0A    <img src=\"./docs/arturo-light-mode.png#gh-light-mode-only\" alt=\"Arturo logo\" width=\"20\" />\x0A    <img src=\"./docs/arturo-dark-mode.png#gh-dark-mode-only\" alt=\"Arturo logo\" width=\"20\" />\x0A    <br>\x0A    <b>~ CODE IS ART ~</b>\x0A    <br><br>\x0A</p>\x0A\x0A<p align=\"center\">\x0A    <a href=\"https://arturo-lang.io/\"><img src=\"https://img.shields.io/badge/language-Arturo-000000?style=flat&amp;colorA=000000&amp;colorB=000000\" alt=\"Language: Arturo\" /></a>\x0A    &nbsp;\x0A    <a href=\"LICENSE\"><img src=\"https://img.shields.io/github/license/RickBarretto/unitt?style=flat&amp;colorA=000000&amp;colorB=000000\" alt=\"MIT License\" /></a>\x0A    &nbsp;\x0A    <a href=\"https://github.com/RickBarretto/unitt/actions\"><img src=\"https://img.shields.io/github/actions/workflow/status/RickBarretto/unitt/test.yml?style=flat&amp;colorA=000000&amp;colorB=000000\" alt=\"CI status\" /></a>\x0A</p>\x0A\x0AWrite unit tests with Arturo blocks. Unitt runs test files in parallel and\x0Agives you a diff and a rerun command when a case fails.\x0A\x0A~~~~ arturo\x0Aslug: $[title :string][replace (lower title) \" \" \"-\"]\x0A\x0Adescribe \"Article slugs\" [\x0A    it.tags: \'fast \"joins words with hyphens\" [\x0A        expects.be: \'equal? @[\"hello-arturo\" slug \"Hello Arturo\"]\x0A    ]\x0A]\x0A~~~~\x0A\x0A> [!IMPORTANT]\x0A> Requires **Arturo 0.11**. By default, Unitt discovers files ending in\x0A> `.spec.art` under `specs`.\x0A\x0A[At a glance](#at-a-glance) \xC2\xB7 [Installation](#installation) \xC2\xB7\x0A[Quick start](#quick-start) \xC2\xB7 [Run tests](#run-tests) \xC2\xB7\x0A[Write tests](#write-tests) \xC2\xB7 [Use from Arturo](#use-from-arturo) \xC2\xB7\x0A[Documentation](#documentation)\x0A\x0A\x0AAt a glance\x0A-----------\x0A\x0A<p align=\"center\">\x0A    <img src=\"./docs/unitt-terminal.png\" width=\"720\" alt=\"Unitt reporting passing, skipped, and failing cases in a terminal, with a command to rerun the failure.\" />\x0A</p>\x0A\x0AThe terminal report shows each case and gives you a command to rerun a failure.\x0A\x0A\x0AInstallation\x0A------------\x0A\x0A~~~~ sh\x0Aarturo -p install unitt\x0A~~~~\x0A\x0A\x0AQuick start\x0A-----------\x0A\x0ASave the opening example as `specs/slug.spec.art` and run `unitt` from your\x0Aproject root. `describe` groups cases, `it` names a case, and `expects` records\x0Aan assertion. For equality checks, put the expected value first so the diff\x0Ashows the expected value before the actual one.\x0A\x0AChange the separator in `slug` to `_` and run the example again. The report\x0Apoints to the first difference and includes the command for that case.\x0A\x0A~~~~ text\x0Aspecs/slug.spec.art\x0A  Article slugs\x0A    FAIL    joins words with hyphens\x0A      equal? \"hello-arturo\" \"hello_arturo\"\x0A        Line 1, column 6\x0A        - \"hello-arturo\"\x0A        + \"hello_arturo\"\x0A      unitt --file \'specs/slug.spec.art\' --case u29e17ee32ac1\x0A\x0A1 tests       0 passed \xC2\xB7 1 failed \xC2\xB7 0 error \xC2\xB7 0 skipped \xC2\xB7 0 pending\x0A1 assertions  0 passed \xC2\xB7 1 failed\x0ASome tests failed!\x0A~~~~\x0A\x0A\x0ARun tests\x0A---------\x0A\x0A`--file` runs one file. `--only` selects cases with any of the requested tags\x0Aor categories, and `--exclude` removes matching cases. Add `--unskip` to run\x0Askipped cases in the same selection.\x0A\x0A~~~~ sh\x0Aunitt --file specs/slug.spec.art\x0Aunitt --only fast\x0Aunitt --only fast,api --exclude slow\x0Aunitt --only fast --unskip\x0Aunitt --file specs/slug.spec.art --watch\x0A~~~~\x0A\x0AUse `--failed-only` to focus on failures and errors. In CI, `--reporter json`\x0Awrites one report to standard output and preserves the exit status. A passing\x0Arun returns `0`, test failures and errors return `1`, and runner errors return\x0A`2`.\x0A\x0A~~~~ sh\x0Aunitt --reporter json > unitt-report.json\x0A~~~~\x0A\x0A\x0AWrite tests\x0A-----------\x0A\x0AAdd this case to the example file to check several inputs with one body. Each\x0Arow gets its own result and can be rerun on its own.\x0A\x0A~~~~ arturo\x0Ait.cases: #[\x0A    args: [title expected]\x0A    rows: [[\"Release Notes\" \"release-notes\"] [\"Arturo\" \"arturo\"]]\x0A] \"formats article titles\" [\x0A    expects.be: \'equal? @[expected slug title]\x0A]\x0A~~~~\x0A\x0AUse `lifetime.each` for setup and cleanup around every case, or\x0A`lifetime.each.scratch` when each case needs a temporary directory. Use\x0A`.async` on a case that should overlap with others or await a task returned\x0Afrom its body. The `suite`, `test`, and `assert` names are available for\x0Aprojects that use the xUnit style.\x0A\x0A\x0AUse from Arturo\x0A---------------\x0A\x0ACall `unitt\\run` with the files you want to run. It returns the same report as\x0Athe JSON reporter, so your script can inspect the results, decide what to do on\x0Afailure, or format the report with `unitt\\render`.\x0A\x0A~~~~ arturo\x0Aimport {unitt}!\x0A\x0Areport: unitt\\run.only: [\"fast\"] \"specs/slug.spec.art\"\x0Aprint unitt\\render \'terminal report\x0A~~~~\x0A\x0ATo make a test file runnable on its own, start it with `import {unitt}!` and\x0Aadd `if standalone? [unitt\\report \'simple]` at the end. Then run\x0A`arturo specs/slug.spec.art` directly.\x0A\x0A\x0ADocumentation\x0A-------------\x0A\x0A\x7C Looking for\xE2\x80\xA6                                              \x7C Read                                         \x7C\x0A\x7C --------------------------------------------------------- \x7C -------------------------------------------- \x7C\x0A\x7C Test selection, watch mode, and CI output                 \x7C [CLI guide](docs/CLI.md)                     \x7C\x0A\x7C Project settings, plugin imports, and reporter setup      \x7C [Configuration guide](docs/CONFIGURATION.md) \x7C\x0A\x7C Assertions, fixtures, async cases, and standalone scripts \x7C [Test API](docs/API.md)                      \x7C\x0A\x7C Running files and handling reports from Arturo            \x7C [Programmatic use](docs/PROGRAMMATIC.md)     \x7C\x0A\x7C Custom assertions, reporters, and lifecycle events        \x7C [Plugin API](docs/PLUGINS.md)                \x7C\x0A\x7C What changes when upgrading from v2 or v3                 \x7C [Migration guide](docs/MIGRATION.md)         \x7C\x0A\x7C How Unitt is built and how to contribute                  \x7C [Contributing](CONTRIBUTING.md)              \x7C\x0A\x0A[Changelog](CHANGELOG.md) \xC2\xB7 [MIT License](LICENSE)\x0A"
+            license: #[
+                name: "MIT"
+                url: "https://choosealicense.com/licenses/mit/"
+            ]
+        ]
+        url: "https://api.github.com/repos/RickBarretto/unitt/zipball/v4.0.1"
+        info: #[
+            entry: "src/unitt.art"
+            executable: "src/app.art"
+            depends: [
+                [
+                    climax
+                    =
+                    0.1.0
+                ]
+                [
+                    progressive
+                    =
+                    0.0.3
+                ]
+            ]
+            requires: [
+                >=
+                0.11.0
+            ]
+            name: "unitt"
+            description: "Lean unit testing tool for Arturo"
+            license: "MIT"
+            authors: [
+                "RickBarretto"
+            ]
+            homepage: "https://unitt.pkgr.art"
+            repository: "https://github.com/rickbarretto/unitt"
+            keywords: [
+                arturo
+                testing
+                unittesting
+                cli
+            ]
+            categories: [
+                development
+                tool
+            ]
+            needs: []
+        ]
+    ]
+    #[
         version: 4.0.0
         date: to :date "2026-12-13T18:38:54+00:00"
         link: "https://github.com/RickBarretto/unitt/releases/tag/v4.0.0"
