@@ -27,9 +27,9 @@ export module [
 
         body: write.json answer ø
 
-        ; `.once`: an answer may contain |...| too - and it's not
-        ; ours to run, it's text
-        to :block render.once {|verb| |express path| -> emit.json |express body|}
+        ; an answer may contain |...| too - and it's not ours to run:
+        ; it goes in as it is, it's text
+        to :block ~{|verb| |express path| -> emit.json |express body|}
     ]
 
     ; the server takes a moment to start: we only

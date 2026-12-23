@@ -1,2 +1,2 @@
 entry: {src/mockapi}
-requires: [> 0.10.0]
+requires: [> 0.11.0]
