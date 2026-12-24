@@ -1,5 +1,37 @@
 [
     #[
+        version: 0.1.1
+        date: to :date "2026-12-24T16:52:24+00:00"
+        link: "https://github.com/RickBarretto/artsp/releases/tag/v0.1.1"
+        details: #[
+            size: 330679
+            files: 27
+            readme: "<h1 align=\"center\"><i>inspect <b>ArtSP</b></i></h1>\x0A\x0A<p align=\"center\">\x0A    <i>Find your way through Arturo code.</i>\x0A    <br><br><br>\x0A    <img src=\"./docs/arturo-light-mode.png#gh-light-mode-only\" alt=\"Arturo logo\" width=\"20\" />\x0A    <img src=\"./docs/arturo-dark-mode.png#gh-dark-mode-only\" alt=\"Arturo logo\" width=\"20\" />\x0A    <br>\x0A    <b>~ CODE IS ART ~</b>\x0A    <br><br>\x0A</p>\x0A\x0A<p align=\"center\">\x0A    <a href=\"https://arturo-lang.io/\"><img src=\"https://img.shields.io/badge/language-Arturo-000000?style=flat&amp;colorA=000000&amp;colorB=000000\" alt=\"Language: Arturo\" /></a>\x0A    &nbsp;\x0A    <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-MIT-000000?style=flat&amp;colorA=000000&amp;colorB=000000\" alt=\"MIT license\" /></a>\x0A</p>\x0A\x0AArtSP is a language server written in Arturo. Open this example in your\x0Aeditor and jump from the call to the definition of `calculate`.\x0A\x0A~~~~ arturo\x0Acalculate: function [price :integer quantity][\x0A    price * quantity\x0A]\x0A\x0Aprint calculate 100 3\x0A~~~~\x0A\x0A> [!IMPORTANT]\x0A> The v0.1 preview targets **Arturo 0.11.1 on Linux**, including WSL. You need\x0A> an editor running ArtSP as a language server to use the navigation example.\x0A\x0A[At a glance](#at-a-glance) \xC2\xB7 [Installation](#installation) \xC2\xB7\x0A[Quick start](#quick-start) \xC2\xB7 [Use from your editor](#use-from-your-editor) \xC2\xB7\x0A[Documentation](#documentation)\x0A\x0A\x0AAt a glance\x0A-----------\x0A\x0A\x7C When you want to\xE2\x80\xA6 \x7C ArtSP can\xE2\x80\xA6 \x7C\x0A\x7C --- \x7C --- \x7C\x0A\x7C See what a function accepts \x7C Show built-in hover docs and highlight the active argument for built-in and user-defined prefix calls. \x7C\x0A\x7C Discover a name or attribute \x7C Complete built-ins, source labels, and built-in attributes such as `function.memoize`. \x7C\x0A\x7C Move through a file \x7C Jump to definitions, find references, rename a binding, and browse top-level variables and nested functions in the Outline. \x7C\x0A\x7C Catch a mistake \x7C Flag unmatched delimiters, unknown built-in attributes, and missing arguments at clear call boundaries. Offer a Quick Fix for likely typos. \x7C\x0A\x0ABuilt-in documentation comes from the installed Arturo runtime. ArtSP parses\x0Aworkspace text as data and leaves imports unevaluated.\x0A\x0A\x0AInstallation\x0A------------\x0A\x0AArtSP v0.1 is a preview. From your ArtSP checkout, add the launcher to\x0Ayour shell\'s `PATH` for the current session.\x0A\x0A~~~~ sh\x0Aexport PATH=\"$(pwd)/bin:$PATH\"\x0Aartsp --stdio\x0A~~~~\x0A\x0AThe launcher looks for Arturo on `PATH` and in `~/.arturo/bin`. Stop the\x0Aterminal process with **Ctrl+C** once you\xE2\x80\x99ve verified it starts. Your editor\x0Awill start its own server.\x0A\x0AThe [development guide](docs/development.md) covers building the companion\x0AVS Code extension from its checkout.\x0A\x0A\x0AQuick start\x0A-----------\x0A\x0A1. Configure your editor to start `artsp --stdio`.\x0A2. Save the opening example as `calculate.art` and open it in the editor.\x0A3. Put the cursor on `calculate` in `print calculate 100 3` and choose **Go to\x0A   Definition**. The editor should jump to the declaration on the first line.\x0A4. On a new line, type `calculate 100` followed by a space. Signature help\x0A   should highlight `quantity`.\x0A\x0A> [!TIP]\x0A> Try `total: prcie` below `price: 100`. Open **Quick Fix** on `prcie` to\x0A> replace it with `price`.\x0A\x0A\x0AUse from your editor\x0A-------------------\x0A\x0A### VS Code\x0A\x0AIn User settings, point the Arturo extension at your launcher. In WSL, use\x0A**Preferences: Open Remote Settings (JSON)**.\x0A\x0A~~~~ json\x0A{\x0A  \"arturo.languageServer.executable\": \"/absolute/path/to/artsp/bin/artsp\"\x0A}\x0A~~~~\x0A\x0AThe client supports `art`, `art-test`, and `art-config` documents. Reload\x0Athe window after changing the executable.\x0A\x0A\x7C Action \x7C VS Code shortcut \x7C\x0A\x7C --- \x7C --- \x7C\x0A\x7C Go to Definition \x7C **F12** \x7C\x0A\x7C Find All References \x7C **Shift+F12** \x7C\x0A\x7C Rename Symbol \x7C **F2** \x7C\x0A\x7C Go to Symbol in Editor \x7C **Ctrl+Shift+O** \x7C\x0A\x7C Quick Fix \x7C **Ctrl+.** \x7C\x0A\x0A### Other editors\x0A\x0ASet the LSP command to `[\"artsp\", \"--stdio\"]` and associate it with Arturo\x0Adocuments. ArtSP uses UTF-16 positions and versioned incremental document\x0Aupdates.\x0A\x0A\x0ADocumentation\x0A-------------\x0A\x0A- [Contributing](CONTRIBUTING.md) covers onboarding and the architecture.\x0A- [Changelog](CHANGELOG.md) records release changes.\x0A- [Roadmap](ROADMAP.md) tracks upcoming milestones.\x0A- [Development and testing](docs/development.md) covers the stdio checks,\x0A  VS Code setup, and startup errors.\x0A- Navigation and rename work within the current document. Signature help\x0A  covers prefix calls. Cancellation can discard a reply after a handler\x0A  finishes.\x0A"
+            license: #[
+                name: "MIT"
+                url: "https://choosealicense.com/licenses/mit/"
+            ]
+        ]
+        url: "https://api.github.com/repos/RickBarretto/artsp/zipball/v0.1.1"
+        info: #[
+            name: "artsp"
+            description: "Language intelligence for Arturo"
+            entry: "src/analysis/source.art"
+            executable: "cli.art"
+            requires: [
+                >=
+                0.11.1
+            ]
+            license: "MIT"
+            authors: [
+                "RickBarretto"
+            ]
+            repository: "https://github.com/RickBarretto/artsp"
+            depends: []
+            needs: []
+        ]
+    ]
+    #[
         version: 0.1.0
         date: to :date "2026-12-24T15:40:11+00:00"
         link: "https://github.com/RickBarretto/artsp/releases/tag/v0.1.0"
