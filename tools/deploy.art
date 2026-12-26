@@ -1,11 +1,28 @@
 do ./"versioncontrol.art"
 
 packages: # "packages/list.art"
+packageSelection: (key? env 'DEPLOY_PACKAGE)?
+    -> strip env\DEPLOY_PACKAGE
+    -> ""
+
+toRefresh: packages
+unless empty? packageSelection [
+    toRefresh: #[]
+    loop split.by:"," packageSelection 'part [
+        name: strip part
+        if empty? name ->
+            panic.code: 1 "Expected a package name between commas"
+        unless key? packages name ->
+            panic.code: 1 ~"Unknown package: |name|"
+        toRefresh\[name]: packages\[name]
+    ]
+]
+
 do relative "getrepodetails.art"
 
 do ::
     cnt: 1
-    total: size packages
+    total: size toRefresh
 
     hasError?: false
     problemWithRepo: new []
@@ -17,9 +34,7 @@ do ::
     print " Deploying packages"
     print separator
 
-    listWithDescriptions: #[]
-
-    loop packages [name,pkg][
+    loop toRefresh [name,pkg][
         prints [pad to :string cnt 4 "/" pad.right to :string total 4 "|"]
         prints color #cyan "Processing: "
 
@@ -49,12 +64,16 @@ do ::
             print color #orange "[ ⏳  KEPT ]"
         ]
 
+        cnt: cnt + 1
+    ]
+
+    listWithDescriptions: #[]
+    loop packages [name pkg][
+        infoD: # ~"packages/info/|name|.art"
         listWithDescriptions\[name]: #[
             description: infoD\description
             tags: infoD\tags
         ]
-                    
-        cnt: cnt + 1
     ]
 
     write express.unwrapped.pretty listWithDescriptions ~"public/list.art" 
