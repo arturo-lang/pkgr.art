@@ -4,6 +4,11 @@ on:
     types:
       - closed
   workflow_dispatch:
+    inputs:
+      package:
+        description: "Comma-separated package names from packages/list.art (leave blank to refresh all)"
+        type: string
+        required: false
 
 defaults:
   run:
@@ -59,6 +64,7 @@ jobs:
 
       - name: Update package info
         run: |
+          set -e
           echo "${{ github.workspace }}/bin" >> $GITHUB_PATH
           rm -rf public
           mkdir public
@@ -66,6 +72,7 @@ jobs:
           arturo tools/generateweb.art
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEPLOY_PACKAGE: ${{ inputs.package }}
 
       - name: Publish changes
         uses: EndBug/add-and-commit@v9
